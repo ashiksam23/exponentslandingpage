@@ -1,162 +1,225 @@
-import React, { useEffect } from 'react';
-import { ArrowRight, Calendar, Clock, ArrowLeft } from 'lucide-react';
-import { Button } from '../ui/Button';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import type { Page } from '../../types';
+import { BLOG_IMAGES, SITE_CONFIG } from '../../constants';
+import seoRoutes from '../../seo/routes.json';
+import { PageHeader } from '../layout/PageHeader';
+import { Card } from '../ui/Card';
+import { CtaLink } from '../ui/CtaLink';
+import { Link } from '../ui/Link';
+import { Reveal, revealDelay } from '../ui/Reveal';
 
 interface BlogProps {
-    onNavigate: (page: 'home' | 'blueprint' | 'casestudies' | 'blog' | 'post-sovereignty' | 'post-cos') => void;
+  onNavigate?: (page: Page) => void;
 }
 
-const POSTS = [
-    {
-        id: 'sovereignty',
-        title: 'Operational Sovereignty: The Founder\'s Guide to Administrative Freedom',
-        excerpt: 'Stop being the bottleneck. Learn how to install Operational Sovereignty and decouple your genius from administrative friction.',
-        date: 'Jan 24, 2026',
-        readTime: '12 min read',
-        image: '/assets/blog/operational-sovereignty.png',
-        category: 'Strategy',
-        route: 'post-sovereignty' as const
+interface PostCard {
+  to: Page;
+  title: string;
+  excerpt: string;
+  date: string;
+  dateTime: string;
+  readTime: string;
+  category: string;
+  image: { src: string; width: number; height: number; alt: string; position?: string };
+}
+
+const POSTS: PostCard[] = [
+  {
+    to: 'post-sovereignty',
+    title: "Operational Sovereignty: The Founder's Guide to Administrative Freedom",
+    excerpt:
+      'Stop being the bottleneck. What operational sovereignty means, why hiring alone does not fix it, and how to get your attention back from admin.',
+    date: 'Jan 24, 2026',
+    dateTime: '2026-01-24',
+    readTime: '12 min read',
+    category: 'Strategy',
+    image: {
+      ...BLOG_IMAGES['operational-sovereignty'],
+      alt: 'Red and black infinity symbol made of circuit traces, with a gear in each loop',
     },
-    {
-        id: 'cos',
-        title: 'The New Chief of Staff: How AI is Redefining Executive Support in 2026',
-        excerpt: 'The traditional EA is dead. Discover how the AI Chief of Staff is redefining executive support, context management, and founder productivity.',
-        date: 'Jan 24, 2026',
-        readTime: '10 min read',
-        image: '/assets/blog/ai-chief-of-staff.png',
-        category: 'Intelligence',
-        route: 'post-cos' as const
-    }
+  },
+  {
+    to: 'post-cos',
+    title: 'The New Chief of Staff: How AI Is Redefining Executive Support',
+    excerpt:
+      'What an AI Chief of Staff actually does, where people still matter, and how AI plus human review changes executive support for founders.',
+    date: 'Jan 24, 2026',
+    dateTime: '2026-01-24',
+    readTime: '10 min read',
+    category: 'AI leverage',
+    image: {
+      ...BLOG_IMAGES['ai-chief-of-staff'],
+      alt: 'Profile of a human head drawn as glowing red circuit lines on a dark background',
+      position: 'center 35%',
+    },
+  },
 ];
 
-export const Blog: React.FC<BlogProps> = ({ onNavigate }) => {
-    useEffect(() => {
-        document.title = "Intelligence Briefs | ExponentOS";
-        window.scrollTo(0, 0);
-    }, []);
+const seoDescription = (page: Page): string =>
+  (seoRoutes as { page: string; description: string }[]).find((r) => r.page === page)?.description ?? '';
 
-    return (
-        <div className="pt-24 pb-20 bg-white dark:bg-brand-black transition-colors duration-500 min-h-screen">
-            <div className="container mx-auto px-6">
+const GUIDES: { to: Page; title: string; label: string; excerpt: string }[] = [
+  {
+    to: 'blueprint',
+    label: 'Guide',
+    title: 'The Operational Sovereignty Blueprint',
+    excerpt: seoDescription('blueprint'),
+  },
+  {
+    to: 'cockpit-rule',
+    label: 'Interactive framework',
+    title: 'The Cockpit Rule',
+    excerpt: seoDescription('cockpit-rule'),
+  },
+];
 
-                {/* Header Section */}
-                <div className="max-w-4xl mb-16">
-                    <button
-                        onClick={() => onNavigate('home')}
-                        className="group inline-flex items-center text-xs font-bold uppercase tracking-widest text-brand-neutral-500 hover:text-brand-red transition-colors mb-8"
-                    >
-                        <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-                        Return to Command Center
-                    </button>
+const PostMeta: React.FC<{ post: PostCard }> = ({ post }) => (
+  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-subtle">
+    <span className="text-muted">{post.category}</span>
+    <span aria-hidden="true" className="text-line-strong">
+      ·
+    </span>
+    <time dateTime={post.dateTime}>{post.date}</time>
+    <span aria-hidden="true" className="text-line-strong">
+      ·
+    </span>
+    <span>{post.readTime}</span>
+  </p>
+);
 
-                    <h1 className="text-5xl md:text-7xl font-bold text-brand-black dark:text-white leading-[0.95] tracking-tighter mb-6 uppercase">
-                        Intelligence <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-brand-red/60">Briefs</span>
-                    </h1>
-                    <p className="text-xl text-brand-neutral-600 dark:text-brand-neutral-400 font-light leading-relaxed max-w-2xl">
-                        Strategic dispatches on operational sovereignty, AI-driven leverage, and the future of high-performance execution.
-                    </p>
-                </div>
+const ReadMore: React.FC<{ label?: string }> = ({ label = 'Read article' }) => (
+  <span className="mt-6 inline-flex items-center gap-1.5 text-small font-medium text-fg">
+    {label}
+    <ArrowRight
+      aria-hidden="true"
+      className="h-4 w-4 transition-transform duration-fast ease-premium group-hover:translate-x-0.5"
+    />
+  </span>
+);
 
-                {/* Featured Post (First one) */}
-                <div className="mb-20">
-                    <div
-                        className="group relative grid grid-cols-1 lg:grid-cols-2 gap-0 border border-brand-neutral-200 dark:border-brand-neutral-800 overflow-hidden cursor-pointer hover:border-brand-red/50 transition-colors duration-500"
-                        onClick={() => onNavigate(POSTS[0].route)}
-                    >
-                        <div className="relative h-64 lg:h-auto overflow-hidden">
-                            <img
-                                src={POSTS[0].image}
-                                alt={POSTS[0].title}
-                                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-brand-red/10 mix-blend-multiply opacity-50 group-hover:opacity-0 transition-opacity"></div>
-                        </div>
-                        <div className="p-8 md:p-12 flex flex-col justify-center bg-brand-neutral-50 dark:bg-brand-neutral-900/50">
-                            <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-brand-red mb-6">
-                                <span className="px-2 py-1 bg-brand-red/10 rounded-sm">{POSTS[0].category}</span>
-                                <span className="text-brand-neutral-400 dark:text-brand-neutral-600">Featured Brief</span>
-                            </div>
-                            <h2 className="text-3xl md:text-4xl font-bold text-brand-black dark:text-white leading-tight mb-6 group-hover:text-brand-red transition-colors">
-                                {POSTS[0].title}
-                            </h2>
-                            <p className="text-lg text-brand-neutral-600 dark:text-brand-neutral-400 mb-8 font-light line-clamp-3">
-                                {POSTS[0].excerpt}
-                            </p>
-                            <div className="flex items-center justify-between mt-auto">
-                                <div className="flex items-center gap-4 text-[10px] uppercase tracking-widest text-brand-neutral-500 font-mono">
-                                    <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {POSTS[0].date}</span>
-                                    <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {POSTS[0].readTime}</span>
-                                </div>
-                                <div className="w-10 h-10 border border-brand-neutral-300 dark:border-brand-neutral-700 flex items-center justify-center group-hover:bg-brand-red group-hover:border-brand-red transition-all duration-500">
-                                    <ArrowRight className="w-4 h-4 text-brand-black dark:text-white group-hover:text-white" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+export const Blog: React.FC<BlogProps> = () => {
+  const [featured, ...rest] = POSTS;
 
-                {/* Post Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-                    {POSTS.slice(1).map((post) => (
-                        <div
-                            key={post.id}
-                            className="group flex flex-col border border-brand-neutral-200 dark:border-brand-neutral-800 cursor-pointer hover:border-brand-red/50 transition-all duration-500"
-                            onClick={() => onNavigate(post.route)}
-                        >
-                            <div className="relative aspect-video overflow-hidden border-b border-brand-neutral-200 dark:border-brand-neutral-800">
-                                <img
-                                    src={post.image}
-                                    alt={post.title}
-                                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-                                />
-                                <div className="absolute top-4 left-4">
-                                    <span className="px-3 py-1 bg-brand-black/80 text-white text-[10px] font-bold uppercase tracking-widest backdrop-blur-md">
-                                        {post.category}
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="p-8 flex flex-col flex-1 bg-brand-neutral-50/50 dark:bg-brand-neutral-900/30">
-                                <div className="flex items-center gap-3 text-[10px] uppercase tracking-widest text-brand-neutral-500 font-mono mb-4">
-                                    <span>{post.date}</span>
-                                    <span className="w-1 h-1 bg-brand-neutral-300 dark:bg-brand-neutral-700 rounded-full"></span>
-                                    <span>{post.readTime}</span>
-                                </div>
-                                <h3 className="text-xl font-bold text-brand-black dark:text-white mb-4 leading-snug group-hover:text-brand-red transition-colors">
-                                    {post.title}
-                                </h3>
-                                <p className="text-brand-neutral-600 dark:text-brand-neutral-400 text-sm font-light leading-relaxed mb-6 line-clamp-2">
-                                    {post.excerpt}
-                                </p>
-                                <div className="mt-auto flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-red opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0">
-                                    Read Dispatch <ArrowRight className="w-3 h-3" />
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+  return (
+    <>
+      <PageHeader
+        breadcrumbs={[{ label: 'Home', to: 'home' }, { label: 'Blog' }]}
+        eyebrow="Resources"
+        title="Blog"
+        lede="Practical plays for founders who want their time back: AI leverage, delegation and operating systems."
+      />
 
-                {/* Footer Lead Magnet Placeholder */}
-                <div className="mt-24 p-12 bg-brand-black text-white text-center relative overflow-hidden">
-                    <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
-                    <div className="relative z-10">
-                        <h2 className="text-3xl font-bold mb-6 uppercase tracking-tighter">Stay Sovereign</h2>
-                        <p className="text-brand-neutral-400 max-w-xl mx-auto mb-8 font-light">
-                            Join 2,500+ founders receiving weekly strategic dispatches on AI-driven leverage and operational sovereignty.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
-                            <input
-                                type="email"
-                                placeholder="Enter your executive email"
-                                className="flex-1 bg-brand-neutral-900 border border-brand-neutral-800 px-6 py-3 text-sm focus:outline-none focus:border-brand-red transition-colors"
-                            />
-                            <Button variant="primary" className="whitespace-nowrap px-8">
-                                Subscribe
-                            </Button>
-                        </div>
-                    </div>
-                </div>
+      <div className="mx-auto w-full max-w-content px-6 py-16 md:py-24">
+        {/* Featured */}
+        <Reveal>
+          <Link
+            to={featured.to}
+            className="group grid overflow-hidden rounded border border-line bg-surface transition-colors duration-base ease-premium hover:border-line-strong lg:grid-cols-2"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-surface-2 lg:aspect-auto lg:min-h-[440px] lg:border-b-0 lg:border-r">
+              <img
+                src={featured.image.src}
+                width={featured.image.width}
+                height={featured.image.height}
+                alt={featured.image.alt}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-slow ease-premium group-hover:scale-[1.02]"
+                style={{ objectPosition: featured.image.position ?? 'center' }}
+              />
             </div>
-        </div>
-    );
+            <div className="flex flex-col justify-center p-6 md:p-10 lg:p-12">
+              <p className="eyebrow">Featured</p>
+              <h2 className="mt-4 text-balance text-h2 text-fg">{featured.title}</h2>
+              <p className="mt-4 max-w-[52ch] text-body-lg text-muted">{featured.excerpt}</p>
+              <div className="mt-6">
+                <PostMeta post={featured} />
+              </div>
+              <ReadMore />
+            </div>
+          </Link>
+        </Reveal>
+
+        {/* Latest */}
+        {rest.length > 0 && (
+          <section aria-labelledby="blog-latest" className="mt-20">
+            <h2 id="blog-latest" className="text-h3 text-fg">
+              Latest
+            </h2>
+            <ul className={`mt-6 grid gap-4 ${rest.length > 1 ? 'md:grid-cols-2' : ''}`}>
+              {rest.map((post, i) => (
+                <Reveal as="li" key={post.to} delay={revealDelay(i)}>
+                  <Link
+                    to={post.to}
+                    className={`group flex h-full flex-col overflow-hidden rounded border border-line bg-surface transition-colors duration-base ease-premium hover:border-line-strong ${rest.length === 1 ? 'md:flex-row' : ''}`}
+                  >
+                    <div
+                      className={`overflow-hidden border-b border-line bg-surface-2 ${rest.length === 1 ? 'md:w-2/5 md:shrink-0 md:border-b-0 md:border-r' : ''}`}
+                    >
+                      <img
+                        src={post.image.src}
+                        width={post.image.width}
+                        height={post.image.height}
+                        alt={post.image.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className={`aspect-[16/9] w-full object-cover transition-transform ${rest.length === 1 ? 'md:h-full' : ''} duration-slow ease-premium group-hover:scale-[1.02]`}
+                        style={{ objectPosition: post.image.position ?? 'center' }}
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-6 md:p-8">
+                      <PostMeta post={post} />
+                      <h3 className="mt-3 text-balance text-h3 text-fg">{post.title}</h3>
+                      <p className="mt-3 text-body text-muted">{post.excerpt}</p>
+                      <div className="mt-auto">
+                        <ReadMore />
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* Guides */}
+        <section aria-labelledby="blog-guides" className="mt-20">
+          <h2 id="blog-guides" className="text-h3 text-fg">
+            Guides
+          </h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2">
+            {GUIDES.map((guide, i) => (
+              <Reveal as="li" key={guide.to} delay={revealDelay(i)}>
+                <Link
+                  to={guide.to}
+                  className="group flex h-full flex-col rounded border border-line bg-surface p-6 transition-colors duration-base ease-premium hover:border-line-strong md:p-8"
+                >
+                  <p className="eyebrow">{guide.label}</p>
+                  <h3 className="mt-4 text-h3 text-fg">{guide.title}</h3>
+                  <p className="mt-3 text-body text-muted">{guide.excerpt}</p>
+                  <div className="mt-auto">
+                    <ReadMore label={guide.to === 'cockpit-rule' ? 'Try the framework' : 'Read the guide'} />
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+
+        {/* CTA */}
+        <Reveal className="mt-20">
+          <Card className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="text-h3 text-fg">Want this done for you?</h2>
+              <p className="mt-2 max-w-[56ch] text-body text-muted">
+                We run inbox, calendar, content and finance ops for founders. From {SITE_CONFIG.priceFrom}.
+              </p>
+            </div>
+            <CtaLink source="blog" className="shrink-0" />
+          </Card>
+        </Reveal>
+      </div>
+    </>
+  );
 };

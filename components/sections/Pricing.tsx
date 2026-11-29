@@ -1,131 +1,103 @@
 import React from 'react';
+import { Check, ShieldCheck } from 'lucide-react';
+import { PRICING, PRICING_TIERS, SITE_CONFIG } from '../../constants';
+import { Badge } from '../ui/Badge';
+import { Card } from '../ui/Card';
+import { CtaLink } from '../ui/CtaLink';
+import { Reveal, revealDelay } from '../ui/Reveal';
 import { Section } from '../ui/Section';
-import { PRICING_TIERS } from '../../constants';
-import { Check } from 'lucide-react';
-import { Button } from '../ui/Button';
-import { motion } from 'framer-motion';
+import { SectionHeader } from '../ui/SectionHeader';
 
-export const Pricing: React.FC = () => {
-  return (
-    <Section id="pricing" className="bg-white dark:bg-brand-black pt-20 pb-20 md:pt-32 md:pb-32 transition-colors duration-300">
-      <div className="mb-12 md:mb-20 text-center">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-bold text-brand-black dark:text-white mb-4 uppercase tracking-tight transition-colors duration-300"
-        >
-          Choose Your Arsenal.<br />
-          Ascend to Operational Mastery.
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-brand-neutral-500 uppercase tracking-widest text-xs px-4"
-        >
-          ExponentOS is a strategic investment that scales with your ambition.
-        </motion.p>
-      </div>
+export const Pricing: React.FC = () => (
+  <Section id="pricing" tone="default" width="wide" labelledBy="pricing-title">
+    <SectionHeader
+      eyebrow={PRICING.eyebrow}
+      title={PRICING.title}
+      lede={PRICING.lede}
+      titleId="pricing-title"
+      align="center"
+      className="max-w-narrow"
+    />
 
-      <div className="max-w-[1600px] mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 border-t border-l border-brand-neutral-200 dark:border-brand-neutral-800 transition-colors duration-300">
-          {PRICING_TIERS.map((tier, index) => {
-            const isHighlight = tier.highlight;
+    <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+      {PRICING_TIERS.map((tier, i) => {
+        const titleId = `tier-${tier.id}`;
+        return (
+          <Reveal as="li" key={tier.id} delay={revealDelay(i)} className="flex">
+            <Card
+              as="article"
+              aria-labelledby={titleId}
+              padding={false}
+              className={`flex w-full flex-col p-6 ${tier.highlight ? 'border-accent ring-1 ring-accent/30 dark:border-accent/60 dark:ring-accent/20' : ''}`}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 id={titleId} className="text-h3 text-fg">
+                  {tier.name}
+                </h3>
+                {tier.badge && <Badge tone="accent">{tier.badge}</Badge>}
+              </div>
+              <p className="mt-1 min-h-[2.5rem] text-small text-muted">{tier.tagline}</p>
 
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`
-                  flex flex-col p-6 md:p-10 border-r border-b border-brand-neutral-200 dark:border-brand-neutral-800 transition-all duration-300 relative group
-                  ${isHighlight
-                    ? 'bg-brand-black dark:bg-brand-neutral-100 text-white dark:text-brand-black md:scale-[1.08] z-20 shadow-2xl origin-bottom md:py-16'
-                    : 'bg-transparent hover:bg-brand-neutral-50 dark:hover:bg-brand-neutral-900'}
-                `}
-              >
-                {/* Holographic Hover Borders */}
-                <div className="absolute top-0 left-0 w-full h-[1px] bg-brand-red/0 group-hover:bg-brand-red/100 transition-colors duration-300"></div>
-                <div className="absolute bottom-0 left-0 w-full h-[1px] bg-brand-red/0 group-hover:bg-brand-red/100 transition-colors duration-300"></div>
-                <div className="absolute top-0 left-0 w-[1px] h-full bg-brand-red/0 group-hover:bg-brand-red/100 transition-colors duration-300"></div>
-                <div className="absolute top-0 right-0 w-[1px] h-full bg-brand-red/0 group-hover:bg-brand-red/100 transition-colors duration-300"></div>
+              <p className="mt-6 flex items-baseline gap-1">
+                <span className="text-[2.5rem] font-semibold leading-none tracking-tight tabular-nums text-fg">
+                  ${tier.price.toLocaleString('en-US')}
+                </span>
+                <span className="text-body text-muted">/mo</span>
+              </p>
 
-                {/* Highlight Banner */}
-                {isHighlight && (
-                  <div className="absolute top-0 left-0 w-full h-1 bg-brand-red animate-pulse"></div>
-                )}
+              <ul className="mt-6 space-y-3 text-small">
+                {tier.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-fg">
+                    <Check
+                      aria-hidden="true"
+                      className={`mt-0.5 h-4 w-4 shrink-0 ${tier.highlight ? 'text-accent-fg' : 'text-muted'}`}
+                    />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
 
-                <div className="mb-8 relative z-10">
-                  <div className="flex justify-between items-start mb-4">
-                    <h3 className={`text-xs font-bold uppercase tracking-widest ${isHighlight ? 'text-brand-red' : 'text-brand-black dark:text-white'}`}>
-                      {tier.name}
-                    </h3>
-                    {isHighlight && (
-                      <span className="flex items-center gap-2 px-2 py-1 bg-brand-red text-white text-[8px] font-bold uppercase tracking-widest">
-                        Recommended
-                      </span>
-                    )}
-                  </div>
+              <div className="mt-auto pt-8">
+                <CtaLink
+                  source={`pricing-${tier.id}`}
+                  tier={tier.id}
+                  fullWidth
+                  variant={tier.highlight ? 'primary' : 'outline'}
+                  showArrow={false}
+                >
+                  {tier.cta}
+                </CtaLink>
+              </div>
+            </Card>
+          </Reveal>
+        );
+      })}
+    </ul>
 
-                  <div className="flex items-baseline gap-1 mb-6">
-                    <span className={`text-5xl font-bold tracking-tighter transition-colors duration-300 ${isHighlight ? 'text-white dark:text-brand-black' : 'text-brand-black dark:text-white'}`}>
-                      ${tier.price}
-                    </span>
-                    <span className={`text-xs uppercase font-mono ${isHighlight ? 'text-brand-neutral-400 dark:text-brand-neutral-500' : 'text-brand-neutral-500 dark:text-brand-neutral-600'}`}>
-                      /mo
-                    </span>
-                  </div>
-                  <p className={`text-sm leading-relaxed min-h-[40px] font-medium ${isHighlight ? 'text-brand-neutral-300 dark:text-brand-neutral-600' : 'text-brand-neutral-600 dark:text-brand-neutral-400'}`}>
-                    {tier.description}
-                  </p>
-                </div>
+    <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-small text-muted">
+      {SITE_CONFIG.reassurance.map((r) => (
+        <li key={r} className="flex items-center gap-2">
+          <Check aria-hidden="true" className="h-4 w-4 text-muted" />
+          {r}
+        </li>
+      ))}
+    </ul>
 
-                <div className="flex-grow space-y-5 mb-12 relative z-10">
-                  {tier.features.map((feature, idx) => (
-                    <motion.div
-                      key={idx}
-                      initial={{ opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.2 + (idx * 0.05) }}
-                      className="flex items-start gap-3"
-                    >
-                      <Check className={`w-4 h-4 mt-0.5 shrink-0 ${isHighlight ? 'text-brand-red' : 'text-brand-neutral-400 dark:text-brand-neutral-600'}`} />
-                      <span className={`text-xs font-medium ${isHighlight ? 'text-brand-neutral-200 dark:text-brand-neutral-800' : 'text-brand-neutral-700 dark:text-brand-neutral-300'}`}>
-                        {feature}
-                      </span>
-                    </motion.div>
-                  ))}
-                </div>
-
-                <div className="mt-auto relative z-10">
-                  <Button
-                    variant={isHighlight ? 'secondary' : 'outline'}
-                    fullWidth
-                    size="md"
-                    className={isHighlight ? '!border-transparent shadow-lg hover:shadow-xl' : ''}
-                    onClick={() => {
-                      import('../../utils/analytics').then(({ Analytics }) => {
-                        Analytics.track('pricing_plan_selected', {
-                          tier: tier.name,
-                          price: tier.price
-                        });
-                        window.open('https://calendar.app.google/w9U9vMTWTaDKa9gi9', '_blank');
-                      });
-                    }}
-                  >
-                    Initialize
-                  </Button>
-                </div>
-              </motion.div>
-            );
-          })}
+    <Reveal className="mx-auto mt-12 max-w-content">
+      <Card className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-start gap-4">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-line bg-surface-2">
+            <ShieldCheck aria-hidden="true" className="h-5 w-5 text-accent-fg" />
+          </div>
+          <div>
+            <h3 className="text-h3 text-fg">{SITE_CONFIG.guarantee.title}</h3>
+            <p className="mt-1 max-w-[60ch] text-body text-muted">{SITE_CONFIG.guarantee.full}</p>
+          </div>
         </div>
-      </div>
-    </Section>
-  );
-};
+        <div className="shrink-0">
+          <CtaLink source="guarantee" variant="outline" />
+        </div>
+      </Card>
+    </Reveal>
+  </Section>
+);

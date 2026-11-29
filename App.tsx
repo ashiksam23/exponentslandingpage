@@ -1,119 +1,117 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Header } from './components/layout/Header';
+import { StickyCTA } from './components/layout/StickyCTA';
 import { Footer } from './components/sections/Footer';
 import { Home } from './components/pages/Home';
-import { BlogPost } from './components/pages/BlogPost';
-import { CaseStudies } from './components/pages/CaseStudies';
-import { Blog } from './components/pages/Blog';
-import { PostSovereignty } from './components/pages/PostSovereignty';
-import { PostCoS } from './components/pages/PostCoS';
-import { CockpitRule } from './components/pages/CockpitRule';
+import { PAGE_LOADERS, navigate, prefersReducedMotion, useCurrentPage } from './lib/router';
+import { applySeo } from './lib/seo';
+import { Analytics } from './utils/analytics';
 
-// Route configuration
-const ROUTES: Record<string, 'home' | 'blueprint' | 'casestudies' | 'blog' | 'post-sovereignty' | 'post-cos' | 'cockpit-rule'> = {
-  '/': 'home',
-  '/blueprint': 'blueprint',
-  '/case-studies': 'casestudies',
-  '/blog': 'blog',
-  '/blog/operational-sovereignty': 'post-sovereignty',
-  '/blog/ai-chief-of-staff': 'post-cos',
-  '/cockpit-rule': 'cockpit-rule',
-};
+// Route-level code splitting: every non-home page is its own chunk (loaders shared with prefetch()).
+const BlogPost = lazy(() => PAGE_LOADERS.blueprint().then((m) => ({ default: m.BlogPost })));
+const CaseStudies = lazy(() => PAGE_LOADERS.casestudies().then((m) => ({ default: m.CaseStudies })));
+const Blog = lazy(() => PAGE_LOADERS.blog().then((m) => ({ default: m.Blog })));
+const PostSovereignty = lazy(() => PAGE_LOADERS['post-sovereignty']().then((m) => ({ default: m.PostSovereignty })));
+const PostCoS = lazy(() => PAGE_LOADERS['post-cos']().then((m) => ({ default: m.PostCoS })));
+const CockpitRule = lazy(() => PAGE_LOADERS['cockpit-rule']().then((m) => ({ default: m.CockpitRule })));
+const NotFound = lazy(() => PAGE_LOADERS.notfound().then((m) => ({ default: m.NotFound })));
 
-// Reverse lookup for navigation
-const PAGE_TO_PATH: Record<string, string> = {
-  'home': '/',
-  'blueprint': '/blueprint',
-  'casestudies': '/case-studies',
-  'blog': '/blog',
-  'post-sovereignty': '/blog/operational-sovereignty',
-  'post-cos': '/blog/ai-chief-of-staff',
-  'cockpit-rule': '/cockpit-rule',
-};
-
-function getPageFromPath(pathname: string): 'home' | 'blueprint' | 'casestudies' | 'blog' | 'post-sovereignty' | 'post-cos' | 'cockpit-rule' {
-  return ROUTES[pathname] || 'home';
+function scrollToHash(hash: string) {
+  const id = decodeURIComponent(hash.replace(/^#/, ''));
+  if (!id) return;
+  let frames = 0;
+  const attempt = () => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    } else if (frames++ < 30) {
+      requestAnimationFrame(attempt);
+    }
+  };
+  attempt();
 }
 
 function App() {
-  // Default to dark mode
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    typeof document === 'undefined' ? true : document.documentElement.classList.contains('dark')
+  );
+  const currentPage = useCurrentPage();
+  const isFirstRender = useRef(true);
 
-  // Path-based Router State
-  const [currentPage, setCurrentPage] = useState<'home' | 'blueprint' | 'casestudies' | 'blog' | 'post-sovereignty' | 'post-cos' | 'cockpit-rule'>(() => {
-    if (typeof window !== 'undefined') {
-      return getPageFromPath(window.location.pathname);
-    }
-    return 'home';
-  });
-
-  // Toggle handler
-  const toggleTheme = () => {
-    setIsDark(!isDark);
-  };
-
-  // Navigation Handler using History API
-  const navigateTo = (page: 'home' | 'blueprint' | 'casestudies' | 'blog' | 'post-sovereignty' | 'post-cos' | 'cockpit-rule') => {
-    const path = PAGE_TO_PATH[page] || '/';
-    window.history.pushState({}, '', path);
-    window.scrollTo(0, 0);
-    setCurrentPage(page);
-
-    // Track Page View
-    import('./utils/analytics').then(({ Analytics }) => {
-      Analytics.pageView(page);
+  const toggleTheme = useCallback(() => {
+    setIsDark((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle('dark', next);
+      try {
+        localStorage.setItem('theme', next ? 'dark' : 'light');
+      } catch {
+        /* storage unavailable */
+      }
+      return next;
     });
-  };
-
-  // Listen for browser back/forward buttons (popstate)
-  useEffect(() => {
-    const handlePopState = () => {
-      const page = getPageFromPath(window.location.pathname);
-      setCurrentPage(page);
-      window.scrollTo(0, 0);
-
-      // Track Page View
-      import('./utils/analytics').then(({ Analytics }) => {
-        Analytics.pageView(page);
-      });
-    };
-
-    window.addEventListener('popstate', handlePopState);
-
-    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Theme Effect
   useEffect(() => {
-    const html = document.documentElement;
-    if (isDark) {
-      html.classList.add('dark');
-      html.classList.remove('light');
-    } else {
-      html.classList.remove('dark');
-      html.classList.add('light');
+    applySeo(currentPage);
+    Analytics.pageView(window.location.pathname);
+
+    if (window.location.hash) {
+      scrollToHash(window.location.hash);
+    } else if (!isFirstRender.current) {
+      window.scrollTo(0, 0);
     }
-  }, [isDark]);
+
+    if (!isFirstRender.current) {
+      document.getElementById('main')?.focus({ preventScroll: true });
+    }
+    isFirstRender.current = false;
+  }, [currentPage]);
+
+  let page: React.ReactNode;
+  switch (currentPage) {
+    case 'home':
+      page = <Home />;
+      break;
+    case 'blueprint':
+      page = <BlogPost onNavigate={navigate} />;
+      break;
+    case 'casestudies':
+      page = <CaseStudies onNavigate={navigate} />;
+      break;
+    case 'blog':
+      page = <Blog onNavigate={navigate} />;
+      break;
+    case 'post-sovereignty':
+      page = <PostSovereignty onNavigate={navigate} />;
+      break;
+    case 'post-cos':
+      page = <PostCoS onNavigate={navigate} />;
+      break;
+    case 'cockpit-rule':
+      page = <CockpitRule onNavigate={navigate} />;
+      break;
+    default:
+      page = <NotFound />;
+  }
 
   return (
-    <main className="w-full min-h-screen bg-white dark:bg-brand-black text-brand-black dark:text-white selection:bg-brand-red selection:text-white transition-colors duration-300">
+    <MotionConfig reducedMotion="user">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Header
         isDark={isDark}
         toggleTheme={toggleTheme}
-        onNavigate={navigateTo}
+        onNavigate={navigate}
         currentPage={currentPage}
       />
-
-      {currentPage === 'home' && <Home />}
-      {currentPage === 'blueprint' && <BlogPost onNavigate={navigateTo} />}
-      {currentPage === 'casestudies' && <CaseStudies onNavigate={navigateTo} />}
-      {currentPage === 'blog' && <Blog onNavigate={navigateTo} />}
-      {currentPage === 'post-sovereignty' && <PostSovereignty onNavigate={navigateTo} />}
-      {currentPage === 'post-cos' && <PostCoS onNavigate={navigateTo} />}
-      {currentPage === 'cockpit-rule' && <CockpitRule onNavigate={navigateTo} />}
-
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Suspense fallback={<div className="min-h-screen" />}>{page}</Suspense>
+      </main>
       <Footer />
-    </main>
+      <StickyCTA />
+    </MotionConfig>
   );
 }
 

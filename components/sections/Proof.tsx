@@ -1,144 +1,272 @@
-import React from 'react';
+import React, { useId, useRef, useState } from 'react';
+import { MODULES } from '../../constants';
+import type { Module } from '../../types';
+import { Badge } from '../ui/Badge';
+import { Card } from '../ui/Card';
+import { Eyebrow } from '../ui/Eyebrow';
+import { Reveal, revealDelay } from '../ui/Reveal';
 import { Section } from '../ui/Section';
-import { FEATURES } from '../../constants';
-import { Square, Zap, Box, ArrowRight, Database } from 'lucide-react';
-import { motion, Variants } from 'framer-motion';
-import { triggerHaptic } from '../../utils/haptics';
+import { SectionHeader } from '../ui/SectionHeader';
+
+// Copy for this section is not in constants.ts (reported to the main session).
+const COPY = {
+  eyebrow: 'What we do',
+  title: 'What we take off your plate',
+  lede: 'Three modules, run by AI and checked by people.',
+};
+
+/* ---------------------------------------------------------------------------
+ * Product-UI mocks (decorative, aria-hidden). Illustrative only.
+ * ------------------------------------------------------------------------- */
+
+/** Hand-picked "scheduled" days so the calendar reads as a plan, not a pattern. */
+const SCHEDULED = new Set([0, 2, 4, 8, 10, 13, 15, 17, 19, 22, 24, 27, 29, 31, 36]);
+
+const MockFrame: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
+  <div aria-hidden="true" className="rounded border border-line bg-surface-2 p-4">
+    <div className="mb-4 flex items-center justify-between">
+      <span className="eyebrow">{label}</span>
+      <span className="font-mono text-xs text-subtle">Example</span>
+    </div>
+    {children}
+  </div>
+);
+
+const ContentMock: React.FC = () => (
+  <MockFrame label="Content calendar">
+    <div className="grid grid-cols-7 gap-1.5">
+      {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
+        <span key={i} className="pb-1 text-center font-mono text-xs text-subtle">
+          {d}
+        </span>
+      ))}
+      {Array.from({ length: 42 }, (_, i) => (
+        <span
+          key={i}
+          className={`h-7 rounded-sm border ${
+            SCHEDULED.has(i) ? 'border-accent/40 bg-accent/50' : 'border-line bg-line/60'
+          }`}
+        />
+      ))}
+    </div>
+    <p className="mt-4 text-small text-muted">May content calendar · 42 pieces</p>
+  </MockFrame>
+);
+
+const INBOX_ROWS: { label: string; count: string; strong?: boolean }[] = [
+  { label: 'Needs you', count: '4', strong: true },
+  { label: 'Handled', count: '27' },
+  { label: 'Invoices: 3 reminders queued', count: '3' },
+];
+
+const InboxMock: React.FC = () => (
+  <MockFrame label="Daily Digest">
+    <ul className="divide-y divide-line rounded border border-line bg-surface">
+      {INBOX_ROWS.map((r) => (
+        <li key={r.label} className="flex items-center justify-between gap-4 px-3 py-3">
+          <span className="flex items-center gap-2.5 text-small text-fg">
+            <span className={`h-1.5 w-1.5 rounded-full ${r.strong ? 'bg-accent' : 'bg-line-strong'}`} />
+            {r.label}
+          </span>
+          <span
+            className={`rounded-full border px-2 py-0.5 font-mono text-xs tabular-nums ${
+              r.strong ? 'border-accent/30 bg-accent/10 text-accent-fg' : 'border-line bg-surface-2 text-muted'
+            }`}
+          >
+            {r.count}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </MockFrame>
+);
+
+const DecksMock: React.FC = () => (
+  <MockFrame label="Deck outline">
+    <div className="grid grid-cols-3 gap-3">
+      {['Narrative', 'Proof', 'Next steps'].map((s, i) => (
+        <div key={s}>
+          <div className="flex aspect-video flex-col justify-between rounded border border-line bg-surface p-2">
+            <span className="h-1 w-2/3 rounded-full bg-line-strong" />
+            <span className="space-y-1">
+              <span className="block h-1 w-full rounded-full bg-line" />
+              <span className={`block h-1 w-1/2 rounded-full ${i === 0 ? 'bg-accent/50' : 'bg-line'}`} />
+            </span>
+          </div>
+          <span className="mt-2 block text-xs text-muted">
+            {String(i + 1).padStart(2, '0')} · {s}
+          </span>
+        </div>
+      ))}
+    </div>
+    <p className="mt-4 text-small text-muted">Delivered within 24 hours</p>
+  </MockFrame>
+);
+
+const MOCKS: Record<string, React.FC> = {
+  content: ContentMock,
+  'inbox-ar': InboxMock,
+  decks: DecksMock,
+};
+
+/* ---------------------------------------------------------------------------
+ * Module detail (shared by desktop tab panel and mobile cards)
+ * ------------------------------------------------------------------------- */
+
+const ModuleDetail: React.FC<{ module: Module; showTitle?: boolean }> = ({ module, showTitle = false }) => {
+  const Mock = MOCKS[module.id];
+  const Icon = module.icon;
+  return (
+    <>
+      {showTitle && (
+        <div className="mb-6 flex items-start gap-3">
+          <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-accent-fg" />
+          <h3 className="text-h3 text-fg">{module.title}</h3>
+        </div>
+      )}
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <Eyebrow as="p">The problem</Eyebrow>
+          <p className="mt-2 text-body text-muted">{module.problem}</p>
+        </div>
+        <div>
+          <Eyebrow as="p">What we do</Eyebrow>
+          <p className="mt-2 text-body text-fg">{module.solution}</p>
+        </div>
+      </div>
+      <ul className="mt-6 flex flex-wrap gap-2" aria-label="What you get">
+        {module.outputs.map((o) => (
+          <li key={o}>
+            <Badge>{o}</Badge>
+          </li>
+        ))}
+      </ul>
+      {Mock && (
+        <div className="mt-6">
+          <Mock />
+        </div>
+      )}
+    </>
+  );
+};
+
+/* ---------------------------------------------------------------------------
+ * Section
+ * ------------------------------------------------------------------------- */
 
 export const Proof: React.FC = () => {
-  // Mapping angular icons manually to match Brand System "No curves"
-  const getIcon = (index: number) => {
-    switch(index) {
-      case 0: return Zap;    // Manifesto Machine
-      case 1: return Database; // Financial/Inbox
-      case 2: return Square; // Boardroom/Deck
-      default: return Square;
+  const [active, setActive] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const uid = useId().replace(/:/g, '');
+  const tabId = (i: number) => `module-tab-${uid}-${i}`;
+  const panelId = (i: number) => `module-panel-${uid}-${i}`;
+
+  const select = (i: number) => {
+    const n = MODULES.length;
+    const next = ((i % n) + n) % n;
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, i: number) => {
+    switch (e.key) {
+      case 'ArrowDown':
+      case 'ArrowRight':
+        e.preventDefault();
+        select(i + 1);
+        break;
+      case 'ArrowUp':
+      case 'ArrowLeft':
+        e.preventDefault();
+        select(i - 1);
+        break;
+      case 'Home':
+        e.preventDefault();
+        select(0);
+        break;
+      case 'End':
+        e.preventDefault();
+        select(MODULES.length - 1);
+        break;
     }
   };
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, x: 50 },
-    show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } }
-  };
+  const current = MODULES[active];
 
   return (
-    <Section id="how-it-works" className="bg-brand-neutral-50 dark:bg-brand-neutral-950 border-b border-brand-neutral-200 dark:border-brand-neutral-900 relative overflow-hidden">
-      
-      {/* Technical Blueprint Background */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05]" 
-           style={{ 
-             backgroundImage: 'radial-gradient(#999 1px, transparent 1px)', 
-             backgroundSize: '20px 20px' 
-           }}>
-      </div>
+    <Section id="what-we-do" tone="subtle" labelledBy="what-we-do-title">
+      <SectionHeader eyebrow={COPY.eyebrow} title={COPY.title} lede={COPY.lede} titleId="what-we-do-title" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 relative z-10">
-        
-        {/* Text Content */}
-        <div className="lg:col-span-4">
-          <div className="relative lg:sticky top-0 lg:top-32">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-4xl md:text-5xl font-bold text-brand-black dark:text-white mb-8 tracking-tight uppercase leading-[0.9] transition-colors duration-300">
-                Strategic<br/>
-                <span className="text-brand-red">Weaponry</span>
-              </h2>
-              <p className="text-brand-neutral-600 dark:text-brand-neutral-400 text-lg mb-8">
-                Powered by the AI Core. Three distinct modules to reclaim your time.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              initial={{ width: 0 }}
-              whileInView={{ width: 96 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              className="hidden lg:block h-px bg-brand-red mb-8" 
-            />
-            
-            <motion.p 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.6 }}
-              className="text-xs font-mono text-brand-neutral-500 dark:text-brand-neutral-600 uppercase tracking-widest hidden lg:block"
-            >
-              // Select a module for details
-            </motion.p>
+      {/* Desktop: vertical tabs */}
+      <div className="mt-16 hidden gap-8 lg:grid lg:grid-cols-12">
+        <Reveal className="lg:col-span-5">
+          <div role="tablist" aria-orientation="vertical" aria-label="Modules" className="flex flex-col gap-2">
+            {MODULES.map((m, i) => {
+              const selected = i === active;
+              const Icon = m.icon;
+              return (
+                <button
+                  key={m.id}
+                  ref={(el) => {
+                    tabRefs.current[i] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={tabId(i)}
+                  aria-selected={selected}
+                  aria-controls={panelId(i)}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActive(i)}
+                  onKeyDown={(e) => onKeyDown(e, i)}
+                  className={`relative flex w-full items-start gap-4 rounded border p-5 text-left transition-colors duration-fast ease-premium ${
+                    selected ? 'border-line-strong bg-surface' : 'border-transparent hover:bg-surface/60'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-y-0 left-0 w-0.5 transition-colors duration-fast ${selected ? 'bg-accent' : 'bg-transparent'}`}
+                  />
+                  <Icon aria-hidden="true" className={`mt-0.5 h-5 w-5 shrink-0 ${selected ? 'text-accent-fg' : 'text-subtle'}`} />
+                  <span>
+                    <span className="block text-h3 text-[1.125rem] text-fg">{m.title}</span>
+                    <span className="mt-1 block text-small text-muted">{m.problem}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        </div>
+        </Reveal>
 
-        {/* Cards Layout */}
-        <motion.div 
-          className="lg:col-span-8 grid grid-cols-1 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-10%" }}
-        >
-          {FEATURES.map((feature, index) => {
-            const Icon = getIcon(index);
-            return (
-              <motion.div 
-                key={index}
-                variants={cardVariants}
-                onClick={() => triggerHaptic('light')} // Haptic feedback on tap
-                className="group relative bg-white dark:bg-brand-black border border-brand-neutral-200 dark:border-brand-neutral-800 p-6 md:p-10 hover:border-brand-red/50 dark:hover:border-brand-red/50 transition-all duration-500 overflow-hidden cursor-pointer"
-              >
-                {/* Hover Scan Effect */}
-                <div className="absolute top-0 left-0 w-full h-[2px] bg-brand-red/50 opacity-0 group-hover:opacity-100 group-hover:animate-scan-line transition-opacity duration-300 shadow-[0_0_10px_rgba(226,74,55,0.5)]"></div>
-                
-                {/* Technical Markers */}
-                <div className="absolute top-4 right-4 text-[9px] font-mono text-brand-neutral-300 dark:text-brand-neutral-700 uppercase tracking-widest group-hover:text-brand-red transition-colors">
-                  MOD.0{index + 1}
-                </div>
-
-                <div className="flex flex-col md:flex-row gap-8 items-start">
-                   {/* Icon Box */}
-                   <div className="shrink-0 w-16 h-16 bg-brand-neutral-50 dark:bg-brand-neutral-900 flex items-center justify-center border border-brand-neutral-200 dark:border-brand-neutral-800 group-hover:bg-brand-red group-hover:border-brand-red transition-all duration-300 group-hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:group-hover:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
-                      <Icon className="w-6 h-6 text-brand-black dark:text-white group-hover:text-white stroke-[1.5]" />
-                   </div>
-
-                   <div className="flex-grow">
-                      <h3 className="text-2xl font-bold text-brand-black dark:text-white mb-4 uppercase tracking-wide group-hover:text-brand-red transition-colors duration-300">
-                        {feature.title}
-                      </h3>
-                      
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="relative pl-4 border-l border-brand-neutral-200 dark:border-brand-neutral-800 group-hover:border-brand-neutral-400 transition-colors">
-                          <span className="text-[9px] uppercase tracking-widest text-brand-neutral-400 block mb-2 font-mono">Target Problem</span>
-                          <p className="text-sm text-brand-neutral-600 dark:text-brand-neutral-400 leading-relaxed">{feature.problem}</p>
-                        </div>
-                        <div className="relative pl-4 border-l border-brand-red/50 group-hover:border-brand-red transition-colors">
-                          <span className="text-[9px] uppercase tracking-widest text-brand-red block mb-2 font-mono">Tactical Solution</span>
-                          <p className="text-sm text-brand-black dark:text-white font-medium leading-relaxed">{feature.solution}</p>
-                        </div>
-                      </div>
-                   </div>
-                </div>
-
-                {/* Interaction Hint */}
-                <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-x-2 group-hover:translate-x-0">
-                   <ArrowRight className="w-4 h-4 text-brand-red" />
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+        <Reveal className="lg:col-span-7" delay={revealDelay(1)}>
+          {MODULES.map((m, i) => (
+            <div
+              key={m.id}
+              role="tabpanel"
+              id={panelId(i)}
+              aria-labelledby={tabId(i)}
+              hidden={i !== active}
+              tabIndex={0}
+            >
+              {i === active && (
+                <Card>
+                  <ModuleDetail module={current} />
+                </Card>
+              )}
+            </div>
+          ))}
+        </Reveal>
       </div>
+
+      {/* Below lg: stacked cards */}
+      <ul className="mt-12 space-y-4 lg:hidden">
+        {MODULES.map((m, i) => (
+          <Reveal as="li" key={m.id} delay={revealDelay(i)}>
+            <Card>
+              <ModuleDetail module={m} showTitle />
+            </Card>
+          </Reveal>
+        ))}
+      </ul>
     </Section>
   );
 };

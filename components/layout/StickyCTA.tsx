@@ -1,48 +1,159 @@
-import React, { useState, useEffect } from 'react';
-import { Button } from '../ui/Button';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { X } from 'lucide-react';
 import { SITE_CONFIG } from '../../constants';
+import { useCurrentPage } from '../../lib/router';
+import { CtaLink } from '../ui/CtaLink';
+
+const STORAGE_KEY = 'stickyCtaDismissed';
+const EASE = [0.16, 1, 0.3, 1] as const;
+/** Home: hide while any of these is on screen. */
+const HOME_BLOCKERS = ['hero', 'pricing', 'final-cta'];
+/** Other pages: hide while the footer CTA band is on screen. */
+const PAGE_BLOCKERS = ['final-cta'];
+const SCROLL_THRESHOLD = 600;
+const LOOKUP_TIMEOUT_MS = 1000;
+
+function readDismissed(): boolean {
+  try {
+    return window.sessionStorage.getItem(STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 export const StickyCTA: React.FC = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  const currentPage = useCurrentPage();
+  const [dismissed, setDismissed] = useState<boolean>(readDismissed);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 800) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
+    setVisible(false);
+    if (dismissed || currentPage === 'notfound') return;
+
+    const isHome = currentPage === 'home';
+    const ids = isHome ? HOME_BLOCKERS : PAGE_BLOCKERS;
+    const intersecting = new Map<string, boolean>();
+    let pastThreshold = isHome; // home uses #hero instead of a scroll threshold
+    let heroFound = !isHome;
+    let cancelled = false;
+
+    const recompute = () => {
+      if (cancelled) return;
+      const blocked = ids.some((id) => intersecting.get(id));
+      // On home, stay hidden until #hero has been found and observed.
+      setVisible(heroFound && pastThreshold && !blocked);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) intersecting.set(entry.target.id, entry.isIntersecting);
+      recompute();
+    });
+
+    // Elements may mount late (lazy pages, Suspense): poll for up to 1s.
+    const observed = new Set<string>();
+    const start = performance.now();
+    let pollFrame = 0;
+    const lookup = () => {
+      for (const id of ids) {
+        if (observed.has(id)) continue;
+        const el = document.getElementById(id);
+        if (el) {
+          observed.add(id);
+          if (id === 'hero') {
+            heroFound = true;
+            intersecting.set(id, true); // assume visible until the first callback says otherwise
+          }
+          observer.observe(el);
+        }
+      }
+      if (observed.size < ids.length && performance.now() - start < LOOKUP_TIMEOUT_MS) {
+        pollFrame = window.requestAnimationFrame(lookup);
+      } else if (isHome && !heroFound) {
+        // No hero on this render: fall back to the scroll threshold.
+        heroFound = true;
+        pastThreshold = window.scrollY > SCROLL_THRESHOLD;
+        attachScroll();
+        recompute();
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    let scrollFrame = 0;
+    let scrollAttached = false;
+    const onScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        pastThreshold = window.scrollY > SCROLL_THRESHOLD;
+        recompute();
+      });
+    };
+    function attachScroll() {
+      if (scrollAttached) return;
+      scrollAttached = true;
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    if (!isHome) {
+      pastThreshold = window.scrollY > SCROLL_THRESHOLD;
+      attachScroll();
+    }
+    lookup();
+    recompute();
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      window.cancelAnimationFrame(pollFrame);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+      if (scrollAttached) window.removeEventListener('scroll', onScroll);
+    };
+  }, [currentPage, dismissed]);
+
+  const dismiss = () => {
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, '1');
+    } catch {
+      /* storage unavailable: dismiss for this page view only */
+    }
+    setDismissed(true);
+  };
+
+  const show = visible && !dismissed;
 
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.div
-          initial={{ y: 100 }}
-          animate={{ y: 0 }}
-          exit={{ y: 100 }}
-          className="fixed bottom-0 left-0 w-full z-50 bg-white dark:bg-brand-black border-t border-brand-neutral-200 dark:border-brand-neutral-800 py-4 px-6 transition-colors duration-300"
-        >
-          <div className="container mx-auto flex flex-row items-center justify-between gap-4">
-            <div className="hidden sm:flex items-center gap-2">
-              <span className="w-2 h-2 bg-brand-red animate-pulse"></span>
-              <p className="text-brand-black dark:text-white text-xs uppercase tracking-widest font-bold transition-colors duration-300">
-                Revenue Leak Detected
-              </p>
-            </div>
-            <div className="flex items-center gap-4 w-full sm:w-auto justify-end">
-              <Button variant="primary" size="sm" fullWidth className="sm:w-auto" onClick={() => window.location.href = SITE_CONFIG.ctaLink}>
-                {SITE_CONFIG.ctaText}
-              </Button>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 md:justify-end md:px-6"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+    >
+      <AnimatePresence>
+        {show && (
+          <motion.aside
+            aria-label="Book a call"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            className="pointer-events-auto flex items-center gap-3 rounded-full border border-line bg-surface/90 py-1.5 pl-4 pr-1.5 shadow-xl shadow-black/10 backdrop-blur-md dark:shadow-black/40"
+          >
+            <p className="whitespace-nowrap text-small text-fg">
+              Get your week back
+              <span className="hidden text-muted sm:inline"> · From {SITE_CONFIG.priceFrom}</span>
+            </p>
+            <CtaLink source="sticky" size="sm" className="rounded-full">
+              {SITE_CONFIG.ctaShort}
+            </CtaLink>
+            <button
+              type="button"
+              onClick={dismiss}
+              aria-label="Dismiss"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-fast ease-premium hover:bg-surface-2 hover:text-fg"
+            >
+              <X aria-hidden="true" className="h-3.5 w-3.5" />
+            </button>
+          </motion.aside>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };

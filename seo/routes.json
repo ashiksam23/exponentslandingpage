@@ -1,0 +1,72 @@
+[
+  {
+    "page": "home",
+    "path": "/",
+    "title": "ExponentOS: AI Chief of Staff for Founders, Human-Verified",
+    "description": "ExponentOS takes your inbox, calendar, content and invoicing off your plate. AI does the work, people verify it. Live in 48 hours, from $550/mo.",
+    "ogType": "website"
+  },
+  {
+    "page": "blog",
+    "path": "/blog",
+    "title": "Blog | ExponentOS",
+    "description": "Practical plays on AI leverage, delegation and founder operations from the ExponentOS team.",
+    "ogType": "website",
+    "breadcrumb": ["Home", "Blog"]
+  },
+  {
+    "page": "post-sovereignty",
+    "path": "/blog/operational-sovereignty",
+    "title": "Operational Sovereignty: The Founder's Guide to Administrative Freedom | ExponentOS",
+    "description": "How founders get out of the admin loop: what operational sovereignty means, why hiring alone doesn't fix it, and how AI plus human review does.",
+    "ogType": "article",
+    "image": "/assets/blog/operational-sovereignty.jpg",
+    "datePublished": "2026-01-24",
+    "dateModified": "2026-01-25",
+    "breadcrumb": ["Home", "Blog", "Operational Sovereignty"]
+  },
+  {
+    "page": "post-cos",
+    "path": "/blog/ai-chief-of-staff",
+    "title": "The New Chief of Staff: How AI Is Redefining Executive Support | ExponentOS",
+    "description": "What an AI Chief of Staff actually does, where humans still matter, and how it changes executive support for founders.",
+    "ogType": "article",
+    "image": "/assets/blog/ai-chief-of-staff.jpg",
+    "datePublished": "2026-01-24",
+    "dateModified": "2026-01-25",
+    "breadcrumb": ["Home", "Blog", "The New Chief of Staff"]
+  },
+  {
+    "page": "blueprint",
+    "path": "/blueprint",
+    "title": "The Operational Sovereignty Blueprint: Scale Without Headcount | ExponentOS",
+    "description": "A step-by-step playbook for founders of service businesses to systemize operations with AI and human review, without adding headcount.",
+    "ogType": "article",
+    "datePublished": "2025-05-22",
+    "breadcrumb": ["Home", "Resources", "The Operational Sovereignty Blueprint"]
+  },
+  {
+    "page": "cockpit-rule",
+    "path": "/cockpit-rule",
+    "title": "The Cockpit Rule: Deciding What AI Should Run | ExponentOS",
+    "description": "An interactive framework for deciding which tasks AI should run, which need a human in the loop, and which should stay with you.",
+    "ogType": "article",
+    "datePublished": "2026-02-22",
+    "breadcrumb": ["Home", "Resources", "The Cockpit Rule"]
+  },
+  {
+    "page": "casestudies",
+    "path": "/playbooks",
+    "title": "Playbooks: What We Automate, and How | ExponentOS",
+    "description": "Example workflows from the ExponentOS playbook: inbox, receivables, content and decks, run by AI and checked by people.",
+    "ogType": "website",
+    "breadcrumb": ["Home", "Resources", "Playbooks"]
+  },
+  {
+    "page": "notfound",
+    "path": "/404",
+    "title": "Page not found | ExponentOS",
+    "description": "This page doesn't exist. It may have moved, or the link may be wrong.",
+    "ogType": "website"
+  }
+]
