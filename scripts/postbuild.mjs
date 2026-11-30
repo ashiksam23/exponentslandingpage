@@ -31,7 +31,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
 const ssrEntry = resolve(root, 'dist-ssr/entry-server.js');
-const SITE = 'https://exponentos.com';
+const SITE = 'https://www.exponentos.com';
 const START = '<!--seo:start-->';
 const END = '<!--seo:end-->';
 const ROOT_EMPTY = '<div id="root"></div>';
