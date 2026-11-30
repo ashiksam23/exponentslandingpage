@@ -4,6 +4,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import { PAGE_LOADERS, getPageFromPath } from './lib/router';
+import { inject } from '@vercel/analytics';
+import { injectSpeedInsights } from '@vercel/speed-insights';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -39,3 +41,8 @@ async function boot(root: HTMLElement) {
 }
 
 void boot(rootElement);
+
+// Vercel Web Analytics (page views, incl. client-side navigation) and Speed Insights (real-user Core Web Vitals).
+// Both no-op in development.
+inject();
+injectSpeedInsights();
