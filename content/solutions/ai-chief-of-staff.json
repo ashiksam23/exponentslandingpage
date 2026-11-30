@@ -1,0 +1,135 @@
+{
+  "page": "sol-cos",
+  "kind": "solution",
+  "eyebrow": "Solutions · Executive office",
+  "h1": "An AI chief of staff for your inbox and calendar: drafts in your voice, nothing sent without you",
+  "definition": "An AI chief of staff from ExponentOS is a managed inbox-and-calendar system for executives: a nightly agent triages mail and writes reply drafts inside each thread in your voice, watchers flag moved meetings and buried mail, and nothing is ever sent automatically.",
+  "updated": "2026-11-29",
+  "heroProofIds": [
+    "uc3-draft-share"
+  ],
+  "atAGlance": {
+    "for": "A COO, founder or senior executive whose inbox has outgrown them, or the company or EA function that supports them.",
+    "problem": "Hundreds of messages a week and only a few that matter. Replies go out late or not at all, and calendar changes arrive as invitations nobody reads.",
+    "install": "A nightly agent inside your existing mailbox that triages, drafts replies in your voice and watches your calendar, installed and run for you."
+  },
+  "sections": [
+    {
+      "id": "what-runs-every-night",
+      "heading": "What runs every night?",
+      "body": [
+        "Each night the agent works through the day's mail and leaves the inbox ready for the morning. You open your mail client and find the drafts already sitting in their threads; nothing has been sent."
+      ],
+      "bullets": [
+        {
+          "title": "Inbox triage",
+          "text": "The day's mail is triaged so the few messages that really matter are not lost among the hundreds that do not."
+        },
+        {
+          "title": "Reply drafts inside each thread",
+          "text": "Drafts are written in your voice and saved in the thread itself, in your existing mailbox. You edit, send or delete them as usual.",
+          "proofId": "uc3-draft-share"
+        },
+        {
+          "title": "Calendar watchers",
+          "text": "Moved or cancelled meetings are flagged, so changes that arrive as unread invitations do not catch you out."
+        },
+        {
+          "title": "Promotions rescue",
+          "text": "Important mail that was filed under Promotions is found and brought back to your attention.",
+          "proofId": "uc3-promotions"
+        },
+        {
+          "title": "One-off sweeps",
+          "text": "On request, a sweep goes back through months of mail to find missed opportunities and noisy senders.",
+          "proofId": "uc3-missed-sweep"
+        }
+      ]
+    },
+    {
+      "id": "how-it-learns-your-voice",
+      "heading": "How does it learn your voice?",
+      "body": [
+        "It learns from what you actually send, not from a style questionnaire. Once a week a job compares each draft with the reply you sent, rewrites the voice rules from those pairs and drops any rule the evidence no longer supports.",
+        "The more you edit, the closer the drafts get, and the profile keeps adjusting as the way you write changes."
+      ],
+      "proofIds": [
+        "uc8-voice-profile"
+      ]
+    },
+    {
+      "id": "trusted-with-a-mailbox",
+      "heading": "What makes it safe to trust with a mailbox?",
+      "body": [
+        "It is built so that failures are visible and the agent cannot send or permanently delete anything. Nothing is ever sent automatically: every reply waits as a draft until you send it."
+      ],
+      "bullets": [
+        {
+          "title": "Health check and watchdogs",
+          "text": "A health check confirms the runner is working, and watchdogs catch a run that stalls."
+        },
+        {
+          "title": "Retries and a catch-up window",
+          "text": "If a night's run fails, it retries, and a catch-up window processes anything missed."
+        },
+        {
+          "title": "A pause switch",
+          "text": "You or your EA can stop the agent at any time."
+        },
+        {
+          "title": "No permanent deletes",
+          "text": "A guardrail blocks permanent mailbox deletes, so the agent cannot destroy mail."
+        }
+      ]
+    },
+    {
+      "id": "why-not-a-self-serve-app",
+      "heading": "Why not a self-serve AI email app?",
+      "body": [
+        "Because a self-serve app leaves the setup, the tuning and the monitoring to you. We install the system on your existing inbox, run it each night, watch for failures and keep improving it from your real edits.",
+        "You keep the mail client you already use. There is no new inbox to learn, and the drafts improve because the system learns from what you actually sent, not from a profile you fill in once."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is an AI chief of staff?",
+      "answer": "An AI chief of staff is an AI system that handles the routine work of an executive's inbox and calendar: triaging mail, drafting replies and flagging changes that need attention. Ours is installed and run for you, and it never sends anything on its own."
+    },
+    {
+      "question": "What is the difference between an AI chief of staff and an executive assistant?",
+      "answer": "An AI chief of staff handles the repetitive layer, such as triage, first drafts and calendar watching, while an executive assistant brings judgement, relationships and discretion. The two work best together; we compare them in detail in our guide to AI chief of staff vs executive assistant."
+    },
+    {
+      "question": "Can AI draft emails in my voice without sending them?",
+      "answer": "Yes. Drafts are saved inside each thread in your mailbox and nothing is sent automatically. Each week the voice rules are rewritten from the differences between the drafts and what you actually sent."
+    },
+    {
+      "question": "Is it safe to give AI access to my mailbox?",
+      "answer": "It depends on the guardrails. This system never sends mail on its own, a guardrail blocks permanent deletes, and a pause switch stops it at any time; health checks and watchdogs make any failure visible. Access scopes and where data is processed are agreed with you during setup."
+    },
+    {
+      "question": "Can it support my EA rather than replace them?",
+      "answer": "Yes, and that is often the best setup. Your EA reviews the triage and drafts, keeps the relationships and decides what matters, while the system takes the repetitive first pass off their desk."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Pricing is scoped after a paid Diagnostic, because it depends on the mailboxes, calendars and watchers involved. Book a call and we will explain how the Diagnostic works."
+    }
+  ],
+  "related": [
+    "ind-professional-services",
+    "post-cos",
+    "sol-knowledge",
+    "sol-whatsapp"
+  ],
+  "service": {
+    "name": "AI chief of staff",
+    "serviceType": "AI chief of staff for executives",
+    "areaServed": [
+      "IN",
+      "US"
+    ],
+    "audience": "Executives and the EA functions that support them"
+  }
+}

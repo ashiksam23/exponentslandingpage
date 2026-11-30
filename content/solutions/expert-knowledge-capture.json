@@ -1,0 +1,92 @@
+{
+  "page": "sol-knowledge",
+  "kind": "solution",
+  "eyebrow": "Solutions · Expert knowledge capture",
+  "h1": "Turn your best reviewer's judgement into a skill that runs on every job",
+  "definition": "Expert knowledge capture is how ExponentOS turns tribal knowledge into a written AI skill. Interviews, handwritten notes and an expert's real review replies become checklists, red flags and a fixed output format, which then run as a fresh reviewer agent or an encoded step on every engagement, so the standard no longer depends on one person.",
+  "updated": "2026-11-29",
+  "heroProofIds": [
+    "uc8-ledger-step"
+  ],
+  "atAGlance": {
+    "for": "Firms with key-person risk: a principal whose review method sets the standard, or a senior who is about to leave.",
+    "problem": "The standard lives in one person's head, and it slips whenever they are not in the loop.",
+    "install": "A written skill built from the expert's own words and reviews, run on every job and updated as new evidence comes in."
+  },
+  "sections": [
+    {
+      "id": "key-person-risk",
+      "heading": "What is key-person risk in a firm?",
+      "body": [
+        "Key-person risk (often called key-man risk in India) is the exposure a firm carries when its quality depends on one person's judgement. In many professional-services firms that person is a partner or senior reviewer whose method has never been written down.",
+        "When they are busy, on leave or gone, the review still happens, but the standard slips. The parts that matter most, such as the exceptions, the red flags and the way a senior actually reads a file, are rarely in any SOP."
+      ]
+    },
+    {
+      "id": "from-interview-to-skill",
+      "heading": "How does an expert's method become a skill?",
+      "body": [
+        "In four steps, built from what the expert actually does rather than what a template says they should do."
+      ],
+      "ordered": true,
+      "bullets": [
+        {
+          "title": "Gather the evidence",
+          "text": "We work from interviews, handwritten notes and the expert's real review replies on real jobs."
+        },
+        {
+          "title": "Write the skill",
+          "text": "The method becomes a written skill with checklists, red flags and a fixed output format, in the expert's own words where possible.",
+          "proofId": "uc8-engineer-skill"
+        },
+        {
+          "title": "Run it on every job",
+          "text": "The skill runs as a fresh reviewer agent that has not seen the work, or as an encoded step that runs on every engagement.",
+          "proofId": "uc8-ledger-step"
+        },
+        {
+          "title": "Keep it current",
+          "text": "The skill is updated from new evidence, such as the expert's later reviews or your team's corrections, and rules the evidence no longer supports are dropped.",
+          "proofId": "uc8-voice-profile"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do you capture tribal knowledge before someone leaves?",
+      "answer": "Start with their real work, not a blank SOP. We interview the expert, collect their notes and the replies they actually wrote on real reviews, and turn that into a written skill the expert can correct while they are still there."
+    },
+    {
+      "question": "How do I standardise partner review across staff?",
+      "answer": "Write the partner's method down as checklists, red flags and a fixed output format, then run it on every job. Staff receive the same first review whoever prepared the work, and the partner spends their time on the exceptions."
+    },
+    {
+      "question": "Does the expert need to write anything?",
+      "answer": "Very little. We work from interviews, existing notes and the review replies they have already written; the expert's main job is to correct the draft skill until it reads the way they would review."
+    },
+    {
+      "question": "Who owns the skill?",
+      "answer": "Ownership of the skills and engines we build is set out in the engagement terms, agreed before the build starts. We can walk you through the terms on a call."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Pricing is scoped after a paid Diagnostic, because it depends on how many experts and methods are involved and where the skill has to run. Book a call and we will explain how the Diagnostic works."
+    }
+  ],
+  "related": [
+    "ind-professional-services",
+    "ind-accounting",
+    "sol-review",
+    "sol-audit"
+  ],
+  "service": {
+    "name": "Expert knowledge capture",
+    "serviceType": "Tribal knowledge capture as AI skills",
+    "areaServed": [
+      "IN",
+      "US"
+    ],
+    "audience": "Professional-services firms with key-person risk"
+  }
+}

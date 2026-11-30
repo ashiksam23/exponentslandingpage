@@ -1,0 +1,147 @@
+{
+  "page": "sol-whatsapp",
+  "kind": "solution",
+  "eyebrow": "Solutions · WhatsApp AI desk",
+  "h1": "A WhatsApp AI desk for your team: requests in, checked work out",
+  "definition": "A WhatsApp AI desk is an AI agent for business teams that takes your staff's requests on WhatsApp, does the work on your firm's tested engines and posts the result back. Voice notes and screenshots come in, an independent reviewer checks anything bound for a client, and every job is logged. It is an operations desk, not a support chatbot.",
+  "updated": "2026-11-29",
+  "heroProofIds": [
+    "uc2-replay"
+  ],
+  "atAGlance": {
+    "for": "The owner of a professional-services firm whose staff send their requests on WhatsApp.",
+    "problem": "Requests arrive as voice notes, screenshots and half-finished threads, and someone has to relay each one: read it, run the work, check it and post it back.",
+    "install": "An agent in your team's chats that runs the work on tested engines, reviews it before it goes out and logs every job."
+  },
+  "sections": [
+    {
+      "id": "not-a-chatbot",
+      "heading": "How is this different from a WhatsApp chatbot?",
+      "body": [
+        "A WhatsApp chatbot answers your customers; this desk does your team's work. Most WhatsApp AI agents are built for client-facing jobs such as answering FAQs, booking appointments and sending reminders.",
+        "The WhatsApp AI desk sits on the other side of the firm. Your staff send it requests (a voice note asking for a working, a screenshot of a client query, a PDF that needs summarising), and it runs that work inside your firm's own systems, with a log of every job and a review step before anything reaches a client."
+      ],
+      "table": {
+        "caption": "A WhatsApp AI desk compared with a typical WhatsApp chatbot",
+        "columns": [
+          "",
+          "WhatsApp AI desk",
+          "Typical WhatsApp chatbot"
+        ],
+        "rows": [
+          [
+            "Who it serves",
+            "Your team, inside the firm",
+            "Your customers"
+          ],
+          [
+            "What it does",
+            "Runs the work on your firm's tested engines and posts the result back",
+            "Answers questions, books slots, sends reminders"
+          ],
+          [
+            "Review before sending",
+            "An independent reviewer model checks anything going to a client, the principal or a tax position",
+            "Usually none, or a handoff to a person"
+          ],
+          [
+            "Record",
+            "A job ledger: one acknowledgement and one result per job",
+            "A chat history"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "how-a-request-moves",
+      "heading": "How does a request move through the desk?",
+      "body": [
+        "Every request follows the same five steps, and the job ledger makes sure each one gets exactly one acknowledgement and one result."
+      ],
+      "ordered": true,
+      "bullets": [
+        {
+          "title": "Fast, specific acknowledgement",
+          "text": "A small, fast model replies within seconds with what it understood, so the sender knows the job has been picked up."
+        },
+        {
+          "title": "Routing",
+          "text": "The job is classified and sent to the right engine or worker, whether it arrived as text, a voice note, a screenshot or a document."
+        },
+        {
+          "title": "A stronger worker model runs your tested engines",
+          "text": "The numbers come from the same deterministic engines your firm already relies on, not from the language model.",
+          "proofId": "uc2-pdf-pilot"
+        },
+        {
+          "title": "Independent review for anything that matters",
+          "text": "A separate reviewer model checks any output going to a client, to the principal or touching a tax position before it is sent.",
+          "proofId": "uc2-requests"
+        },
+        {
+          "title": "One result per job",
+          "text": "The job ledger allows one acknowledgement and one result per job, and dry-run gates stop a misconfigured start from sending anything at all.",
+          "proofId": "uc2-replay"
+        }
+      ]
+    },
+    {
+      "id": "work-without-a-message",
+      "heading": "What work happens without anyone sending a message?",
+      "body": [
+        "Some jobs run in the background on a schedule or a trigger, with no request needed. Two examples:"
+      ],
+      "bullets": [
+        {
+          "title": "Cover pages from a sheet row",
+          "text": "Audit cover pages are built automatically from a row in the firm's tracking sheet."
+        },
+        {
+          "title": "A timesheet bot",
+          "text": "Staff log their time by text or voice note, and the bot records it without anyone re-typing entries."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can WhatsApp voice notes be turned into tasks?",
+      "answer": "Yes. The desk accepts voice notes, screenshots, documents and text, works out what is being asked and replies with a specific acknowledgement before it starts. The job then runs like any other request and is recorded in the job ledger."
+    },
+    {
+      "question": "How do you stop the agent sending duplicate messages?",
+      "answer": "A job ledger allows exactly one acknowledgement and one result per job, and dry-run gates stop a misconfigured start from sending anything. Before going live, the desk is replay-tested on real messages and the delivery ledger is audited for duplicates."
+    },
+    {
+      "question": "Is anything sent to a client without review?",
+      "answer": "No. Anything going to a client, to the principal or touching a tax position is checked by an independent reviewer model before it is sent. Routine internal replies, such as acknowledgements, go straight back to the sender."
+    },
+    {
+      "question": "Does it work with WhatsApp Business?",
+      "answer": "The desk works in the WhatsApp chats your team already uses. How it connects to your account depends on your setup and is agreed during the Diagnostic, so we can confirm what fits your firm before anything is installed."
+    },
+    {
+      "question": "Is it a customer-support bot?",
+      "answer": "No. It is an internal operations desk for your team's requests: it runs the work and posts checked results back. If you also want a client-facing assistant, we can discuss it during the Diagnostic, but that is not what this system is built for."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Pricing is scoped after a paid Diagnostic, because it depends on which requests the desk handles, which engines it runs and how many people use it. Book a call and we will explain how the Diagnostic works."
+    }
+  ],
+  "related": [
+    "ind-professional-services",
+    "ind-ca-india",
+    "sol-audit",
+    "sol-cos"
+  ],
+  "service": {
+    "name": "WhatsApp AI desk",
+    "serviceType": "WhatsApp AI agent for business teams",
+    "areaServed": [
+      "IN",
+      "US"
+    ],
+    "audience": "Professional-services firms and their teams"
+  }
+}

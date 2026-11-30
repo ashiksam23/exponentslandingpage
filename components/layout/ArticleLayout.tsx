@@ -2,11 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { Page } from '../../types';
 import { PageHeader, type Breadcrumb } from './PageHeader';
+import { buttonClasses } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { CtaLink } from '../ui/CtaLink';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Link } from '../ui/Link';
-import { SITE_CONFIG } from '../../constants';
 
 export interface TocItem {
   id: string;
@@ -28,6 +28,10 @@ export interface ArticleLayoutProps {
   date?: string;
   /** ISO date for the <time> element, e.g. "2026-01-24". */
   dateTime?: string;
+  /** Display date of the last substantive update, e.g. "Nov 29, 2026". */
+  updated?: string;
+  /** ISO date for the updated <time> element. */
+  updatedDateTime?: string;
   readTime?: string;
   /** `position` is a CSS object-position for the crop (the sources are square). */
   image?: { src: string; width: number; height: number; alt: string; position?: string };
@@ -180,6 +184,8 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
   lede,
   date,
   dateTime,
+  updated,
+  updatedDateTime,
   readTime,
   image,
   toc,
@@ -190,6 +196,12 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
   const hasToc = !!toc && toc.length > 0;
   const metaParts: React.ReactNode[] = [];
   if (date) metaParts.push(dateTime ? <time dateTime={dateTime}>{date}</time> : <span>{date}</span>);
+  if (updated)
+    metaParts.push(
+      <span>
+        Updated {updatedDateTime ? <time dateTime={updatedDateTime}>{updated}</time> : updated}
+      </span>,
+    );
   if (readTime) metaParts.push(<span>{readTime}</span>);
   metaParts.push(<span>ExponentOS team</span>);
 
@@ -254,13 +266,18 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
               <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                 <div>
                   <Eyebrow accent>ExponentOS</Eyebrow>
-                  <h2 className="mt-3 text-h3 text-fg">Want this run for you?</h2>
+                  <h2 className="mt-3 text-h3 text-fg">Want this installed in your firm?</h2>
                   <p className="mt-2 max-w-[56ch] text-body text-muted">
-                    We take inbox, calendar, content and finance ops off your plate. AI does the work, people check
-                    it. From {SITE_CONFIG.priceFrom}.
+                    Book a call; we start with a paid Diagnostic of your workflows, then build, install and run the
+                    agents for you.
                   </p>
                 </div>
-                <CtaLink source="article-end" className="shrink-0" />
+                <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                  <Link to="how-we-work" className={buttonClasses({ variant: 'outline' })}>
+                    How we work
+                  </Link>
+                  <CtaLink source="article-end">Book a call</CtaLink>
+                </div>
               </div>
             </Card>
           )}

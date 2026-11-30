@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm run dev        # Vite dev server (port 3000)
-npm run build      # vite build + scripts/postbuild.mjs (prerendered heads, JSON-LD, sitemap)
+npm run build      # vite build + SSR build (dist-ssr) + scripts/postbuild.mjs (prerendered head + BODY, JSON-LD, sitemap, llms.txt)
 npm run preview    # Preview the production build
 npm run typecheck  # tsc --noEmit
 npm run assets     # Regenerate favicon / icons / logo / og-image into public/ (resvg)
@@ -19,12 +19,33 @@ No test runner is configured. `npm run build` and `npm run typecheck` must pass 
 - **Social proof:** never invent customers, logos, testimonials, metrics, funding, team members or press.
   `TESTIMONIALS` and `LOGOS` in `constants.ts` stay empty until there is written permission; the UI hides
   empty arrays. No "All systems operational", fake live counters or projected stats.
-- **Copy lives in `constants.ts`** (the single source of copy: CTA text, prices, guarantee, tiers, FAQ via
-  `content/faq.json`). Don't hard-code prices or claims in components. Items marked FOUNDER TO CONFIRM there
+- **No prices anywhere.** No tiers, no "from $", no guarantee, no "48 hours", no Pod Lead. The engagement model is
+  Diagnostic (paid workflow audit) -> Build & install -> Run (managed monthly), from `content/engagement.json`;
+  the line is "Pricing is scoped after the Diagnostic. Book a call." `content/index.ts` rejects price-like copy in
+  content JSON and `postbuild.mjs` fails the build if price text or an Offer price reaches any HTML.
+- **Proof lives ONLY in `content/proof.json`** (from exponentos-case-research/02-use-cases.md, use cases 1, 2, 3,
+  6, 7, 8). Pages reference proof by id; never restate a figure in copy. Every proof shows its evidence label
+  (Measured / Self-reported / Shipped / Client-reported / Pilot; definitions in `content/evidence-labels.json`).
+  No client, person or organisation names, no region finer than India / United States, no client money figures.
+  FOUNDER TO CONFIRM: written client consent for the anonymised case material.
+- **Copy lives in data**: `constants.ts` (SITE_CONFIG incl. the canonical `entity` and `how` sentences, nav,
+  home section copy) and `content/*.json` (landing pages, hubs, FAQ, engagement, proof). `SITE_CONFIG.entity`
+  is used word for word (hero, JSON-LD, llms.txt, footer); never paraphrase it. Items marked FOUNDER TO CONFIRM
   are unverified.
 - **Every booking CTA uses `<CtaLink source="...">`** (`components/ui/CtaLink.tsx`): a real `<a>` to the
   calendar in a new tab (never popup-blocked), tracks `cta_click`. Don't add query params to the calendar URL.
   `Button` never navigates on its own.
+
+## Positioning (decided by the founder)
+
+ExponentOS designs, installs and runs AI agent systems inside the operations of professional-services firms
+and SMEs (India + United States), starting with accounting, CA and CPA firms. Category words are buyer words:
+"custom AI agents", "AI agents for accounting firms", "AI automation for CA firms". "AI chief of staff" is the
+executive-office use case (`/solutions/ai-chief-of-staff`), never the headline. Use both vocabularies where they
+differ (CA firm / CPA firm; GST, TDS, Tally, Zoho Books / bookkeeping, QuickBooks, Xero). Only claim
+integrations the engines read today (Tally, Zoho Books, ERP exports, bank PDFs, Excel, the inbox); other systems
+"get a parser during the build". The keyword map per page lives in
+`/Users/ashikthomas/code/exponentos-qa/seo/keyword-map.md`.
 
 ## Stack
 
@@ -54,46 +75,90 @@ Utility classes: `.eyebrow`, `.container-site`, `.skip-link`.
 ## Routing (`lib/router.ts`)
 
 Custom path router, no React Router. `Page` union lives in `types.ts`.
-- `ROUTES` (path → Page), `PAGE_TO_PATH` (Page → path), `getPageFromPath` (unknown → `'notfound'`)
-- `navigate(page, {hash?})`: pushState + `exponent:navigate` event; `useCurrentPage()` hook
+- `PAGE_TO_PATH` (Page -> path), `ROUTES` (derived, plus `/playbooks` and `/case-studies` -> solutions, which
+  vercel.json 301s to /solutions), `getPageFromPath` (unknown -> `'notfound'`)
+- `navigate(page, {hash?})`: pushState + `exponent:navigate` event; `useCurrentPage(initialPage?)` (server-safe)
 - `scrollToSection(id)`: smooth scroll on home, otherwise navigate home with a hash
-- `PAGE_LOADERS` + `prefetch(page)`: lazy chunk loaders shared with `React.lazy` in `App.tsx`
-- `components/ui/Link.tsx`: `<Link to hash>` renders a real `<a href>`; plain clicks are client-side,
-  hover/focus prefetches. Use it for every internal link.
+- `PAGE_LOADERS` + `prefetch(page)`: lazy chunk loaders. Industry pages share one chunk
+  (`components/templates/IndustryPage`), solution pages share `SolutionPage`, the two hubs share `HubPage`.
+- `components/ui/Link.tsx`: `<Link to hash>` renders a real `<a href>`. Use it for every internal link.
 
-`App.tsx`: Home is eager, every other page is lazy + `Suspense`. On page change it calls `applySeo`,
-`Analytics.pageView`, scrolls (to hash with retries, or top) and focuses `#main`.
+Routes: `/` home · `/industries` hub · `/industries/{accounting-firms,ca-firms-india,professional-services}` ·
+`/solutions` hub · `/solutions/{audit-compliance-automation,whatsapp-ai-desk,ai-chief-of-staff,
+virtual-cfo-reporting,independent-ai-review,expert-knowledge-capture}` · `/how-we-work` · `/blog` (+ 2 posts) ·
+`/blueprint` · `/cockpit-rule` · 404.
 
-**Adding a page:** add it to `Page` in `types.ts`; `ROUTES`, `PAGE_TO_PATH`, `PAGE_LOADERS` in
-`lib/router.ts`; an entry in `seo/routes.json`; a lazy import + switch case in `App.tsx`.
+`lib/renderPage.tsx` holds the one page switch (`makeRenderPage(components)`). `App.tsx` feeds it lazy
+components; `entry-server.tsx` feeds it eager ones. `App` accepts `initialPage` / `renderPage` (server only).
 
-## SEO
+**Adding a landing page:** add the key to the right union in `types.ts` (`IndustryPageKey` / `SolutionPageKey`),
+its path in `PAGE_TO_PATH` and loader in `PAGE_LOADERS`, a case in `lib/renderPage.tsx`, a content JSON
+registered in `content/index.ts`, and a `seo/routes.json` entry. **Any other page:** the same, plus lazy (App.tsx)
+and eager (entry-server.tsx) components.
 
-- `seo/routes.json`: per-route title, description, ogType, image, dates, breadcrumb.
-- `lib/seo.ts` `applySeo(page)`: updates title/meta/canonical/OG/Twitter on client navigation.
+## Content schema (`types.ts`, registry `content/index.ts`)
+
+- `LandingContent` (industry / solution / how-we-work): `page, kind, eyebrow, h1, definition (40-60 words, first
+  <p> after the H1), lede?, updated (YYYY-MM-DD), heroProofIds?, atAGlance? {for, problem, install},
+  worksWith? {title, items, note}, sections[], faq[], related: Page[], cta? {title, body},
+  service {name, serviceType, areaServed: ('IN'|'US')[], audience}`.
+- `ContentSection`: `id, heading, body?: string[], bullets?: {title?, text, link? {page, label}, proofId?}[],
+  ordered?, table? {caption, columns, rows (row[0] = row header)}, proofIds?`.
+- `HubContent`: `page, eyebrow, h1, definition, updated, intro?, items: Page[], extraCard? {title, body, page}, faq?`.
+- `content/index.ts` exports `CONTENT_BY_PAGE`, `HUBS`, `PROOF`, `PROOF_BY_ID`, `ENGAGEMENT`,
+  `EVIDENCE_DEFINITIONS`, `proofIdsFor()`. JSON is checked with `satisfies Widen<T>` (typecheck) and validated at
+  module load (pages, labels, proof ids, dates, table shapes, banned price copy), so a bad file fails the build.
+
+## Templates (`components/templates/`)
+
+`IndustryPage`, `SolutionPage`, `HubPage` (+ `LandingLayout`: header with breadcrumbs from routes.json,
+definition, updated date, CTAs) and `components/pages/HowWeWork.tsx` render only from content data. Blocks in
+`templates/blocks/`: DefinitionLead, EvidenceBadge, EvidenceLegend, ProofItem, ProofList, ContentSectionBlock,
+ContentTableBlock, FaqList (native details/summary: answers stay in the DOM), RelatedLinks, UpdatedDate,
+EngagementSteps, CtaBand, WorksWith, AtAGlance, pageCard().
+
+## SEO / GEO
+
+- `seo/routes.json`: per route `page, path, title, description, ogType, kind
+  (home|hub|industry|solution|service|article|blogpost|page), content (JSON path), breadcrumb [{name, path?}],
+  datePublished?, dateModified` (required on every indexable route; sitemap lastmod).
+- `lib/seo.ts` `applySeo(page)` updates head tags on client navigation; `breadcrumbsFor(page)` feeds PageHeader.
   Pages should NOT manage their own head tags.
-- `scripts/postbuild.mjs`: replaces the block between `<!--seo:start-->` / `<!--seo:end-->` in
-  `dist/index.html` for every route and writes `dist/<route>.html` (+ `dist/404.html`, noindex) with
-  JSON-LD (Organization/WebSite/ProfessionalService/FAQPage on home, BlogPosting + BreadcrumbList on
-  articles), then `dist/sitemap.xml`. Fails the build if the markers are missing.
-- `vercel.json`: `cleanUrls`, no catch-all rewrite (real 404s), `/case-studies` → `/playbooks` 301,
-  security headers, immutable cache on `/assets/*` (this includes the unhashed `public/assets/blog`
-  images; rename instead of overwriting them).
+- **Body prerender:** `entry-server.tsx` exports `render(path)` (renderToString, eager pages) plus the content
+  registries. `scripts/postbuild.mjs` imports `dist-ssr/entry-server.js`, writes each route's head tags, JSON-LD
+  and body (`<div id="root" data-page>`) into `dist/<route>.html` (+ 404.html, noindex). `index.tsx` loads the
+  route chunk and hydrates when `data-page` matches, else renders fresh (dev). Hydration rules: never read
+  window/document/storage/matchMedia during render (effects only); ThemeToggle swaps icons with `dark:` classes;
+  `Reveal` server-renders opacity 0 and carries `data-reveal` (a `<noscript>` style in index.html shows it).
+- JSON-LD per kind: home = Organization + WebSite + ProfessionalService (no offers) + FAQPage (content/faq.json);
+  industry/solution = Service + FAQPage + BreadcrumbList; how-we-work = Service with an OfferCatalog of the 3
+  stages (no price fields); hubs = CollectionPage/ItemList + BreadcrumbList; posts = BlogPosting, blueprint and
+  cockpit-rule = Article (FAQPage only when the page shows a FAQ: the article pages `export const FAQ`).
+  No sameAs / contactPoint until confirmed.
+- `dist/llms.txt` and `dist/llms-full.txt` are GENERATED by postbuild from the same data (don't hand-maintain).
+- The build fails on: an indexable title over 60 or description over 160 characters, missing markers, a Page without a route, an indexable route without dateModified or its
+  content file, a page with no <h1>, or price text in output.
+- `vercel.json`: `cleanUrls`, no catch-all rewrite (real 404s), `/playbooks` and `/case-studies` 301 -> `/solutions`,
+  security headers, immutable cache on `/assets/*` (this includes the unhashed `public/assets/blog` images;
+  rename instead of overwriting them).
 - Static assets: `public/favicon.svg`, icons, `logo.png`, `og-image.png` (from `npm run assets`),
-  `site.webmanifest`, `robots.txt`.
+  `site.webmanifest`, `robots.txt` (explicit AI crawler groups; training bots FOUNDER TO CONFIRM).
 
 ## Components
 
 ```
 components/
-  layout/   Header (desktop nav + Resources menu + mobile sheet), StickyCTA (global, IntersectionObserver),
-            PageHeader (breadcrumbs + h1 for inner pages), ArticleLayout (progress bar, ToC, end CTA, related)
-  pages/    Home (eager), BlogPost (Blueprint, /blueprint), Blog, CaseStudies (Playbooks, /playbooks),
-            PostSovereignty, PostCoS, CockpitRule, NotFound
-  sections/ Hero (+ HeroDigest mock), Diagnosis (#problem), Proof (#what-we-do, module tabs + mocks),
-            SystemArchitecture (#how-it-works), Testimonials (#proof: hidden proof slot + WEEK timeline),
-            Quantification (#calculator), Comparison (#comparison), Pricing (#pricing), FAQ (#faq),
-            Footer (#final-cta band + site footer, rendered by App)
+  layout/   Header (NAV_ITEMS: Industries / Solutions dropdowns, How we work, Resources; mobile accordions),
+            StickyCTA (global), PageHeader (breadcrumbs + h1 + definition), ArticleLayout
+  pages/    Home (eager), HowWeWork, BlogPost (Blueprint, /blueprint), Blog, PostSovereignty, PostCoS,
+            CockpitRule, NotFound
+  templates/ IndustryPage, SolutionPage, HubPage, LandingLayout, blocks/*
+  sections/ Home order: Hero (#hero, + HeroDigest mock + 3-stat proof strip), Industries (#industries),
+            Diagnosis (#problem), UseCases (#solutions, alias #what-we-do), SystemArchitecture (#how-it-works),
+            Testimonials (#proof: proof ledger from content/proof.json + evidence legend; no quotes),
+            Comparison (#comparison, no prices), Engagement (#engagement), FAQ (#faq),
+            Footer (#final-cta band, takes currentPage to avoid self-links; footer columns Industries /
+            Solutions / Company / Resources)
   ui/       Button (+ buttonClasses), CtaLink, Link, Section, Container, SectionHeader, Eyebrow,
             Reveal (+ revealDelay), Card, Badge, Logo (+ LogoMark), ThemeToggle
 ```

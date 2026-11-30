@@ -4,73 +4,151 @@
  *
  * HARD RULE: never invent customers, logos, testimonials, metrics, funding, team or press.
  *
+ * NO PRICES ANYWHERE. The engagement model (content/engagement.json) is Diagnostic -> Build & install
+ * -> Run, and pricing is scoped after the Diagnostic. Proof lives only in content/proof.json.
+ *
  * FOUNDER TO CONFIRM before launch:
- *   - Guarantee terms (SITE_CONFIG.guarantee): "measurable hours back" and "refund first month in full"
- *   - The 'Recommended start' badge on the Operations tier (previously the highlight sat on T3 / Strategic)
- *   - The 48-hour onboarding claim
  *   - Legal entity name (previous index.html said "ExponentOS Inc."; unverified, not used)
  *   - Contact email (SITE_CONFIG.contactEmail is null until confirmed)
  *   - Social profiles (SITE_CONFIG.social is empty until confirmed; no sameAs in JSON-LD)
  *   - Privacy policy and terms pages (none exist yet)
  */
-import { Inbox, Receipt, Presentation, Repeat, Cpu, ShieldCheck, UserCheck } from 'lucide-react';
+import {
+  BarChart3,
+  BookOpenCheck,
+  Briefcase,
+  Calculator,
+  ClipboardCheck,
+  Cpu,
+  FileSpreadsheet,
+  Inbox,
+  Landmark,
+  MessageSquare,
+  ScanSearch,
+  ShieldCheck,
+  UserCheck,
+} from 'lucide-react';
 import faqData from './content/faq.json';
 import type {
   ArchitectureStep,
+  NavLink,
   ComparisonKey,
   ComparisonRow,
   ComparisonValue,
   FaqItem,
+  IconType,
   LogoItem,
-  Module,
   NavItem,
+  Page,
   Pain,
-  PricingTier,
   ResourceLink,
   Testimonial,
-  WeekItem,
 } from './types';
 
 export const SITE_CONFIG = {
   name: 'ExponentOS',
   url: 'https://exponentos.com',
   ctaLink: 'https://calendar.app.google/w9U9vMTWTaDKa9gi9',
-  ctaText: 'Book a 15-min fit call',
+  ctaText: 'Book a call',
   ctaShort: 'Book a call',
-  priceFrom: '$550/mo',
-  onboarding: 'Live in 48 hours',
-  tagline: 'AI Chief of Staff for founders. Every output human-verified.',
-  guarantee: {
-    title: 'The 30-day guarantee',
-    short: '30-day guarantee',
-    full: "If you don't get measurable hours back in your first 30 days, we refund your first month in full.",
-  },
-  reassurance: ['Month-to-month', 'No long-term contracts', 'Live in 48 hours'],
-  cooCost: '$200K–$400K a year',
+  /** Canonical entity sentence. Use word for word (hero, JSON-LD, llms.txt, footer). Do not paraphrase. */
+  entity:
+    'ExponentOS designs, installs and runs AI agent systems inside the operations of professional-services firms and SMEs in India and the United States, starting with accounting, CA and CPA firms.',
+  /** Always follows `entity`. */
+  how: 'Tested engines do the numbers and AI works on top. The agents work where your team already works (WhatsApp, the inbox, your own drive), a person approves what matters, and every claim has a log behind it.',
+  areaServed: ['India', 'United States'],
+  tagline: 'AI agent systems for professional-services firms and SMEs.',
+  reassurance: ['Diagnostic first', 'A person approves what matters', 'A log behind every claim'],
   contactEmail: null as string | null,
   social: [] as { label: string; href: string }[],
 };
 
-export const NAV_ITEMS: NavItem[] = [
-  { label: 'How it works', type: 'section', target: 'how-it-works' },
-  { label: 'What we do', type: 'section', target: 'what-we-do' },
-  { label: 'Pricing', type: 'section', target: 'pricing' },
-  { label: 'FAQ', type: 'section', target: 'faq' },
+export const INDUSTRY_LINKS: NavLink[] = [
+  { label: 'Accounting & CPA firms', page: 'ind-accounting', description: 'Reconciliations, ledger analysis, workpapers' },
+  { label: 'CA firms in India', page: 'ind-ca-india', description: 'GST, TDS and audit workings that tie out' },
+  { label: 'Professional-services firms', page: 'ind-professional-services', description: 'Agents where your team already works' },
+  { label: 'Executive office', page: 'sol-cos', description: 'An AI chief of staff for inbox and calendar' },
+  { label: 'All industries', page: 'industries' },
+];
+
+export const SOLUTION_LINKS: NavLink[] = [
+  { label: 'Audit & compliance back office', page: 'sol-audit', description: 'Every export parsed, every total tested' },
+  { label: 'WhatsApp AI desk', page: 'sol-whatsapp', description: 'Team requests in, checked work out' },
+  { label: 'AI chief of staff', page: 'sol-cos', description: 'Inbox and calendar, drafts in your voice' },
+  { label: 'Virtual-CFO reporting', page: 'sol-vcfo', description: 'Reports that tie to the ledger' },
+  { label: 'Independent AI review', page: 'sol-review', description: 'A second pass on manual work' },
+  { label: 'Expert knowledge capture', page: 'sol-knowledge', description: "Your best reviewer's method, on every job" },
+  { label: 'All solutions', page: 'solutions' },
 ];
 
 export const RESOURCE_LINKS: ResourceLink[] = [
-  { label: 'Blog', page: 'blog', description: 'Practical plays on AI leverage' },
-  { label: 'Blueprint', page: 'blueprint', description: 'Systemize a service firm without new headcount' },
+  { label: 'Blog', page: 'blog', description: 'Guides on AI agents for firms' },
+  { label: 'Blueprint', page: 'blueprint', description: 'Systemise a professional-services firm with AI' },
   { label: 'Cockpit Rule', page: 'cockpit-rule', description: 'Decide what AI should run', isNew: true },
-  { label: 'Playbooks', page: 'casestudies', description: 'Example workflows we install' },
+];
+
+/** Header nav (desktop dropdowns + mobile accordions) and the footer columns. */
+export const NAV_ITEMS: NavItem[] = [
+  { type: 'menu', id: 'industries', label: 'Industries', items: INDUSTRY_LINKS },
+  { type: 'menu', id: 'solutions', label: 'Solutions', items: SOLUTION_LINKS },
+  { type: 'page', label: 'How we work', page: 'how-we-work' },
+  { type: 'menu', id: 'resources', label: 'Resources', items: RESOURCE_LINKS },
 ];
 
 export const HERO = {
-  eyebrow: 'AI Chief of Staff for founders · Every output human-verified',
-  title: "Stop being your company's admin department.",
-  lede: "ExponentOS is a done-for-you Chief of Staff system. AI drafts, sorts and schedules. Vetted operators check every output. One dedicated Pod Lead runs it all. You approve; you don't manage.",
-  facts: ['Live in 48 hours', 'From $550/mo', 'Month-to-month'],
-  secondaryCta: 'See plans & pricing',
+  eyebrow: 'For accounting, CA and CPA firms, professional-services firms and SMEs',
+  title: "Custom AI agents, installed and run inside your firm's operations.",
+  /** Words in the title shown in the accent colour (the one highlight on the page). */
+  highlight: 'installed and run',
+  /** The lede is SITE_CONFIG.entity + ' ' + SITE_CONFIG.how, word for word (see Hero.tsx). */
+  facts: ['Diagnostic → Build & install → Run', 'Evidence label on every claim', 'India and United States'],
+  primaryCta: 'Book a call',
+  secondaryCta: 'See how we work',
+  /** proof.json ids for the strip under the hero. */
+  proofIds: ['uc1-ledger-flags', 'uc2-replay', 'uc3-draft-share'],
+  proofCaption: 'From systems we run today. Each figure carries its evidence label.',
+};
+
+/** Home #industries ("Who we build for"). */
+export const INDUSTRIES: {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  cards: { title: string; body: string; page: Page; linkLabel: string; icon: IconType }[];
+} = {
+  eyebrow: 'Industries',
+  title: 'Who we build for',
+  lede: 'We start where the work is numbers-heavy and has to be right: AI agents for accounting firms, CA firms and CPA firms. The same system then runs in other professional-services firms and SMEs.',
+  cards: [
+    {
+      title: 'Accounting & CPA firms',
+      body: 'Reconciliations, full-population ledger analysis, workpapers and month-end reporting, checked before your reviewer signs off.',
+      page: 'ind-accounting',
+      linkLabel: 'AI for accounting firms',
+      icon: Calculator,
+    },
+    {
+      title: 'CA firms in India',
+      body: 'TDS rebuilt from the general ledger, GST workbooks checked in real Excel, bank reconciliation and ledger scrutiny that tie out.',
+      page: 'ind-ca-india',
+      linkLabel: 'AI for CA firms',
+      icon: Landmark,
+    },
+    {
+      title: 'Professional-services firms',
+      body: 'Tax and advisory practices, consultancies and agencies whose teams run on WhatsApp, email and documents.',
+      page: 'ind-professional-services',
+      linkLabel: 'AI for professional services',
+      icon: Briefcase,
+    },
+    {
+      title: 'Executive office',
+      body: 'An AI chief of staff for your inbox and calendar: drafts in your voice, and nothing is sent without you.',
+      page: 'sol-cos',
+      linkLabel: 'AI chief of staff',
+      icon: Inbox,
+    },
+  ],
 };
 
 export const PROBLEM: {
@@ -81,43 +159,84 @@ export const PROBLEM: {
   closer: string;
 } = {
   eyebrow: 'The problem',
-  title: 'Everything still runs through you.',
-  lede: 'You built something that works. Now every email, invoice, deck and approval waits on you. Your title is CEO; your job is task approver.',
+  title: 'Your firm runs on people relaying work.',
+  lede: 'Exports get downloaded, pasted, checked and forwarded by hand. The work gets done, but it depends on who is in the office and who has time to check it.',
   pains: [
-    { title: 'The inbox owns your mornings', body: 'Hours go to sorting, replying and chasing threads that never needed you.', icon: Inbox },
-    { title: "You're your own A/R clerk", body: 'Invoices slip past due because following up is awkward and nobody else owns it.', icon: Receipt },
-    { title: 'Your best ideas never ship', body: 'Decks eat whole days, and the podcast you recorded never becomes content.', icon: Presentation },
+    {
+      title: 'Client exports in every shape',
+      body: 'Every client sends a different ledger, bank statement or register. Checking it falls to whoever has time that week.',
+      icon: FileSpreadsheet,
+    },
+    {
+      title: 'Requests arrive as voice notes',
+      body: 'Work comes in as WhatsApp voice notes, screenshots and forwarded threads, and someone has to turn each one into a task.',
+      icon: MessageSquare,
+    },
+    {
+      title: 'Inboxes and reports drift',
+      body: 'Replies wait in the inbox, and the figures in reports and dashboards slowly stop matching the books they came from.',
+      icon: Inbox,
+    },
   ],
-  closer: 'Hiring helps until you are managing the hire. ExponentOS takes the work, not your attention.',
+  closer: "More software logins don't fix it. Someone has to install the system, check it and run it.",
 };
 
-export const MODULES: Module[] = [
+/** Home #solutions: the six use cases, each with one labelled proof (proof.json id) and its solution page. */
+export const USE_CASES_SECTION = {
+  eyebrow: 'Solutions',
+  title: 'Six AI agent systems we install and run',
+  lede: 'Custom AI agents for business work that has to be right. Each one runs on tested engines inside your systems, and each claim below carries its evidence label.',
+  allLabel: 'All solutions',
+};
+
+export const MODULES: { id: string; title: string; job: string; proofId: string; page: Page; icon: IconType }[] = [
   {
-    id: 'content',
-    title: 'One recording, a month of content',
-    problem: 'Your best thinking is stuck in a podcast file or a voice memo.',
-    solution:
-      'Send one pillar asset: a recording, talk or long post. AI turns it into a 42-piece, multi-platform content calendar for the month, an editor checks every piece, and it is scheduled for your approval. You go from content creator to content approver.',
-    outputs: ['42-piece monthly calendar', 'Edited by a human', 'Scheduled for your approval'],
-    icon: Repeat,
+    id: 'audit',
+    title: 'Audit & compliance back office',
+    job: 'Parses every client export, does every total and match in tested code, and flags only the lines a reviewer needs to see.',
+    proofId: 'uc1-ledger-flags',
+    page: 'sol-audit',
+    icon: ClipboardCheck,
   },
   {
-    id: 'inbox-ar',
-    title: 'Inbox triaged. Invoices chased.',
-    problem: "You're your own inbox janitor and accounts-receivable clerk.",
-    solution:
-      'Every morning your inbox is sorted into what needs you, what we handled and what can wait, delivered as a Daily Digest. Overdue invoices get polite, persistent follow-ups on a schedule you approve.',
-    outputs: ['Daily Digest', 'Drafted replies', 'Invoice follow-ups'],
+    id: 'whatsapp',
+    title: 'WhatsApp AI desk',
+    job: "Takes your team's requests on WhatsApp, runs the work on tested engines and reviews it before anything reaches a client.",
+    proofId: 'uc2-requests',
+    page: 'sol-whatsapp',
+    icon: MessageSquare,
+  },
+  {
+    id: 'chief-of-staff',
+    title: 'AI chief of staff',
+    job: "Triages the executive's inbox overnight and leaves reply drafts in their voice. Nothing is sent without them.",
+    proofId: 'uc3-draft-share',
+    page: 'sol-cos',
     icon: Inbox,
   },
   {
-    id: 'decks',
-    title: 'Notes in. Client-ready deck in 24 hours.',
-    problem: 'A critical pitch deck can eat 10 hours of your week.',
-    solution:
-      'Send raw notes, a voice memo or a rough outline. Within 24 hours you get back a narrative-driven, on-brand presentation, checked by a person before it reaches you.',
-    outputs: ['Narrative outline', 'Designed slides', 'Back in 24 hours'],
-    icon: Presentation,
+    id: 'vcfo',
+    title: 'Virtual-CFO & MIS reporting',
+    job: "Builds the dashboard, MIS report and CFO pack from one data set, and refuses to finish unless the figures tie to the ledger.",
+    proofId: 'uc6-annual-review',
+    page: 'sol-vcfo',
+    icon: BarChart3,
+  },
+  {
+    id: 'review',
+    title: 'Independent AI review',
+    job: 'A blind second pass on work your team already did by hand, such as a manually sorted pile of documents, set beside their results.',
+    proofId: 'uc7-cv-misses',
+    page: 'sol-review',
+    icon: ScanSearch,
+  },
+  {
+    id: 'knowledge',
+    title: 'Expert knowledge capture',
+    job: "Turns your best reviewer's method into a written skill with checklists and red flags that runs on every job.",
+    proofId: 'uc8-ledger-step',
+    page: 'sol-knowledge',
+    icon: BookOpenCheck,
   },
 ];
 
@@ -127,36 +246,48 @@ export const ARCHITECTURE: {
   lede: string;
   steps: ArchitectureStep[];
   outcome: string;
+  linkLabel: string;
 } = {
   eyebrow: 'How it works',
-  title: 'AI speed. Human judgment. One accountable lead.',
-  lede: 'Every task moves through three layers, so nothing ships unchecked and you only ever talk to one person.',
+  title: 'Engines do the numbers. AI works on top. A person approves.',
+  lede: 'Language models are good at reading, sorting and drafting, and unreliable at arithmetic. So the figures come from tested code, and the AI works on top of it.',
   steps: [
-    { n: '01', title: 'AI drafts', body: 'AI handles the volume: sorting email, drafting replies, cutting content and building first-draft slides, in minutes rather than days.', icon: Cpu },
-    { n: '02', title: 'Operators verify', body: 'Vetted human operators review every output for accuracy, tone and context before anything goes out.', icon: ShieldCheck },
-    { n: '03', title: 'Your Pod Lead owns it', body: 'One dedicated Pod Lead runs your account, learns how you work, and is the one person you deal with.', icon: UserCheck },
+    {
+      n: '01',
+      title: 'Tested engines',
+      body: 'Parsers read each export, and Python does every total, match and threshold test. The same input always gives the same answer.',
+      icon: Cpu,
+    },
+    {
+      n: '02',
+      title: 'Agents where you work',
+      body: 'The agents take requests and deliver work on WhatsApp, in the inbox and in your own drive. There is no new app for your team to learn.',
+      icon: MessageSquare,
+    },
+    {
+      n: '03',
+      title: 'Checked before you see it',
+      body: 'Verify scripts, test suites, recalculation in real Excel and an independent reviewer model check the work before a person does.',
+      icon: ShieldCheck,
+    },
+    {
+      n: '04',
+      title: 'A person approves what matters',
+      body: 'Human-in-the-loop by design: your reviewer signs off on anything that matters, and an audit trail sits behind every claim.',
+      icon: UserCheck,
+    },
   ],
-  outcome: 'You approve. You don’t manage.',
+  outcome: 'Your team keeps the judgement. The system keeps the record.',
+  linkLabel: 'See how we work',
 };
 
-export const WEEK: {
-  eyebrow: string;
-  title: string;
-  lede: string;
-  items: WeekItem[];
-  footnote: string;
-} = {
-  eyebrow: 'A week with ExponentOS',
-  title: 'What a week with ExponentOS looks like',
-  lede: 'An illustrative week on the Growth plan. Exact deliverables depend on your plan.',
-  items: [
-    { day: 'Mon', title: 'Daily Digest', body: "Your inbox, sorted: what needs you, what's handled, what can wait." },
-    { day: 'Tue', title: 'Invoices followed up', body: 'Overdue invoices chased on the schedule you approved.' },
-    { day: 'Wed', title: 'Content ready for review', body: "Last week's recording, turned into a month of scheduled posts." },
-    { day: 'Thu', title: 'Deck delivered', body: 'Raw notes in the morning, a client-ready deck back within 24 hours.' },
-    { day: 'Fri', title: 'Next week, cleared', body: 'Calendar conflicts resolved, travel booked, the week ahead mapped.' },
-  ],
-  footnote: 'We map your actual week with you on the intro call.',
+/** Home #proof: the evidence ledger (proof.json ids) and the label legend. */
+export const EVIDENCE = {
+  eyebrow: 'Proof',
+  title: 'Evidence, labelled',
+  lede: 'Every figure on this site says how we know it. Measured figures are counted from logs, files or the system’s own checks; the other labels say plainly when they are not.',
+  proofIds: ['uc1-tds-rebuild', 'uc1-bank-rec', 'uc2-replay', 'uc3-missed-sweep', 'uc6-ties', 'uc8-engineer-skill'],
+  footnote: 'Clients are anonymised.',
 };
 
 /**
@@ -166,128 +297,64 @@ export const WEEK: {
 export const TESTIMONIALS: Testimonial[] = [];
 export const LOGOS: LogoItem[] = [];
 
-export const CALCULATOR = {
-  eyebrow: 'Do the math',
-  title: 'What is your admin time actually costing you?',
-  lede: 'Plug in your own numbers. This is your estimate, not a promise of results.',
-  hoursLabel: 'Hours a week you spend on admin',
-  rateLabel: 'What an hour of your time is worth',
-  defaults: { hours: 15, rate: 250 },
-  ranges: {
-    hours: [2, 40, 1] as [min: number, max: number, step: number],
-    rate: [50, 1000, 25] as [min: number, max: number, step: number],
-  },
-  weeksPerMonth: 4.33,
-  cta: 'See which plan pays for itself',
-};
-
 const row = (label: string, ...v: [ComparisonValue, ComparisonValue, ComparisonValue, ComparisonValue]): ComparisonRow => ({
   label,
-  values: { exponentOS: v[0], virtualAssistant: v[1], fullTimeCOO: v[2], diyTools: v[3] },
+  values: { exponentOS: v[0], newHire: v[1], softwareTool: v[2], diyChatbot: v[3] },
 });
 
+/**
+ * Home #comparison. No prices. "Partly" is used where it depends on the tool or the person:
+ * a hire works in your channels and learns from feedback, but checks by hand and keeps no log;
+ * software can validate and log inside its own app; DIY ChatGPT keeps chat history and custom
+ * instructions, but nothing checks its arithmetic and nobody runs it for you.
+ */
 export const COMPARISON: {
   eyebrow: string;
   title: string;
   lede: string;
   columns: { key: ComparisonKey; label: string }[];
-  cost: Record<ComparisonKey, string>;
   rows: ComparisonRow[];
+  footnote: string;
 } = {
   eyebrow: 'Compare',
-  title: 'ExponentOS vs. the usual options',
-  lede: 'What you get for the money, side by side.',
+  title: 'An installed AI system vs the usual options',
+  lede: 'How a system we install and run compares with hiring another person, buying a software subscription or building it yourself on ChatGPT.',
   columns: [
-    { key: 'exponentOS', label: 'ExponentOS' },
-    { key: 'virtualAssistant', label: 'Virtual assistant' },
-    { key: 'fullTimeCOO', label: 'Full-time COO' },
-    { key: 'diyTools', label: 'DIY tools' },
+    { key: 'exponentOS', label: 'ExponentOS system' },
+    { key: 'newHire', label: 'New hire' },
+    { key: 'softwareTool', label: 'Software subscription' },
+    { key: 'diyChatbot', label: 'DIY ChatGPT' },
   ],
-  cost: {
-    exponentOS: '$550–$3,000/mo',
-    virtualAssistant: '$2K–$5K/mo',
-    fullTimeCOO: '~$17K–$33K/mo',
-    diyTools: '$200–$500/mo + your time',
-  },
   rows: [
-    row('Nothing new to train or manage', 'yes', 'no', 'no', 'partial'),
-    row('AI automation with human review', 'yes', 'no', 'no', 'partial'),
-    row('Strategic decision support', 'yes', 'no', 'yes', 'no'),
-    row('Content repurposing', 'yes', 'partial', 'no', 'no'),
-    row('Financial ops & invoice follow-up', 'yes', 'no', 'yes', 'no'),
-    row('Live in 48 hours', 'yes', 'no', 'no', 'partial'),
-    row('Scales without hiring', 'yes', 'no', 'no', 'partial'),
+    row('Works inside your existing channels and drive', 'yes', 'yes', 'partial', 'partial'),
+    row('Deterministic checks on every figure', 'yes', 'no', 'partial', 'no'),
+    row('Independent review before work reaches a client', 'yes', 'partial', 'no', 'no'),
+    row('Log behind every output', 'yes', 'no', 'partial', 'partial'),
+    row("Learns your reviewers' corrections as rules", 'yes', 'partial', 'no', 'partial'),
+    row('Someone accountable for running it monthly', 'yes', 'yes', 'no', 'no'),
+    row('Nothing new for your team to manage', 'yes', 'no', 'no', 'no'),
   ],
+  footnote: '"Partly" means it depends on the person or the product: a careful hire can have their work reviewed, and some software validates and logs inside its own app.',
 };
-
-export const PRICING = {
-  eyebrow: 'Pricing',
-  title: 'Start with your inbox. Grow into a full Chief of Staff.',
-  lede: 'Month-to-month. No long-term contracts. Upgrade any time; downgrade at the next billing cycle.',
-};
-
-const tier = (t: Omit<PricingTier, 'description' | 'valueProp'>): PricingTier => ({
-  ...t,
-  description: t.tagline,
-  valueProp: t.tagline,
-});
 
 /**
- * Prices are mirrored in the ProfessionalService JSON-LD in scripts/postbuild.mjs
- * (lowPrice 550, highPrice 3000, offerCount 4). Keep both in sync.
- *
- * The 'Recommended start' badge on Operations aligns with the FAQ ("We recommend starting with
- * Operations"). FOUNDER TO CONFIRM (the highlight was previously on T3 / Strategic).
+ * Home #faq copy. Items live in content/faq.json (also the FAQPage JSON-LD).
+ * FOUNDER TO CONFIRM: the data-safety answer is deliberately conservative (engines in the firm's own
+ * drive, logged actions, approval before anything reaches a client). Add hosting, model-provider or
+ * DPA terms only once they are confirmed.
  */
-export const PRICING_TIERS: PricingTier[] = [
-  tier({
-    id: 'clarity',
-    name: 'Clarity',
-    price: 550,
-    tagline: 'Your inbox, triaged every morning.',
-    features: ['Inbox triage and prioritization', 'Daily Digest of what needs you', 'Async updates from your Pod Lead'],
-    cta: 'Start with Clarity',
-  }),
-  tier({
-    id: 'operations',
-    name: 'Operations',
-    price: 1150,
-    tagline: 'Calendar, travel and admin, handled.',
-    features: ['Everything in Clarity', 'Full calendar management', 'Travel logistics', 'Executive admin support'],
-    cta: 'Start with Operations',
-    highlight: true,
-    badge: 'Recommended start',
-  }),
-  tier({
-    id: 'growth',
-    name: 'Growth',
-    price: 2050,
-    tagline: 'Content, marketing and finance ops.',
-    features: ['Everything in Operations', 'Content engine: one recording, a month of content', 'Marketing operations', 'Financial ops and invoice follow-up'],
-    cta: 'Start with Growth',
-  }),
-  tier({
-    id: 'chief-of-staff',
-    name: 'Chief of Staff',
-    price: 3000,
-    tagline: 'The full Chief of Staff system.',
-    features: ['Everything in Growth', 'Sales operations', 'HR admin', 'Priority access to your Pod Lead'],
-    cta: 'Get the full system',
-  }),
-];
-
 export const FAQ = {
   eyebrow: 'FAQ',
-  title: 'Straight answers before you book.',
-  aside: 'Still have questions? Ask them on a 15-min call.',
+  title: 'Questions firms ask before they book.',
+  aside: 'Something not covered here? Ask it on a call. We will tell you plainly whether your workflow is a fit.',
 };
 
 /** Also consumed by scripts/postbuild.mjs for FAQPage JSON-LD. Edit content/faq.json. */
 export const FAQ_ITEMS: FaqItem[] = faqData;
 
 export const FOOTER = {
-  title: 'Get back to the work only you can do.',
-  lede: 'Admin, content and finance ops, handled by AI and checked by people. From $550/mo.',
+  title: 'Put your first workflow on an engine.',
+  lede: 'A paid Diagnostic maps your workflows and scopes the build. Pricing is set after it.',
 };
 
 /**

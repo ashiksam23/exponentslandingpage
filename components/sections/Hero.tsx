@@ -7,6 +7,7 @@ import { CtaLink } from '../ui/CtaLink';
 import { Link } from '../ui/Link';
 import { buttonClasses } from '../ui/Button';
 import { HeroDigest } from './HeroDigest';
+import { ProofList } from '../templates/blocks/ProofList';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -17,12 +18,11 @@ const rise = (i: number) => ({
   transition: { duration: 0.4, ease: EASE, delay: i * 0.06 },
 });
 
-/** Wrap the word "admin" in the accent colour (the one highlight on the page). */
-function renderTitle(title: string): React.ReactNode {
-  const match = /\badmin\b/i.exec(title);
-  if (!match) return title;
-  const start = match.index;
-  const end = start + match[0].length;
+/** Wrap HERO.highlight in the accent colour (the one highlight on the page). */
+function renderTitle(title: string, highlight: string): React.ReactNode {
+  const start = title.indexOf(highlight);
+  if (!highlight || start < 0) return title;
+  const end = start + highlight.length;
   return (
     <>
       {title.slice(0, start)}
@@ -33,7 +33,7 @@ function renderTitle(title: string): React.ReactNode {
 }
 
 export const Hero: React.FC = () => {
-  const facts = [...HERO.facts, SITE_CONFIG.guarantee.short];
+  const facts = HERO.facts;
 
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-bg">
@@ -49,7 +49,7 @@ export const Hero: React.FC = () => {
         <div className="absolute -top-40 right-[-10%] h-[600px] w-[600px] rounded-full bg-accent/10 blur-3xl" />
       </div>
 
-      <div className="mx-auto w-full max-w-wide px-6 pb-16 pt-28 md:pb-24 md:pt-36 lg:pb-32 lg:pt-40">
+      <div className="mx-auto w-full max-w-wide px-6 pb-16 pt-28 md:pb-20 md:pt-36 lg:pb-24 lg:pt-40">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div className="min-w-0">
             <motion.div {...rise(0)}>
@@ -57,17 +57,20 @@ export const Hero: React.FC = () => {
             </motion.div>
 
             {/* Not animated: this is the LCP element. */}
-            <h1 id="hero-title" className="mt-5 max-w-[16ch] text-balance text-display text-fg">
-              {renderTitle(HERO.title)}
+            <h1 id="hero-title" className="mt-5 max-w-[20ch] text-balance text-display text-fg lg:text-[clamp(2.75rem,4.4vw,4.25rem)]">
+              {renderTitle(HERO.title, HERO.highlight)}
             </h1>
 
-            <motion.p {...rise(1)} className="mt-6 max-w-[56ch] text-body-lg text-muted">
-              {HERO.lede}
-            </motion.p>
+            {/* The definition: entity + how sentence, word for word. Not animated (quoted by answer engines). */}
+            <p data-definition="" className="mt-6 max-w-[60ch] text-body-lg text-muted">
+              {SITE_CONFIG.entity} {SITE_CONFIG.how}
+            </p>
 
             <motion.div {...rise(2)} className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <CtaLink source="hero" size="lg" />
-              <Link to="home" hash="pricing" className={buttonClasses({ variant: 'outline', size: 'lg' })}>
+              <CtaLink source="hero" size="lg">
+                {HERO.primaryCta}
+              </CtaLink>
+              <Link to="how-we-work" className={buttonClasses({ variant: 'outline', size: 'lg' })}>
                 {HERO.secondaryCta}
               </Link>
             </motion.div>
@@ -89,6 +92,14 @@ export const Hero: React.FC = () => {
           <div className="relative min-w-0">
             <HeroDigest />
           </div>
+        </div>
+
+        {/* Proof strip: three labelled figures from content/proof.json. */}
+        <div className="mt-16 md:mt-20">
+          <h2 id="hero-proof-title" className="text-small font-medium text-muted">
+            {HERO.proofCaption}
+          </h2>
+          <ProofList ids={HERO.proofIds} variant="strip" className="mt-4" />
         </div>
       </div>
     </section>

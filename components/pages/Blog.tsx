@@ -1,10 +1,11 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { Page } from '../../types';
-import { BLOG_IMAGES, SITE_CONFIG } from '../../constants';
+import { BLOG_IMAGES } from '../../constants';
 import seoRoutes from '../../seo/routes.json';
 import { PageHeader } from '../layout/PageHeader';
 import { Card } from '../ui/Card';
+import { buttonClasses } from '../ui/Button';
 import { CtaLink } from '../ui/CtaLink';
 import { Link } from '../ui/Link';
 import { Reveal, revealDelay } from '../ui/Reveal';
@@ -27,13 +28,13 @@ interface PostCard {
 const POSTS: PostCard[] = [
   {
     to: 'post-sovereignty',
-    title: "Operational Sovereignty: The Founder's Guide to Administrative Freedom",
+    title: 'Operational sovereignty: how to make your firm less owner-dependent',
     excerpt:
-      'Stop being the bottleneck. What operational sovereignty means, why hiring alone does not fix it, and how to get your attention back from admin.',
+      "Why owner-dependent firms stall, why hiring alone doesn't fix it, and how tested engines with human approval take the owner out of the relay without losing control.",
     date: 'Jan 24, 2026',
     dateTime: '2026-01-24',
     readTime: '12 min read',
-    category: 'Strategy',
+    category: 'Firm operations',
     image: {
       ...BLOG_IMAGES['operational-sovereignty'],
       alt: 'Red and black infinity symbol made of circuit traces, with a gear in each loop',
@@ -41,13 +42,13 @@ const POSTS: PostCard[] = [
   },
   {
     to: 'post-cos',
-    title: 'The New Chief of Staff: How AI Is Redefining Executive Support',
+    title: 'AI chief of staff vs executive assistant: what each actually does',
     excerpt:
-      'What an AI Chief of Staff actually does, where people still matter, and how AI plus human review changes executive support for founders.',
+      'What an AI chief of staff does compared with an executive assistant, where people still matter, and how a managed inbox-and-calendar system differs from a self-serve app.',
     date: 'Jan 24, 2026',
     dateTime: '2026-01-24',
     readTime: '10 min read',
-    category: 'AI leverage',
+    category: 'Executive office',
     image: {
       ...BLOG_IMAGES['ai-chief-of-staff'],
       alt: 'Profile of a human head drawn as glowing red circuit lines on a dark background',
@@ -63,13 +64,13 @@ const GUIDES: { to: Page; title: string; label: string; excerpt: string }[] = [
   {
     to: 'blueprint',
     label: 'Guide',
-    title: 'The Operational Sovereignty Blueprint',
+    title: 'The blueprint: systemise a professional-services firm with AI agents',
     excerpt: seoDescription('blueprint'),
   },
   {
     to: 'cockpit-rule',
     label: 'Interactive framework',
-    title: 'The Cockpit Rule',
+    title: 'The Cockpit Rule: a human-in-the-loop framework',
     excerpt: seoDescription('cockpit-rule'),
   },
 ];
@@ -106,8 +107,8 @@ export const Blog: React.FC<BlogProps> = () => {
       <PageHeader
         breadcrumbs={[{ label: 'Home', to: 'home' }, { label: 'Blog' }]}
         eyebrow="Resources"
-        title="Blog"
-        lede="Practical plays for founders who want their time back: AI leverage, delegation and operating systems."
+        title="Guides on AI agents for accounting and professional-services firms"
+        lede="Practical guides for accounting, CA and CPA firms, other professional-services firms and SMEs: what to hand to AI agents, how the work is checked, and who approves it."
       />
 
       <div className="mx-auto w-full max-w-content px-6 py-16 md:py-24">
@@ -211,12 +212,18 @@ export const Blog: React.FC<BlogProps> = () => {
         <Reveal className="mt-20">
           <Card className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <h2 className="text-h3 text-fg">Want this done for you?</h2>
+              <h2 className="text-h3 text-fg">Want this installed in your firm?</h2>
               <p className="mt-2 max-w-[56ch] text-body text-muted">
-                We run inbox, calendar, content and finance ops for founders. From {SITE_CONFIG.priceFrom}.
+                We design, install and run AI agent systems for professional-services firms and SMEs. Pricing is scoped
+                after a paid Diagnostic.
               </p>
             </div>
-            <CtaLink source="blog" className="shrink-0" />
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+              <Link to="how-we-work" className={buttonClasses({ variant: 'outline' })}>
+                See how we work
+              </Link>
+              <CtaLink source="blog" />
+            </div>
           </Card>
         </Reveal>
       </div>

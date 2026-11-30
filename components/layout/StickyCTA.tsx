@@ -8,7 +8,7 @@ import { CtaLink } from '../ui/CtaLink';
 const STORAGE_KEY = 'stickyCtaDismissed';
 const EASE = [0.16, 1, 0.3, 1] as const;
 /** Home: hide while any of these is on screen. */
-const HOME_BLOCKERS = ['hero', 'pricing', 'final-cta'];
+const HOME_BLOCKERS = ['hero', 'engagement', 'final-cta'];
 /** Other pages: hide while the footer CTA band is on screen. */
 const PAGE_BLOCKERS = ['final-cta'];
 const SCROLL_THRESHOLD = 600;
@@ -137,8 +137,8 @@ export const StickyCTA: React.FC = () => {
             className="pointer-events-auto flex items-center gap-3 rounded-full border border-line bg-surface/90 py-1.5 pl-4 pr-1.5 shadow-xl shadow-black/10 backdrop-blur-md dark:shadow-black/40"
           >
             <p className="whitespace-nowrap text-small text-fg">
-              Get your week back
-              <span className="hidden text-muted sm:inline"> · From {SITE_CONFIG.priceFrom}</span>
+              Map your first workflow
+              <span className="hidden text-muted sm:inline"> · Diagnostic first</span>
             </p>
             <CtaLink source="sticky" size="sm" className="rounded-full">
               {SITE_CONFIG.ctaShort}

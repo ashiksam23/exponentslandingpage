@@ -7,33 +7,44 @@
  * - PAGE_LOADERS / prefetch lazy chunk loaders, shared with App.tsx's React.lazy
  *
  * Adding a page: add it to the Page union (types.ts), ROUTES + PAGE_TO_PATH + PAGE_LOADERS here,
- * an entry in seo/routes.json, and a lazy import in App.tsx.
+ * an entry in seo/routes.json, and a case in lib/renderPage.tsx (+ lazy/eager components in App.tsx and
+ * entry-server.tsx). Industry / solution / hub pages need only a content JSON (content/index.ts):
+ * they share the IndustryPage / SolutionPage / HubPage template chunks.
  */
 import { useEffect, useState } from 'react';
 import type { Page } from '../types';
 
 export const NAVIGATE_EVENT = 'exponent:navigate';
 
-export const ROUTES: Record<string, Page> = {
-  '/': 'home',
-  '/blueprint': 'blueprint',
-  '/playbooks': 'casestudies',
-  '/case-studies': 'casestudies', // legacy; Vercel 301s this to /playbooks
-  '/blog': 'blog',
-  '/blog/operational-sovereignty': 'post-sovereignty',
-  '/blog/ai-chief-of-staff': 'post-cos',
-  '/cockpit-rule': 'cockpit-rule',
-};
-
 export const PAGE_TO_PATH: Record<Page, string> = {
   home: '/',
+  industries: '/industries',
+  'ind-accounting': '/industries/accounting-firms',
+  'ind-ca-india': '/industries/ca-firms-india',
+  'ind-professional-services': '/industries/professional-services',
+  solutions: '/solutions',
+  'sol-audit': '/solutions/audit-compliance-automation',
+  'sol-whatsapp': '/solutions/whatsapp-ai-desk',
+  'sol-cos': '/solutions/ai-chief-of-staff',
+  'sol-vcfo': '/solutions/virtual-cfo-reporting',
+  'sol-review': '/solutions/independent-ai-review',
+  'sol-knowledge': '/solutions/expert-knowledge-capture',
+  'how-we-work': '/how-we-work',
   blueprint: '/blueprint',
-  casestudies: '/playbooks',
   blog: '/blog',
   'post-sovereignty': '/blog/operational-sovereignty',
   'post-cos': '/blog/ai-chief-of-staff',
   'cockpit-rule': '/cockpit-rule',
   notfound: '/404',
+};
+
+/** path -> Page. /playbooks and /case-studies are 301'd to /solutions by vercel.json. */
+export const ROUTES: Record<string, Page> = {
+  ...Object.fromEntries(
+    (Object.entries(PAGE_TO_PATH) as [Page, string][]).filter(([p]) => p !== 'notfound').map(([p, path]) => [path, p])
+  ),
+  '/playbooks': 'solutions',
+  '/case-studies': 'solutions',
 };
 
 export function getPageFromPath(pathname: string): Page {
@@ -44,8 +55,14 @@ export function getPageFromPath(pathname: string): Page {
   return ROUTES[p] ?? 'notfound';
 }
 
+/** Set by entry-server.tsx before renderToString (synchronous, so a module variable is safe). */
+let serverPage: Page | null = null;
+export function setServerPage(page: Page | null): void {
+  serverPage = page;
+}
+
 function currentPage(): Page {
-  if (typeof window === 'undefined') return 'home';
+  if (typeof window === 'undefined') return serverPage ?? 'home';
   return getPageFromPath(window.location.pathname);
 }
 
@@ -62,8 +79,11 @@ export function navigate(page: Page, opts?: { hash?: string }): void {
   window.dispatchEvent(new CustomEvent(NAVIGATE_EVENT, { detail: { page, hash: opts?.hash } }));
 }
 
-export function useCurrentPage(): Page {
-  const [page, setPage] = useState<Page>(currentPage);
+/** Server-safe: pass the prerendered page on the server; on the client the URL decides. */
+export function useCurrentPage(initialPage?: Page): Page {
+  const [page, setPage] = useState<Page>(() =>
+    typeof window === 'undefined' ? initialPage ?? currentPage() : currentPage()
+  );
   useEffect(() => {
     const update = () => setPage(currentPage());
     window.addEventListener('popstate', update);
@@ -91,9 +111,24 @@ export function scrollToSection(id: string): void {
 
 type Loader = () => Promise<unknown>;
 
+const loadIndustry = () => import('../components/templates/IndustryPage');
+const loadSolution = () => import('../components/templates/SolutionPage');
+const loadHub = () => import('../components/templates/HubPage');
+
 export const PAGE_LOADERS = {
+  industries: loadHub,
+  solutions: loadHub,
+  'ind-accounting': loadIndustry,
+  'ind-ca-india': loadIndustry,
+  'ind-professional-services': loadIndustry,
+  'sol-audit': loadSolution,
+  'sol-whatsapp': loadSolution,
+  'sol-cos': loadSolution,
+  'sol-vcfo': loadSolution,
+  'sol-review': loadSolution,
+  'sol-knowledge': loadSolution,
+  'how-we-work': () => import('../components/pages/HowWeWork'),
   blueprint: () => import('../components/pages/BlogPost'),
-  casestudies: () => import('../components/pages/CaseStudies'),
   blog: () => import('../components/pages/Blog'),
   'post-sovereignty': () => import('../components/pages/PostSovereignty'),
   'post-cos': () => import('../components/pages/PostCoS'),

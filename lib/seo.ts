@@ -4,17 +4,31 @@
  */
 import routes from '../seo/routes.json';
 import type { Page } from '../types';
+import { getPageFromPath } from './router';
+
+export type SeoKind = 'home' | 'hub' | 'industry' | 'solution' | 'service' | 'article' | 'blogpost' | 'page';
+
+export interface SeoBreadcrumb {
+  name: string;
+  /** Omit for a crumb with no page of its own (e.g. 'Resources'). The last crumb is the page itself. */
+  path?: string;
+}
 
 export interface SeoRoute {
   page: Page;
   path: string;
   title: string;
-  description?: string;
+  description: string;
   ogType?: string;
+  /** Drives the JSON-LD graph in scripts/postbuild.mjs. */
+  kind: SeoKind;
+  /** Content JSON for postbuild (JSON-LD, llms-full.txt), e.g. 'content/industries/ca-firms-india.json'. */
+  content?: string;
   image?: string;
   datePublished?: string;
+  /** Required on every indexable route (postbuild fails without it). Sitemap lastmod. */
   dateModified?: string;
-  breadcrumb?: string[];
+  breadcrumb?: SeoBreadcrumb[];
 }
 
 export const SITE_URL = 'https://exponentos.com';
@@ -45,6 +59,15 @@ function upsertCanonical(href: string) {
 
 export function getSeoRoute(page: Page): SeoRoute | undefined {
   return SEO_ROUTES.find((r) => r.page === page);
+}
+
+/** PageHeader breadcrumbs for a routed page, from seo/routes.json. */
+export function breadcrumbsFor(page: Page): { label: string; to?: Page }[] {
+  const crumbs = getSeoRoute(page)?.breadcrumb ?? [];
+  return crumbs.map((c, i) => ({
+    label: c.name,
+    to: c.path && i < crumbs.length - 1 ? getPageFromPath(c.path) : undefined,
+  }));
 }
 
 export function applySeo(page: Page): void {

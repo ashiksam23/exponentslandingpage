@@ -66,11 +66,11 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" v
   <g stroke="#1A1A1A" stroke-width="1">${grid.join('')}</g>
   <g transform="translate(80 76) scale(0.45)">${mark(7)}</g>
   <text x="148" y="99" ${font} font-size="30" font-weight="600" fill="#EDEDED" letter-spacing="-0.5">ExponentOS</text>
-  <text ${font} font-size="66" font-weight="600" fill="#EDEDED" letter-spacing="-2">
-    <tspan x="80" y="300">Stop being your company’s</tspan>
-    <tspan x="80" y="380">admin department.</tspan>
+  <text ${font} font-size="62" font-weight="600" fill="#EDEDED" letter-spacing="-2">
+    <tspan x="80" y="300">Custom AI agents, installed and</tspan>
+    <tspan x="80" y="376">run inside your firm.</tspan>
   </text>
-  <text x="80" y="452" ${font} font-size="28" fill="#A1A1A1">AI Chief of Staff for founders · Every output human-verified</text>
+  <text x="80" y="448" ${font} font-size="25" fill="#A1A1A1">For accounting, CA and CPA firms, professional-services firms and SMEs</text>
   <text x="80" y="566" ${font} font-size="22" fill="#A1A1A1" letter-spacing="0.5">exponentos.com</text>
   <rect x="0" y="${H - 4}" width="${W}" height="4" fill="${RED}"/>
 </svg>`;

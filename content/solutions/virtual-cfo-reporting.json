@@ -1,0 +1,110 @@
+{
+  "page": "sol-vcfo",
+  "kind": "solution",
+  "eyebrow": "Solutions · Virtual-CFO & MIS reporting",
+  "h1": "Virtual-CFO and MIS reporting that won't build unless it ties to the ledger",
+  "definition": "Virtual-CFO reporting from ExponentOS is management reporting built as code. One data object per client feeds the dashboard, the MIS report and the CFO pack, so they cannot disagree, and the build refuses to finish unless control totals tie to the ledger. It serves SMEs and the accounting firms that sell virtual-CFO services.",
+  "updated": "2026-11-29",
+  "heroProofIds": [
+    "uc6-annual-review"
+  ],
+  "atAGlance": {
+    "for": "An SME founder or board, or an accounting firm that sells virtual-CFO or fractional-CFO services.",
+    "problem": "Dashboards, reports and annexes are typed up separately and drift apart. Ties to the books are claimed rather than proved, and earlier months get quietly changed.",
+    "install": "Reporting built as code from one data object per client, with every tie to the ledger checked on each build."
+  },
+  "sections": [
+    {
+      "id": "why-packs-drift",
+      "heading": "Why do dashboards and packs drift from the books?",
+      "body": [
+        "Because each one is typed up separately. The dashboard, the print report, the CFO pack and the annexes are built by hand from different extracts, so a correction made in one rarely reaches the others.",
+        "Ties to the ledger are usually claimed in a cover note rather than proved, and when a client re-sends data with earlier months quietly changed, nobody notices until the numbers stop making sense."
+      ],
+      "proofIds": [
+        "uc6-restatement"
+      ]
+    },
+    {
+      "id": "reporting-built-as-code",
+      "heading": "What does reporting built as code look like?",
+      "body": [
+        "Every report is generated from the same source of truth and checked before it is released. If a check fails, nothing is delivered until the cause is found."
+      ],
+      "bullets": [
+        {
+          "title": "One data object per client",
+          "text": "It feeds the dashboard, the print report, the CFO report and the observations register, so the four can never disagree."
+        },
+        {
+          "title": "The build refuses to finish unless it ties",
+          "text": "Control totals are tested against the ledger on every build, and a single failed tie stops the report.",
+          "proofId": "uc6-annual-review"
+        },
+        {
+          "title": "Missing figures are labelled, not guessed",
+          "text": "Where a figure has to be reconstructed, it is marked \"pending client confirmation\" until the client confirms it."
+        },
+        {
+          "title": "Recalculation in real Excel",
+          "text": "Workbooks with live formulas are recalculated in Excel itself before delivery."
+        },
+        {
+          "title": "A click test on interactive views",
+          "text": "Dashboards get a real click test, so filters and drill-downs work before anyone opens them."
+        }
+      ]
+    },
+    {
+      "id": "works-from-exports",
+      "heading": "Does it work from Tally, Zoho Books, QuickBooks or Xero exports?",
+      "body": [
+        "It works from the exports and files your books already produce. Our engines read TallyPrime and Zoho Books exports today, along with bank statements and spreadsheets; for QuickBooks, Xero or another system, we write a parser for its export shape. No partnership with any of these vendors is implied, and nothing changes in how your books are kept."
+      ],
+      "proofIds": [
+        "uc6-ties"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does a virtual CFO do, and where does this fit?",
+      "answer": "A virtual or fractional CFO provides finance leadership part time: reporting, cash, budgeting and advice to the board. This system takes over the production of the reporting, so the CFO's time goes on the analysis and the conversation rather than on assembling the pack."
+    },
+    {
+      "question": "How do I automate MIS reports from Tally or Zoho Books?",
+      "answer": "Start from the exports the books already produce and generate every report from one data object, with ties to the ledger checked on each build. We build the parsers, checks and report templates for your format, then run them monthly."
+    },
+    {
+      "question": "Can AI automate the month-end close?",
+      "answer": "It can automate the reporting and the tie-out around the close, not the decisions. Accruals, adjustments and judgement calls stay with your team; the system proves that what is reported ties to the books and flags anything that does not."
+    },
+    {
+      "question": "How do I make sure my dashboard matches the books?",
+      "answer": "Build the dashboard from the same data object as every other report, and make the build fail when control totals do not tie to the ledger. That way a dashboard that does not match the books cannot be released."
+    },
+    {
+      "question": "Do you replace our virtual-CFO firm?",
+      "answer": "No. We build and run the reporting engine; the advice, the client relationship and the sign-off stay with your CFO or virtual-CFO firm. Firms that sell virtual-CFO services can use it to produce their own clients' packs."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Pricing is scoped after a paid Diagnostic, because it depends on how many entities, reports and data sources are involved. Book a call and we will explain how the Diagnostic works."
+    }
+  ],
+  "related": [
+    "ind-ca-india",
+    "ind-accounting",
+    "sol-audit",
+    "sol-review"
+  ],
+  "service": {
+    "name": "Virtual-CFO and MIS reporting",
+    "serviceType": "Virtual CFO reporting",
+    "areaServed": [
+      "IN",
+      "US"
+    ],
+    "audience": "SMEs and accounting firms that sell virtual-CFO services"
+  }
+}

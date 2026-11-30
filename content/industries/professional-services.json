@@ -1,0 +1,177 @@
+{
+  "page": "ind-professional-services",
+  "kind": "industry",
+  "eyebrow": "Industries · Professional-services firms",
+  "h1": "AI for professional-services firms: agents that work where your team already works",
+  "definition": "ExponentOS installs and runs AI agent systems for professional-services firms: tax and advisory practices, consultancies, legal, engineering and architecture practices, and agencies. We install a WhatsApp desk for team requests, reports that tie to source numbers, independent review and your experts' method as reusable skills. Our deepest proof so far is in accounting work.",
+  "lede": "The same system we run in accounting firms, installed where your team already works: WhatsApp, the inbox and your own drive.",
+  "updated": "2026-11-29",
+  "heroProofIds": [
+    "uc2-requests",
+    "uc2-replay",
+    "uc8-engineer-skill"
+  ],
+  "worksWith": {
+    "title": "Works in WhatsApp, email and your own drive",
+    "items": [
+      "WhatsApp",
+      "Email inbox",
+      "Excel",
+      "PDFs and documents",
+      "Your firm's shared drive"
+    ],
+    "note": "Channels and files we work with; no partnership or certification implied."
+  },
+  "sections": [
+    {
+      "id": "who-its-for",
+      "heading": "Who is it for?",
+      "body": [
+        "It is for owners and principals of tax and advisory practices, consultancies, legal, engineering and architecture practices, and agencies whose teams run on WhatsApp, email and documents. If one or two senior people are the relay for every request and every review, this is built for you.",
+        "We'll be plain about the evidence: most of our measured results come from accounting work. The engines, the review gates and the way we run them are the same ones we install elsewhere, and the Diagnostic tests whether your workflows fit before you commit."
+      ]
+    },
+    {
+      "id": "whatsapp-requests",
+      "heading": "Your team's requests, handled on WhatsApp",
+      "body": [
+        "Staff send requests the way they already do: voice notes, screenshots and half-finished threads. The desk acknowledges each one in seconds, routes it, runs the work on tested engines and has an independent reviewer model check anything going to a client or the principal before it is sent.",
+        "A job ledger allows one acknowledgement and one result per job, so nobody receives the same message twice."
+      ],
+      "bullets": [
+        {
+          "title": "WhatsApp AI desk",
+          "text": "How a request moves from a voice note to checked work, and why it is an operations desk rather than a support chatbot.",
+          "link": { "page": "sol-whatsapp", "label": "WhatsApp AI desk" },
+          "proofId": "uc2-replay"
+        }
+      ]
+    },
+    {
+      "id": "reviewer-method",
+      "heading": "Your best reviewer's method, on every job",
+      "body": [
+        "When the standard lives in one person's head, it slips whenever they are out of the loop. We turn interviews, notes and their real review replies into a written skill with checklists, red flags and a fixed output format, and it runs as a fresh reviewer on every job.",
+        "That is how key-person risk shrinks: the method stays when the person is busy, away or gone."
+      ],
+      "bullets": [
+        {
+          "title": "Expert knowledge capture",
+          "text": "From interview to a written skill that runs on every engagement and is updated from new evidence.",
+          "link": { "page": "sol-knowledge", "label": "Expert knowledge capture" },
+          "proofId": "uc8-engineer-skill"
+        }
+      ]
+    },
+    {
+      "id": "independent-review",
+      "heading": "An independent second pass on manual processes",
+      "body": [
+        "A manual process rarely gets an independent check, so nobody knows what it misses. Several agents re-score the work blind against your own rubric, and their results sit side by side with your team's.",
+        "The checker never reads earlier analyses, so it can't anchor on them, and in one review it reported when the human panel began echoing its findings."
+      ],
+      "bullets": [
+        {
+          "title": "Independent AI review",
+          "text": "Blind re-scoring of document sorting, working papers or interview panels, framed as a check on a human process.",
+          "link": { "page": "sol-review", "label": "Independent AI review" },
+          "proofId": "uc7-independence"
+        }
+      ]
+    },
+    {
+      "id": "reports-tie",
+      "heading": "Reports that tie to the numbers",
+      "body": [
+        "Client reports, dashboards and board packs are often typed up separately and drift apart. We build reporting as code: one data source feeds every view, and the build stops unless the figures tie to the source."
+      ],
+      "bullets": [
+        {
+          "title": "Virtual-CFO and management reporting",
+          "text": "Dashboards, reports and packs that cannot disagree with each other or with the books.",
+          "link": { "page": "sol-vcfo", "label": "Virtual-CFO reporting" },
+          "proofId": "uc6-annual-review"
+        }
+      ]
+    },
+    {
+      "id": "principal-inbox",
+      "heading": "The principal's inbox and calendar",
+      "body": [
+        "A nightly agent triages the principal's inbox and writes reply drafts inside each thread, in their voice. Nothing is sent automatically, and watchers flag moved or cancelled meetings and important mail filed in the wrong place."
+      ],
+      "bullets": [
+        {
+          "title": "AI chief of staff",
+          "text": "Inbox triage, drafts in your voice and calendar watchers, installed and run for you.",
+          "link": { "page": "sol-cos", "label": "AI chief of staff" },
+          "proofId": "uc3-missed-sweep"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "heading": "How does an AI system compare with a hire or a generic AI tool?",
+      "body": [
+        "An installed system does the repeatable work the same way every time and keeps a record of it. The table compares it with the two usual alternatives."
+      ],
+      "table": {
+        "caption": "An installed AI agent system compared with a new hire and a generic AI tool for a professional-services firm. General characteristics, not a review of any product.",
+        "columns": ["What you need", "ExponentOS system", "New hire", "Generic AI tool"],
+        "rows": [
+          ["Works where your team already works", "WhatsApp, the inbox and your drive.", "Yes.", "Usually a new app or chat window."],
+          ["Does the work the same way each time", "Tested engines for numbers, written skills for judgement.", "Depends on the person and the day.", "Depends on the prompt."],
+          ["Independent check before a client sees it", "A reviewer model, then a person where it matters.", "If a senior has time.", "Not unless you build one."],
+          ["Log behind every output", "Every job logged.", "Whatever notes are kept.", "Chat history, if saved."],
+          ["Keeps your experts' method", "Written down as reusable skills.", "Leaves when they leave.", "Only what you paste in."],
+          ["Who keeps it running", "We run and maintain it monthly.", "You manage them.", "You do."]
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What can AI do for a professional-services firm?",
+      "answer": "AI can take the relay work off your senior people: turning team requests into finished work, checking manual processes, producing reports that tie to the numbers and keeping the principal's inbox under control. It works best on repeatable work a person already reviews. Advice, judgement and sign-off stay with your team."
+    },
+    {
+      "question": "Can an AI agent work inside WhatsApp or email instead of a new app?",
+      "answer": "Yes. That is how we install it: the agents work in the channels your team already uses and save work to your own drive. Nobody has to learn a new app to send a request or review a result."
+    },
+    {
+      "question": "How is this different from a WhatsApp chatbot?",
+      "answer": "Most WhatsApp chatbots are built to answer customers. Our WhatsApp desk is an operations desk for your team: it runs work on your firm's tested engines, logs every job and checks anything going to a client before it is sent."
+    },
+    {
+      "question": "Is a person involved before work reaches a client?",
+      "answer": "Yes, where it matters. An independent reviewer model checks anything going to a client or the principal, and you decide which outputs need a person's approval. Drafts in the principal's inbox are never sent automatically."
+    },
+    {
+      "question": "What is key-person risk and how do you reduce it?",
+      "answer": "Key-person risk is a firm's dependence on one or two people whose knowledge or judgement nobody else holds. We reduce it by writing their method down as a skill, with checklists, red flags and a fixed output format, that runs on every job whether or not they are in the loop."
+    },
+    {
+      "question": "Do you have proof outside accounting?",
+      "answer": "Some, and we label it. Most of our measured results come from accounting work; outside it we have shipped an engineer's review method as a reusable skill, run an executive inbox system with measured results and reviewed HR processes independently. Every claim on this page carries its evidence label."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Pricing is scoped after the Diagnostic, a paid audit of your workflows. It depends on how many workflows you start with, the systems they connect to and how much monthly running they need. Book a call to start."
+    }
+  ],
+  "related": [
+    "sol-whatsapp",
+    "sol-knowledge",
+    "sol-review",
+    "sol-vcfo",
+    "sol-cos",
+    "ind-accounting",
+    "how-we-work"
+  ],
+  "service": {
+    "name": "AI agents for professional-services firms",
+    "serviceType": "AI agent implementation for professional services",
+    "areaServed": ["IN", "US"],
+    "audience": "Professional-services firms and SMEs"
+  }
+}

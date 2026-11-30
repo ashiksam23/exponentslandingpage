@@ -2,71 +2,393 @@
   {
     "page": "home",
     "path": "/",
-    "title": "ExponentOS: AI Chief of Staff for Founders, Human-Verified",
-    "description": "ExponentOS takes your inbox, calendar, content and invoicing off your plate. AI does the work, people verify it. Live in 48 hours, from $550/mo.",
-    "ogType": "website"
+    "title": "ExponentOS: Custom AI Agents for Firms & SMEs",
+    "description": "ExponentOS designs, installs and runs AI agent systems for accounting, CA and CPA firms, other professional-services firms and SMEs in India and the US.",
+    "ogType": "website",
+    "kind": "home",
+    "content": "content/faq.json",
+    "dateModified": "2026-11-29"
+  },
+  {
+    "page": "industries",
+    "path": "/industries",
+    "title": "AI Automation Services for SMEs, by Industry | ExponentOS",
+    "description": "Where ExponentOS installs and runs AI agents: accounting and CPA firms, CA firms in India, professional-services firms and executive offices.",
+    "ogType": "website",
+    "kind": "hub",
+    "content": "content/industries/index.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Industries"
+      }
+    ]
+  },
+  {
+    "page": "ind-accounting",
+    "path": "/industries/accounting-firms",
+    "title": "AI Agents for Accounting & CPA Firms | ExponentOS",
+    "description": "AI agents for accounting and CPA firms: reconciliations, ledger analysis, workpapers and month-end reporting on tested engines, signed off by your reviewer.",
+    "ogType": "website",
+    "kind": "industry",
+    "content": "content/industries/accounting-firms.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Industries",
+        "path": "/industries"
+      },
+      {
+        "name": "Accounting and CPA firms"
+      }
+    ]
+  },
+  {
+    "page": "ind-ca-india",
+    "path": "/industries/ca-firms-india",
+    "title": "AI for CA Firms in India: GST, TDS, Audit | ExponentOS",
+    "description": "AI automation for CA firms in India: TDS workings from the general ledger, GST workbooks, bank reconciliation and ledger scrutiny, approved by your team.",
+    "ogType": "website",
+    "kind": "industry",
+    "content": "content/industries/ca-firms-india.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Industries",
+        "path": "/industries"
+      },
+      {
+        "name": "CA firms in India"
+      }
+    ]
+  },
+  {
+    "page": "ind-professional-services",
+    "path": "/industries/professional-services",
+    "title": "AI for Professional-Services Firms | ExponentOS",
+    "description": "AI for professional-services firms: a WhatsApp AI desk, reporting that ties to the books, independent review and expert judgement as reusable skills.",
+    "ogType": "website",
+    "kind": "industry",
+    "content": "content/industries/professional-services.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Industries",
+        "path": "/industries"
+      },
+      {
+        "name": "Professional-services firms"
+      }
+    ]
+  },
+  {
+    "page": "solutions",
+    "path": "/solutions",
+    "title": "AI Agent Use Cases for Firms and SMEs | ExponentOS",
+    "description": "Six AI agent systems we install and run: audit back office, WhatsApp AI desk, AI chief of staff, virtual-CFO reporting, AI review and knowledge capture.",
+    "ogType": "website",
+    "kind": "hub",
+    "content": "content/solutions/index.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Solutions"
+      }
+    ]
+  },
+  {
+    "page": "sol-audit",
+    "path": "/solutions/audit-compliance-automation",
+    "title": "AI for Audit & Compliance Back Offices | ExponentOS",
+    "description": "AI for audit and compliance: engines parse every client export, code does every total and match, flags carry observations, and a reviewer signs off.",
+    "ogType": "website",
+    "kind": "solution",
+    "content": "content/solutions/audit-compliance-automation.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Solutions",
+        "path": "/solutions"
+      },
+      {
+        "name": "Audit and compliance back office"
+      }
+    ]
+  },
+  {
+    "page": "sol-whatsapp",
+    "path": "/solutions/whatsapp-ai-desk",
+    "title": "WhatsApp AI Agent for Business Teams | ExponentOS",
+    "description": "A WhatsApp AI agent for business teams, not a support chatbot: voice notes in, work run on tested engines, reviewed before anything reaches a client.",
+    "ogType": "website",
+    "kind": "solution",
+    "content": "content/solutions/whatsapp-ai-desk.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Solutions",
+        "path": "/solutions"
+      },
+      {
+        "name": "WhatsApp AI desk"
+      }
+    ]
+  },
+  {
+    "page": "sol-cos",
+    "path": "/solutions/ai-chief-of-staff",
+    "title": "AI Chief of Staff for Inbox & Calendar | ExponentOS",
+    "description": "An AI chief of staff for executives, installed and run for you: nightly inbox triage, reply drafts in your voice, calendar watchers. Nothing sent automatically.",
+    "ogType": "website",
+    "kind": "solution",
+    "content": "content/solutions/ai-chief-of-staff.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Solutions",
+        "path": "/solutions"
+      },
+      {
+        "name": "AI chief of staff"
+      }
+    ]
+  },
+  {
+    "page": "sol-vcfo",
+    "path": "/solutions/virtual-cfo-reporting",
+    "title": "Virtual CFO & MIS Reporting, Tied Out | ExponentOS",
+    "description": "Virtual CFO reporting built as code: one data set feeds the dashboard, MIS report and CFO pack, and the build fails unless totals tie to the ledger.",
+    "ogType": "website",
+    "kind": "solution",
+    "content": "content/solutions/virtual-cfo-reporting.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Solutions",
+        "path": "/solutions"
+      },
+      {
+        "name": "Virtual-CFO reporting"
+      }
+    ]
+  },
+  {
+    "page": "sol-review",
+    "path": "/solutions/independent-ai-review",
+    "title": "Independent AI Review of Manual Work | ExponentOS",
+    "description": "Independent AI review of manual work: blind re-scoring by several agents against your own rubric, set beside your team's results.",
+    "ogType": "website",
+    "kind": "solution",
+    "content": "content/solutions/independent-ai-review.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Solutions",
+        "path": "/solutions"
+      },
+      {
+        "name": "Independent AI review"
+      }
+    ]
+  },
+  {
+    "page": "sol-knowledge",
+    "path": "/solutions/expert-knowledge-capture",
+    "title": "Capture Expert Knowledge as Reusable AI Skills | ExponentOS",
+    "description": "Capture expert knowledge before it walks out: interviews, notes and real review replies become a written AI skill with checklists and red flags.",
+    "ogType": "website",
+    "kind": "solution",
+    "content": "content/solutions/expert-knowledge-capture.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Solutions",
+        "path": "/solutions"
+      },
+      {
+        "name": "Expert knowledge capture"
+      }
+    ]
+  },
+  {
+    "page": "how-we-work",
+    "path": "/how-we-work",
+    "title": "AI Implementation: Diagnostic, Build, Run | ExponentOS",
+    "description": "How ExponentOS delivers AI implementation: a paid Diagnostic of your workflows, then build and install, then we run it monthly. Pricing follows the Diagnostic.",
+    "ogType": "website",
+    "kind": "service",
+    "content": "content/how-we-work.json",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "How we work"
+      }
+    ]
   },
   {
     "page": "blog",
     "path": "/blog",
-    "title": "Blog | ExponentOS",
-    "description": "Practical plays on AI leverage, delegation and founder operations from the ExponentOS team.",
+    "title": "AI Guides for Accounting & Advisory Firms | ExponentOS",
+    "description": "Practical guides to AI agents in accounting, CA and CPA firms and other professional-services firms: what to automate, how it is checked, who approves.",
     "ogType": "website",
-    "breadcrumb": ["Home", "Blog"]
+    "kind": "hub",
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Blog"
+      }
+    ]
   },
   {
     "page": "post-sovereignty",
     "path": "/blog/operational-sovereignty",
-    "title": "Operational Sovereignty: The Founder's Guide to Administrative Freedom | ExponentOS",
-    "description": "How founders get out of the admin loop: what operational sovereignty means, why hiring alone doesn't fix it, and how AI plus human review does.",
+    "title": "How to Make Your Firm Less Owner-Dependent | ExponentOS",
+    "description": "Why owner-dependent firms stall, why hiring alone doesn't fix it, and how tested AI engines with human approval take the owner out of the relay.",
     "ogType": "article",
+    "kind": "blogpost",
     "image": "/assets/blog/operational-sovereignty.jpg",
     "datePublished": "2026-01-24",
-    "dateModified": "2026-01-25",
-    "breadcrumb": ["Home", "Blog", "Operational Sovereignty"]
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Blog",
+        "path": "/blog"
+      },
+      {
+        "name": "Operational sovereignty"
+      }
+    ]
   },
   {
     "page": "post-cos",
     "path": "/blog/ai-chief-of-staff",
-    "title": "The New Chief of Staff: How AI Is Redefining Executive Support | ExponentOS",
-    "description": "What an AI Chief of Staff actually does, where humans still matter, and how it changes executive support for founders.",
+    "title": "AI Chief of Staff vs Executive Assistant | ExponentOS",
+    "description": "What an AI chief of staff does compared with an executive assistant, where people still matter, and how a managed system differs from a self-serve app.",
     "ogType": "article",
+    "kind": "blogpost",
     "image": "/assets/blog/ai-chief-of-staff.jpg",
     "datePublished": "2026-01-24",
-    "dateModified": "2026-01-25",
-    "breadcrumb": ["Home", "Blog", "The New Chief of Staff"]
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Blog",
+        "path": "/blog"
+      },
+      {
+        "name": "AI chief of staff vs executive assistant"
+      }
+    ]
   },
   {
     "page": "blueprint",
     "path": "/blueprint",
-    "title": "The Operational Sovereignty Blueprint: Scale Without Headcount | ExponentOS",
-    "description": "A step-by-step playbook for founders of service businesses to systemize operations with AI and human review, without adding headcount.",
+    "title": "Blueprint: Systemise Your Firm With AI | ExponentOS",
+    "description": "A step-by-step playbook for professional-services firms and SMEs to systemise operations with AI agents, tested engines and human approval.",
     "ogType": "article",
+    "kind": "article",
     "datePublished": "2025-05-22",
-    "breadcrumb": ["Home", "Resources", "The Operational Sovereignty Blueprint"]
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Resources"
+      },
+      {
+        "name": "The blueprint"
+      }
+    ]
   },
   {
     "page": "cockpit-rule",
     "path": "/cockpit-rule",
-    "title": "The Cockpit Rule: Deciding What AI Should Run | ExponentOS",
-    "description": "An interactive framework for deciding which tasks AI should run, which need a human in the loop, and which should stay with you.",
+    "title": "The Cockpit Rule: Human-in-the-Loop AI | ExponentOS",
+    "description": "An interactive human-in-the-loop framework for deciding which tasks AI should run, which need a person to approve, and which should stay with you.",
     "ogType": "article",
+    "kind": "article",
     "datePublished": "2026-02-22",
-    "breadcrumb": ["Home", "Resources", "The Cockpit Rule"]
-  },
-  {
-    "page": "casestudies",
-    "path": "/playbooks",
-    "title": "Playbooks: What We Automate, and How | ExponentOS",
-    "description": "Example workflows from the ExponentOS playbook: inbox, receivables, content and decks, run by AI and checked by people.",
-    "ogType": "website",
-    "breadcrumb": ["Home", "Resources", "Playbooks"]
+    "dateModified": "2026-11-29",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Resources"
+      },
+      {
+        "name": "The Cockpit Rule"
+      }
+    ]
   },
   {
     "page": "notfound",
     "path": "/404",
     "title": "Page not found | ExponentOS",
     "description": "This page doesn't exist. It may have moved, or the link may be wrong.",
-    "ogType": "website"
+    "ogType": "website",
+    "kind": "page"
   }
 ]
