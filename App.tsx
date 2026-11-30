@@ -1,21 +1,30 @@
-import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Header } from './components/layout/Header';
 import { StickyCTA } from './components/layout/StickyCTA';
 import { Footer } from './components/sections/Footer';
 import { Home } from './components/pages/Home';
+import type { Page } from './types';
 import { PAGE_LOADERS, navigate, prefersReducedMotion, useCurrentPage } from './lib/router';
+import { makeRenderPage, type RenderPage } from './lib/renderPage';
 import { applySeo } from './lib/seo';
 import { Analytics } from './utils/analytics';
 
 // Route-level code splitting: every non-home page is its own chunk (loaders shared with prefetch()).
-const BlogPost = lazy(() => PAGE_LOADERS.blueprint().then((m) => ({ default: m.BlogPost })));
-const CaseStudies = lazy(() => PAGE_LOADERS.casestudies().then((m) => ({ default: m.CaseStudies })));
-const Blog = lazy(() => PAGE_LOADERS.blog().then((m) => ({ default: m.Blog })));
-const PostSovereignty = lazy(() => PAGE_LOADERS['post-sovereignty']().then((m) => ({ default: m.PostSovereignty })));
-const PostCoS = lazy(() => PAGE_LOADERS['post-cos']().then((m) => ({ default: m.PostCoS })));
-const CockpitRule = lazy(() => PAGE_LOADERS['cockpit-rule']().then((m) => ({ default: m.CockpitRule })));
-const NotFound = lazy(() => PAGE_LOADERS.notfound().then((m) => ({ default: m.NotFound })));
+// Industry, solution and hub pages share one template chunk each.
+const lazyRenderPage = makeRenderPage({
+  Home,
+  BlogPost: lazy(() => PAGE_LOADERS.blueprint().then((m) => ({ default: m.BlogPost }))),
+  Blog: lazy(() => PAGE_LOADERS.blog().then((m) => ({ default: m.Blog }))),
+  PostSovereignty: lazy(() => PAGE_LOADERS['post-sovereignty']().then((m) => ({ default: m.PostSovereignty }))),
+  PostCoS: lazy(() => PAGE_LOADERS['post-cos']().then((m) => ({ default: m.PostCoS }))),
+  CockpitRule: lazy(() => PAGE_LOADERS['cockpit-rule']().then((m) => ({ default: m.CockpitRule }))),
+  NotFound: lazy(() => PAGE_LOADERS.notfound().then((m) => ({ default: m.NotFound }))),
+  HowWeWork: lazy(() => PAGE_LOADERS['how-we-work']().then((m) => ({ default: m.HowWeWork }))),
+  IndustryPage: lazy(() => PAGE_LOADERS['ind-accounting']().then((m) => ({ default: m.IndustryPage }))),
+  SolutionPage: lazy(() => PAGE_LOADERS['sol-audit']().then((m) => ({ default: m.SolutionPage }))),
+  HubPage: lazy(() => PAGE_LOADERS.industries().then((m) => ({ default: m.HubPage }))),
+});
 
 function scrollToHash(hash: string) {
   const id = decodeURIComponent(hash.replace(/^#/, ''));
@@ -32,24 +41,27 @@ function scrollToHash(hash: string) {
   attempt();
 }
 
-function App() {
-  const [isDark, setIsDark] = useState<boolean>(() =>
-    typeof document === 'undefined' ? true : document.documentElement.classList.contains('dark')
-  );
-  const currentPage = useCurrentPage();
+export interface AppProps {
+  /** Server only: the page being prerendered (entry-server.tsx). */
+  initialPage?: Page;
+  /** Server only: an eager page switch. The client uses the lazy one. */
+  renderPage?: RenderPage;
+}
+
+function App({ initialPage, renderPage = lazyRenderPage }: AppProps) {
+  const currentPage = useCurrentPage(initialPage);
   const isFirstRender = useRef(true);
 
+  // The theme lives on <html class="dark"> (set before paint by index.html). Nothing in render reads it,
+  // so the prerendered markup matches the client on hydration.
   const toggleTheme = useCallback(() => {
-    setIsDark((prev) => {
-      const next = !prev;
-      document.documentElement.classList.toggle('dark', next);
-      try {
-        localStorage.setItem('theme', next ? 'dark' : 'light');
-      } catch {
-        /* storage unavailable */
-      }
-      return next;
-    });
+    const next = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', next);
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light');
+    } catch {
+      /* storage unavailable */
+    }
   }, []);
 
   useEffect(() => {
@@ -68,48 +80,16 @@ function App() {
     isFirstRender.current = false;
   }, [currentPage]);
 
-  let page: React.ReactNode;
-  switch (currentPage) {
-    case 'home':
-      page = <Home />;
-      break;
-    case 'blueprint':
-      page = <BlogPost onNavigate={navigate} />;
-      break;
-    case 'casestudies':
-      page = <CaseStudies onNavigate={navigate} />;
-      break;
-    case 'blog':
-      page = <Blog onNavigate={navigate} />;
-      break;
-    case 'post-sovereignty':
-      page = <PostSovereignty onNavigate={navigate} />;
-      break;
-    case 'post-cos':
-      page = <PostCoS onNavigate={navigate} />;
-      break;
-    case 'cockpit-rule':
-      page = <CockpitRule onNavigate={navigate} />;
-      break;
-    default:
-      page = <NotFound />;
-  }
-
   return (
     <MotionConfig reducedMotion="user">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header
-        isDark={isDark}
-        toggleTheme={toggleTheme}
-        onNavigate={navigate}
-        currentPage={currentPage}
-      />
+      <Header toggleTheme={toggleTheme} onNavigate={navigate} currentPage={currentPage} />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Suspense fallback={<div className="min-h-screen" />}>{page}</Suspense>
+        <Suspense fallback={<div className="min-h-screen" />}>{renderPage(currentPage)}</Suspense>
       </main>
-      <Footer />
+      <Footer currentPage={currentPage} />
       <StickyCTA />
     </MotionConfig>
   );

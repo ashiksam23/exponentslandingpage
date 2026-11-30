@@ -1,0 +1,28 @@
+{
+  "page": "solutions",
+  "eyebrow": "Solutions",
+  "h1": "AI agent use cases we install and run",
+  "definition": "These are the six AI agent use cases ExponentOS installs and runs today for professional-services firms and SMEs, each built on tested engines with a person approving what matters. Every page shows what we install, how the work is checked and the proof behind it, with an evidence label on every claim.",
+  "updated": "2026-11-29",
+  "intro": [
+    "Each system below is installed inside your firm's own channels and drive, then run for you monthly. Proof comes from systems we have built and run, and every figure carries one of four labels: Measured means it was counted from logs, files or the system's own checks; Self-reported means it comes from the agent's own audit of its logs; Shipped means the system is in use but the outcome has not been measured; and Client-reported means it is a client's own words or decision."
+  ],
+  "items": [
+    "sol-audit",
+    "sol-whatsapp",
+    "sol-cos",
+    "sol-vcfo",
+    "sol-review",
+    "sol-knowledge"
+  ],
+  "faq": [
+    {
+      "question": "What can AI agents do for a professional-services firm or SME?",
+      "answer": "They can take over the repeatable work that currently depends on someone relaying files and messages: reconciliations and ledger testing, team requests on WhatsApp, inbox triage and drafting, management reporting and independent review of manual processes. In each case tested engines do the numbers, AI works on top, and a person approves what matters."
+    },
+    {
+      "question": "Which use case should we start with?",
+      "answer": "Usually the workflow that is most repetitive and most painful to check by hand. The paid Diagnostic maps your workflows and recommends a first one with a scoped quote, so you can decide before anything is built."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "name": "ExponentOS",
   "short_name": "ExponentOS",
+  "description": "ExponentOS designs, installs and runs AI agent systems for accounting, CA and CPA firms, other professional-services firms and SMEs in India and the United States.",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }

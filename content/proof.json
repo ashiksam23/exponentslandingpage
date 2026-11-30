@@ -1,0 +1,134 @@
+[
+  {
+    "id": "uc1-ledger-flags",
+    "useCase": 1,
+    "label": "Measured",
+    "stat": "636 of 247,590",
+    "text": "636 of 247,590 ledger lines (0.26%) flagged for auditor attention in one full-year ledger."
+  },
+  {
+    "id": "uc1-tds-rebuild",
+    "useCase": 1,
+    "label": "Measured",
+    "stat": "4 expense heads",
+    "text": "A general-ledger-first TDS rebuild found zero-TDS exposure across four expense heads that the return-driven working had missed. It is now the firm-wide rule."
+  },
+  {
+    "id": "uc1-excel-gate",
+    "useCase": 1,
+    "label": "Measured",
+    "stat": "1 doubling error",
+    "text": "The real-Excel gate caught a doubling error in a GST workbook that had passed every automated check."
+  },
+  {
+    "id": "uc1-bank-rec",
+    "useCase": 1,
+    "label": "Measured",
+    "stat": "249 / 8 / 17",
+    "text": "The bank reconciliation engine reproduced the firm's reference manual reconciliation exactly (249 matched, 8 statement-only, 17 ledger-only)."
+  },
+  {
+    "id": "uc2-requests",
+    "useCase": 2,
+    "label": "Self-reported",
+    "stat": "125 requests",
+    "text": "125 requests handled in the first five weeks. About 2.4% drew a correction from the team after delivery, and about 5% had a defect that the reviewer model caught before sending.",
+    "caveat": "The agent's own audit of its logs"
+  },
+  {
+    "id": "uc2-replay",
+    "useCase": 2,
+    "label": "Measured",
+    "stat": "361 messages",
+    "text": "Replay-tested on 361 real messages before going live. Zero duplicate sends in the delivery-ledger audit."
+  },
+  {
+    "id": "uc2-pdf-pilot",
+    "useCase": 2,
+    "label": "Measured",
+    "stat": "8 minutes",
+    "text": "A bank-statement PDF became an 11-head income-tax summary workbook 8 minutes after the request, including one clarifying question. 121 formulas verified, 0 errors.",
+    "caveat": "One pilot job"
+  },
+  {
+    "id": "uc3-draft-share",
+    "useCase": 3,
+    "label": "Measured",
+    "stat": "30% → 70%",
+    "text": "Measured from the executive's Sent folder: the share of the executive's replies that used our draft rose from about 30% in the first three weeks to 70% by late October.",
+    "caveat": "Before-and-after comparison, not a controlled trial"
+  },
+  {
+    "id": "uc3-missed-sweep",
+    "useCase": 3,
+    "label": "Measured",
+    "stat": "9,488 → 27",
+    "text": "A 500-day sweep narrowed 9,488 inbound threads to 27 confirmed missed opportunities, two of them still open to act on."
+  },
+  {
+    "id": "uc3-promotions",
+    "useCase": 3,
+    "label": "Measured",
+    "stat": "1,118 → 8",
+    "text": "Over two months the Promotions rescue scanned 1,118 messages and flagged 8 for action, including the email that had actually been missed.",
+    "caveat": "Backtest"
+  },
+  {
+    "id": "uc6-annual-review",
+    "useCase": 6,
+    "label": "Measured",
+    "stat": "32 of 32",
+    "text": "A 44-page annual review whose build completes only when 32 of 32 hard checks tie its figures to the books."
+  },
+  {
+    "id": "uc6-restatement",
+    "useCase": 6,
+    "label": "Shipped",
+    "text": "The monthly review caught a client's data silently restating five earlier months, and a write-off column that had never reached the P&L."
+  },
+  {
+    "id": "uc6-ties",
+    "useCase": 6,
+    "label": "Measured",
+    "stat": "1,195 and 1,446",
+    "text": "1,195 figures in a non-profit's spending sheets traced to monthly ledger totals, and all 1,446 stock items in an SME's stock working tied at month end."
+  },
+  {
+    "id": "uc7-cv-misses",
+    "useCase": 7,
+    "label": "Measured",
+    "stat": "35 and 21",
+    "text": "On an HR team's hand-sorted pile of CVs, the blind second opinion found 35 possible misses and 21 band mismatches."
+  },
+  {
+    "id": "uc7-interview-agree",
+    "useCase": 7,
+    "label": "Measured",
+    "stat": "6 of 6",
+    "text": "Blind interview re-scoring agreed with the panel on all 6 technical \"No\" decisions and scored technical candidates a median 23 points lower."
+  },
+  {
+    "id": "uc7-independence",
+    "useCase": 7,
+    "label": "Measured",
+    "text": "When panel comments began echoing the AI's findings, the agent reported that the panel's independence was compromised and recommended that interviewers write their feedback first."
+  },
+  {
+    "id": "uc8-engineer-skill",
+    "useCase": 8,
+    "label": "Shipped",
+    "text": "A departing engineer's change-review method became a reviewer skill that answers in the engineer's own format (\"approved, with these changes\", then a numbered list). It was updated with the engineer's real review replies before they left."
+  },
+  {
+    "id": "uc8-ledger-step",
+    "useCase": 8,
+    "label": "Shipped",
+    "text": "An accounting principal's handwritten note on how a senior reads a ledger became a four-check step that now runs in every scrutiny engagement."
+  },
+  {
+    "id": "uc8-voice-profile",
+    "useCase": 8,
+    "label": "Shipped",
+    "text": "An executive's voice profile rewrites itself each week from the executive's own edits and drops rules the evidence no longer supports."
+  }
+]

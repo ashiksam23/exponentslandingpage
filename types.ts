@@ -1,9 +1,24 @@
 import type React from 'react';
 
+/** Industry landing pages (components/templates/IndustryPage.tsx, content/industries/*.json). */
+export type IndustryPageKey = 'ind-accounting' | 'ind-ca-india' | 'ind-professional-services';
+
+/** Solution landing pages (components/templates/SolutionPage.tsx, content/solutions/*.json). */
+export type SolutionPageKey = 'sol-audit' | 'sol-whatsapp' | 'sol-cos' | 'sol-vcfo' | 'sol-review' | 'sol-knowledge';
+
+/** Hub pages (components/templates/HubPage.tsx, content/{industries,solutions}/index.json). */
+export type HubPageKey = 'industries' | 'solutions';
+
+/** Every page whose copy lives in a LandingContent JSON file. */
+export type LandingPageKey = IndustryPageKey | SolutionPageKey | 'how-we-work';
+
 export type Page =
   | 'home'
+  | HubPageKey
+  | IndustryPageKey
+  | SolutionPageKey
+  | 'how-we-work'
   | 'blueprint'
-  | 'casestudies'
   | 'blog'
   | 'post-sovereignty'
   | 'post-cos'
@@ -11,37 +26,6 @@ export type Page =
   | 'notfound';
 
 export type IconType = React.ElementType;
-
-/** A pricing tier. `description` and `valueProp` are legacy aliases of `tagline`. */
-export interface PricingTier {
-  id: string;
-  name: string;
-  price: number;
-  tagline: string;
-  features: string[];
-  cta: string;
-  highlight?: boolean;
-  badge?: string;
-  /** @deprecated use tagline */
-  description?: string;
-  /** @deprecated use tagline */
-  valueProp?: string;
-}
-
-/** Legacy name kept for older imports. */
-export type Tier = PricingTier;
-
-export interface Module {
-  id: string;
-  title: string;
-  problem: string;
-  solution: string;
-  outputs: string[];
-  icon: IconType;
-}
-
-/** Legacy name kept for older imports. */
-export type Feature = Module;
 
 export interface Pain {
   title: string;
@@ -56,15 +40,9 @@ export interface ArchitectureStep {
   icon: IconType;
 }
 
-export interface WeekItem {
-  day: string;
-  title: string;
-  body: string;
-}
-
 export type ComparisonValue = 'yes' | 'no' | 'partial';
 
-export type ComparisonKey = 'exponentOS' | 'virtualAssistant' | 'fullTimeCOO' | 'diyTools';
+export type ComparisonKey = 'exponentOS' | 'newHire' | 'softwareTool' | 'diyChatbot';
 
 export interface ComparisonRow {
   label: string;
@@ -93,15 +71,133 @@ export interface LogoItem {
   href?: string;
 }
 
-export interface NavItem {
-  label: string;
-  type: 'section';
-  target: string;
-}
-
-export interface ResourceLink {
+/** A link inside a nav menu (header dropdown, mobile accordion, footer column). */
+export interface NavLink {
   label: string;
   page: Page;
-  description: string;
+  description?: string;
   isNew?: boolean;
 }
+
+/** Legacy name: a Resources menu link. */
+export interface ResourceLink extends NavLink {
+  description: string;
+}
+
+/** Top-level header nav item: a direct page link or a dropdown menu. */
+export type NavItem =
+  | { type: 'page'; label: string; page: Page }
+  | { type: 'menu'; id: string; label: string; items: NavLink[] };
+
+/* ------------------------------------------------------------------------------------------------
+ * Content schema. Copy for industry / solution / hub / how-we-work pages lives in content/*.json and
+ * is registered (and validated) in content/index.ts. Proof lives ONLY in content/proof.json.
+ * ---------------------------------------------------------------------------------------------- */
+
+export type EvidenceLabel = 'Measured' | 'Self-reported' | 'Shipped' | 'Client-reported' | 'Pilot';
+
+export const EVIDENCE_LABELS: readonly EvidenceLabel[] = ['Measured', 'Self-reported', 'Shipped', 'Client-reported', 'Pilot'];
+
+export interface ProofPoint {
+  id: string;
+  useCase: 1 | 2 | 3 | 6 | 7 | 8;
+  label: EvidenceLabel;
+  /** Short headline figure, e.g. '0.26%'. Optional. */
+  stat?: string;
+  text: string;
+  /** Shown in small muted text under the proof, e.g. 'One pilot job'. */
+  caveat?: string;
+}
+
+export interface ContentTable {
+  caption: string;
+  /** Header row. columns[0] labels the row-header column. */
+  columns: string[];
+  /** Each row: row[0] is the row header (<th scope="row">), the rest are cells. */
+  rows: string[][];
+}
+
+export interface ContentBullet {
+  title?: string;
+  text: string;
+  link?: { page: Page; label: string };
+  /** A proof.json id; renders a small evidence badge + stat next to the bullet. */
+  proofId?: string;
+}
+
+export interface ContentSection {
+  /** Anchor id for the H2 (kebab-case, unique on the page). */
+  id: string;
+  heading: string;
+  body?: string[];
+  bullets?: ContentBullet[];
+  /** Render bullets as an <ol>. */
+  ordered?: boolean;
+  table?: ContentTable;
+  /** proof.json ids shown under this section and collected into the page's proof block. */
+  proofIds?: string[];
+}
+
+export interface LandingContent {
+  page: Page;
+  kind: 'industry' | 'solution';
+  eyebrow: string;
+  h1: string;
+  /** 40-60 words. Rendered as the first <p> after the H1, and used as the Service description. */
+  definition: string;
+  lede?: string;
+  /** ISO date, e.g. '2026-11-29'. Rendered as 'Updated 29 Nov 2026'. */
+  updated: string;
+  heroProofIds?: string[];
+  atAGlance?: { for: string; problem: string; install: string };
+  worksWith?: { title: string; items: string[]; note: string };
+  sections: ContentSection[];
+  faq: FaqItem[];
+  related: Page[];
+  cta?: { title: string; body: string };
+  service: { name: string; serviceType: string; areaServed: ('IN' | 'US')[]; audience: string };
+}
+
+export interface HubContent {
+  page: Page;
+  eyebrow: string;
+  h1: string;
+  definition: string;
+  updated: string;
+  intro?: string[];
+  /** Child pages shown as cards (must have LandingContent). */
+  items: Page[];
+  extraCard?: { title: string; body: string; page: Page };
+  faq?: FaqItem[];
+}
+
+export interface EngagementStep {
+  id: 'diagnostic' | 'build' | 'run';
+  name: string;
+  summary: string;
+  whatHappens: string[];
+  youGet: string[];
+  youDecide: string;
+}
+
+export interface EngagementContent {
+  steps: EngagementStep[];
+  pricingNote: string;
+}
+
+/**
+ * JSON imports widen string literals to `string`, so content files are checked against these widened
+ * shapes with `satisfies` (field names / structure), and content/index.ts validates the literal
+ * values (pages, labels, proof ids) at module load. A bad file fails typecheck or the build.
+ */
+export type Widen<T> = T extends string
+  ? string
+  : T extends number
+    ? number
+    : T extends boolean
+      ? boolean
+      : T extends readonly (infer U)[]
+        ? Widen<U>[]
+        : T extends object
+          ? { [K in keyof T]: Widen<T[K]> }
+          : T;

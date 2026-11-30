@@ -1,54 +1,31 @@
 import React from 'react';
 import { motion, type Variants } from 'framer-motion';
-import { ArrowUpRight, Check, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Check, Clock, FileSpreadsheet, MessageSquare } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-type Status = 'needs' | 'handled' | 'review';
+type Status = 'done' | 'flag' | 'pending';
 
-interface DigestRow {
+interface LogRow {
+  time: string;
   text: string;
-  meta: string;
-}
-
-interface DigestGroup {
-  label: string;
   status: Status;
-  rows: DigestRow[];
 }
 
-/** Generic, illustrative items only. No real customer names. */
-const GROUPS: DigestGroup[] = [
-  {
-    label: 'Needs you',
-    status: 'needs',
-    rows: [
-      { text: 'Approve: Q3 investor update draft', meta: 'Today' },
-      { text: 'Decide: two proposals for Thursday’s offsite venue', meta: 'By Wed' },
-    ],
-  },
-  {
-    label: 'Handled',
-    status: 'handled',
-    rows: [
-      { text: 'Rescheduled Thursday 2pm to resolve a conflict', meta: '6:58am' },
-      { text: 'Sent reminders on 3 invoices past 14 days', meta: '7:10am' },
-      { text: 'Drafted replies to 4 partner emails', meta: '7:32am' },
-    ],
-  },
-  {
-    label: 'Ready for review',
-    status: 'review',
-    rows: [{ text: 'Deck: client kickoff, 12 slides', meta: 'Deck' }],
-  },
+/**
+ * Illustrative agent run log. Generic, made-up data only: no client names, no real figures.
+ * The whole visual is aria-hidden (role="img" with a label describes it).
+ */
+const ROWS: LogRow[] = [
+  { time: '09:02', text: 'Read bank-statement PDF (sample client)', status: 'done' },
+  { time: '09:02', text: 'Loaded ledger export for the period', status: 'done' },
+  { time: '09:03', text: 'Matched entries on date, amount and reference', status: 'done' },
+  { time: '09:03', text: '3 exceptions flagged with observations', status: 'flag' },
+  { time: '09:04', text: 'Verify script and test suite passed', status: 'done' },
+  { time: '09:04', text: 'Workbook recalculated in Excel: totals tie', status: 'done' },
+  { time: '09:05', text: 'Sent to reviewer for approval', status: 'pending' },
 ];
-
-/** Headline count for each group, e.g. Handled (5): counts the work items, not rows. */
-const COUNTS: Record<Status, number> = { needs: 2, handled: 5, review: 1 };
-
-/** Squares in the content calendar that are filled (illustrative pattern). */
-const FILLED = new Set([0, 2, 3, 5, 8, 9, 11, 13, 15, 16, 18, 20]);
 
 const card: Variants = {
   hidden: { opacity: 0, y: 12 },
@@ -57,7 +34,7 @@ const card: Variants = {
 
 const list: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.04 } },
+  show: { transition: { staggerChildren: 0.05 } },
 };
 
 const item: Variants = {
@@ -67,13 +44,17 @@ const item: Variants = {
 
 const StatusIcon: React.FC<{ status: Status }> = ({ status }) => {
   const cls = 'h-4 w-4 shrink-0';
-  if (status === 'needs') return <ArrowUpRight className={`${cls} text-accent-fg`} />;
-  if (status === 'handled') return <Check className={`${cls} text-muted`} />;
-  return <FileText className={`${cls} text-muted`} />;
+  if (status === 'flag') return <ArrowUpRight className={`${cls} text-accent-fg`} />;
+  if (status === 'pending') return <Clock className={`${cls} text-fg`} />;
+  return <Check className={`${cls} text-muted`} />;
 };
 
 export const HeroDigest: React.FC = () => (
-  <div role="img" aria-label="Illustration of an ExponentOS Daily Digest" className="relative lg:pb-32">
+  <div
+    role="img"
+    aria-label="Illustration of an agent run log: a bank reconciliation that flags exceptions and waits for a reviewer's approval"
+    className="relative lg:pb-28"
+  >
     <div aria-hidden="true" className="select-none">
       <motion.div
         variants={card}
@@ -88,76 +69,73 @@ export const HeroDigest: React.FC = () => (
             <span className="h-2 w-2 rounded-full bg-line-strong" />
             <span className="h-2 w-2 rounded-full bg-line-strong" />
           </div>
-          <span className="text-small font-medium text-fg">Daily Digest</span>
+          <span className="text-small font-medium text-fg">Run log</span>
           <Badge className="ml-auto whitespace-nowrap">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Verified by your Pod Lead</span>
-            <span className="sm:hidden">Verified</span>
+            <Clock className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Reviewer approval pending</span>
+            <span className="sm:hidden">Pending</span>
           </Badge>
         </div>
 
-        {/* Greeting */}
-        <div className="px-5 pb-2 pt-5 sm:px-6">
-          <p className="text-body font-medium text-fg">Good morning. Here is your day.</p>
-          <p className="mt-1 text-xs text-muted">Prepared 7:45am · Reviewed by a human</p>
+        {/* Job header */}
+        <div className="flex items-start gap-3 px-5 pb-2 pt-5 sm:px-6">
+          <FileSpreadsheet className="mt-0.5 h-5 w-5 shrink-0 text-accent-fg" />
+          <div className="min-w-0">
+            <p className="text-body font-medium text-fg">Bank statement vs ledger</p>
+            <p className="mt-1 text-xs text-muted">Monthly reconciliation · sample data</p>
+          </div>
         </div>
 
-        {/* Groups */}
-        <motion.div variants={list} className="px-5 pb-2 sm:px-6">
-          {GROUPS.map((group) => (
-            <div key={group.label} className="mt-4 first:mt-3">
-              <motion.div variants={item} className="flex items-center justify-between border-b border-line pb-2">
-                <span className="eyebrow">
-                  {group.label} ({COUNTS[group.status]})
-                </span>
-                {COUNTS[group.status] > group.rows.length && (
-                  <span className="text-xs text-muted">+{COUNTS[group.status] - group.rows.length} more</span>
-                )}
-              </motion.div>
-              <ul>
-                {group.rows.map((row) => (
-                  <motion.li
-                    key={row.text}
-                    variants={item}
-                    className="flex items-center gap-3 border-b border-line/60 py-2.5 last:border-b-0"
-                  >
-                    <StatusIcon status={group.status} />
-                    <span className="min-w-0 flex-1 truncate text-small text-fg">{row.text}</span>
-                    <span className="shrink-0 font-mono text-xs text-muted">{row.meta}</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
+        {/* Log rows */}
+        <motion.ul variants={list} className="px-5 pb-2 pt-2 sm:px-6">
+          {ROWS.map((row, i) => (
+            <motion.li
+              key={`${row.time}-${i}`}
+              variants={item}
+              className="flex items-center gap-3 border-b border-line/60 py-2.5 last:border-b-0"
+            >
+              <span className="shrink-0 font-mono text-xs text-subtle">{row.time}</span>
+              <StatusIcon status={row.status} />
+              <span
+                className={`min-w-0 flex-1 truncate text-small ${row.status === 'done' ? 'text-muted' : 'font-medium text-fg'}`}
+              >
+                {row.text}
+              </span>
+            </motion.li>
           ))}
-        </motion.div>
+        </motion.ul>
 
         {/* Footer */}
         <motion.div
           variants={item}
-          className="mt-2 flex items-center justify-end gap-3 border-t border-line bg-surface-2/50 px-5 py-3 sm:px-6"
+          className="mt-2 flex items-center justify-between gap-3 border-t border-line bg-surface-2/50 px-5 py-3 sm:px-6"
         >
           <span className="text-xs text-muted">Illustrative example</span>
-          <span className="inline-flex h-8 items-center rounded bg-fg px-3 text-xs font-medium text-bg">Approve all</span>
+          <span className="flex items-center gap-2">
+            <span className="inline-flex h-8 items-center rounded border border-line px-3 text-xs font-medium text-fg">
+              View log
+            </span>
+            <span className="inline-flex h-8 items-center rounded bg-fg px-3 text-xs font-medium text-bg">Approve</span>
+          </span>
         </motion.div>
       </motion.div>
 
-      {/* Secondary card: content calendar (desktop only) */}
+      {/* Secondary card: a WhatsApp request becoming a job (desktop only) */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: EASE, delay: 0.3 }}
-        className="absolute -left-10 bottom-0 hidden w-60 rounded border border-line bg-surface p-4 shadow-xl shadow-black/10 dark:shadow-black/50 lg:block"
+        className="absolute -left-10 bottom-0 hidden w-64 rounded border border-line bg-surface p-4 shadow-xl shadow-black/10 dark:shadow-black/50 lg:block"
       >
-        <p className="eyebrow">Content calendar</p>
-        <p className="mt-2 text-small font-medium text-fg">42 pieces scheduled</p>
-        <div className="mt-3 grid grid-cols-7 gap-1">
-          {Array.from({ length: 21 }, (_, i) => (
-            <span
-              key={i}
-              className={`aspect-square rounded-sm ${FILLED.has(i) ? 'bg-accent/60' : 'bg-surface-2 ring-1 ring-inset ring-line'}`}
-            />
-          ))}
-        </div>
+        <p className="eyebrow flex items-center gap-2">
+          <MessageSquare className="h-3.5 w-3.5" />
+          WhatsApp desk
+        </p>
+        <p className="mt-3 rounded bg-surface-2 px-3 py-2 text-xs text-fg">Voice note: “Can you redo the bank rec for last month?”</p>
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-muted">
+          <Check className="h-3.5 w-3.5" />
+          Acknowledged · job logged · worker started
+        </p>
       </motion.div>
     </div>
   </div>

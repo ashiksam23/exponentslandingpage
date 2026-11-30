@@ -2,6 +2,7 @@ import React from 'react';
 import type { Page } from '../../types';
 import { Link } from '../ui/Link';
 import { Eyebrow } from '../ui/Eyebrow';
+import { DefinitionLead } from '../templates/blocks/DefinitionLead';
 
 export interface Breadcrumb {
   label: string;
@@ -14,13 +15,21 @@ export interface PageHeaderProps {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   lede?: React.ReactNode;
+  /**
+   * The page definition (landing pages). Rendered as the first <p> right after the H1 via DefinitionLead;
+   * use instead of `lede`.
+   */
+  definition?: string;
   /** Small metadata row under the lede (date, read time, author). */
   meta?: React.ReactNode;
   children?: React.ReactNode;
 }
 
-/** Inner-page header: breadcrumbs, eyebrow, h1, lede, meta row. */
-export const PageHeader: React.FC<PageHeaderProps> = ({ breadcrumbs, eyebrow, title, lede, meta, children }) => (
+/**
+ * Inner-page header: breadcrumbs, eyebrow, h1, definition or lede, meta row, children (CTAs).
+ * Breadcrumbs for routed pages: `breadcrumbsFor(page)` from lib/seo.ts (reads seo/routes.json).
+ */
+export const PageHeader: React.FC<PageHeaderProps> = ({ breadcrumbs, eyebrow, title, lede, definition, meta, children }) => (
   <header className="border-b border-line pb-12 pt-28 md:pb-16 md:pt-36">
     <div className="mx-auto w-full max-w-content px-6">
       <nav aria-label="Breadcrumb">
@@ -58,7 +67,11 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ breadcrumbs, eyebrow, ti
         </div>
       )}
       <h1 className={`${eyebrow ? 'mt-4' : 'mt-6'} max-w-[20ch] text-balance text-h1 text-fg`}>{title}</h1>
-      {lede && <p className="mt-4 max-w-[60ch] text-body-lg text-muted">{lede}</p>}
+      {definition ? (
+        <DefinitionLead>{definition}</DefinitionLead>
+      ) : (
+        lede && <p className="mt-4 max-w-[60ch] text-body-lg text-muted">{lede}</p>
+      )}
       {meta && <div className="mt-6 flex flex-wrap items-center gap-4 text-small text-subtle">{meta}</div>}
       {children}
     </div>

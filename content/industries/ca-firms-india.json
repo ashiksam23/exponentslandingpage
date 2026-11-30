@@ -1,0 +1,199 @@
+{
+  "page": "ind-ca-india",
+  "kind": "industry",
+  "eyebrow": "Industries · CA firms in India",
+  "h1": "AI automation for CA firms: GST, TDS and audit workings that tie out",
+  "definition": "ExponentOS installs and runs AI automation for CA firms in India. Engines for TDS workings, GST workbooks, bank reconciliation and ledger scrutiny are built in your firm's own drive and checked before your reviewer approves; GSTR-2B and 26AS/AIS reconciliations are built the same way when they are in scope. The CA's judgement and sign-off stay with the CA.",
+  "lede": "For partners of practising firms whose articles and managers spend the season matching exports by hand. We install the engines, run them every month, and your team reviews the exceptions.",
+  "updated": "2026-11-29",
+  "heroProofIds": [
+    "uc1-ledger-flags",
+    "uc1-tds-rebuild",
+    "uc1-bank-rec"
+  ],
+  "worksWith": {
+    "title": "Works with TallyPrime, Zoho Books, Excel and bank-statement PDFs",
+    "items": [
+      "TallyPrime",
+      "Zoho Books",
+      "Excel",
+      "Bank-statement PDFs",
+      "GST portal returns",
+      "Marketplace reports",
+      "WhatsApp"
+    ],
+    "note": "Exports our engines read; no partnership or certification implied."
+  },
+  "sections": [
+    {
+      "id": "not-another-login",
+      "heading": "Not another software login",
+      "body": [
+        "Most AI for chartered accountants arrives either as a software subscription or as a manual service. We do neither. We install engines inside your firm's own drive, run them every month, check every figure in code, and a person on your team approves the output.",
+        "The engines read the exports you already download, from TallyPrime, Zoho Books, bank PDFs, the GST portal and marketplace reports, and write workings in Excel that your team already knows how to review."
+      ]
+    },
+    {
+      "id": "gstr-2b-reconciliation",
+      "heading": "GST and GSTR-2B reconciliation",
+      "body": [
+        "A GSTR-2B reconciliation is built like our other engines: code matches the purchase register from TallyPrime or Zoho Books against GSTR-2B and lists the invoices that are missing, mismatched or put input tax credit (ITC) at risk, so your team reviews the exceptions instead of every line. Whether it is your first workflow is decided in the Diagnostic.",
+        "Every GST workbook is recalculated in real Excel before review, because a workbook can pass every automated check and still be wrong.",
+        "Drafting replies to GST notices is a bespoke build we can scope in the Diagnostic."
+      ],
+      "proofIds": ["uc1-excel-gate"]
+    },
+    {
+      "id": "tds-26as-ais",
+      "heading": "TDS working and 26AS/AIS reconciliation",
+      "body": [
+        "We rebuild TDS from the general ledger first, expense head by expense head, rather than starting from the return. Starting from the books shows the deductions that should have been made and weren't.",
+        "Reconciling the result with Form 26AS and AIS can be added as a further step when it is in scope, so income or tax credit that the books don't show comes back as a list for your team to explain or correct."
+      ],
+      "proofIds": ["uc1-tds-rebuild"]
+    },
+    {
+      "id": "bank-reconciliation-tally",
+      "heading": "Bank reconciliation in Tally",
+      "body": [
+        "The engine reads the bank-statement PDF and the Tally ledger, matches them and returns three lists: matched, in the statement only and in the ledger only. Your team clears the exceptions and posts what needs posting in Tally."
+      ],
+      "proofIds": ["uc1-bank-rec"]
+    },
+    {
+      "id": "ledger-scrutiny-tax-audit",
+      "heading": "Ledger scrutiny and tax-audit workings",
+      "body": [
+        "Every line of a full-year ledger is tested against rules, not a sample. AI writes an observation only on the rows a rule flags, so your team reads the exceptions rather than the whole ledger.",
+        "Your senior's way of reading a ledger can be written down as a scrutiny step that runs on every engagement.",
+        "The workings support your tax audit and the Form 3CD clauses you report on. We don't prepare, sign or file Form 3CD; that stays with the CA."
+      ],
+      "proofIds": ["uc1-ledger-flags", "uc8-ledger-step"]
+    },
+    {
+      "id": "mis-virtual-cfo",
+      "heading": "MIS reports and virtual-CFO packs",
+      "body": [
+        "If your firm sells virtual-CFO services, the monthly MIS report, the dashboard and the CFO pack can come from one data source built from Tally or Zoho Books exports. The build refuses to finish unless control totals tie to the ledger, and missing figures are labelled ‘pending client confirmation’."
+      ],
+      "bullets": [
+        {
+          "title": "Virtual-CFO and MIS reporting",
+          "text": "How reporting built as code keeps the dashboard, the MIS report and the CFO pack in agreement with the books.",
+          "link": { "page": "sol-vcfo", "label": "Virtual-CFO reporting" },
+          "proofId": "uc6-annual-review"
+        }
+      ]
+    },
+    {
+      "id": "whatsapp-requests",
+      "heading": "Client and team requests on WhatsApp",
+      "body": [
+        "Many CA firms already run on WhatsApp: voice notes, screenshots, PDFs forwarded from clients. The WhatsApp desk acknowledges each request in seconds, runs the work on the firm's tested engines, and has a reviewer model check anything going to a client or touching a tax position before it is sent.",
+        "A request can be as plain as ‘prepare the ITR summary from this bank statement’, and the result comes back as a workbook your team checks."
+      ],
+      "bullets": [
+        {
+          "title": "WhatsApp AI desk",
+          "text": "How a request moves from a voice note to checked work, with one result per job and every job logged.",
+          "link": { "page": "sol-whatsapp", "label": "WhatsApp AI desk" },
+          "proofId": "uc2-pdf-pilot"
+        }
+      ]
+    },
+    {
+      "id": "confidentiality-control",
+      "heading": "Confidentiality and control",
+      "body": [
+        "Under the ICAI Code of Ethics your firm owes its clients confidentiality, and under the Digital Personal Data Protection Act, 2023 it has obligations for the personal data it processes. An AI system has to fit inside those duties.",
+        "The engines are built in your firm's own drive. We don't sign or file anything: the CA reviews and approves every working before it goes to a client or a portal.",
+        "Which systems the agents can reach, what is stored and for how long are scoped with you in the Diagnostic, before any client file is touched. We make no compliance claim on your behalf; the duties stay with your firm, and the system is built so you can meet them."
+      ]
+    },
+    {
+      "id": "comparison",
+      "heading": "How does an installed system compare with a software tool or a virtual-CFO service?",
+      "body": [
+        "An installed system sits between the two: built around your clients' exports like a service, checked in code like software, and run for you every month."
+      ],
+      "table": {
+        "caption": "What we install compared with a software tool and a manual virtual-CFO service for a CA firm. General characteristics, not a review of any product.",
+        "columns": ["What you need", "What we install", "Software tool", "Manual virtual-CFO service"],
+        "rows": [
+          ["Where it runs", "Inside your firm's drive and WhatsApp.", "In the vendor's app, with its own login.", "On the provider's staff and systems."],
+          ["Fits your clients' export shapes", "A parser is written for each one.", "The formats the product supports.", "Handled by hand."],
+          ["How figures are checked", "Code totals, tests, real-Excel recalculation and a reviewer model.", "The product's built-in rules.", "Depends on the reviewer's time."],
+          ["Log behind each figure", "Yes, for every run.", "Varies by product.", "As complete as the working papers."],
+          ["Who keeps it working", "We run and maintain it monthly.", "Your team configures it.", "The provider's staff."],
+          ["Who signs off", "Your CA.", "Your CA.", "The provider's CA or yours."]
+        ]
+      }
+    },
+    {
+      "id": "us-clients",
+      "heading": "Serving clients outside India?",
+      "body": [
+        "If your firm also does bookkeeping, reconciliations or reporting for clients in the United States, the same approach applies: we write parsers for their QuickBooks or Xero exports and run the same checks."
+      ],
+      "bullets": [
+        {
+          "title": "Accounting and CPA firms",
+          "text": "Reconciliations, ledger analysis, workpapers and month-end reporting in US vocabulary.",
+          "link": { "page": "ind-accounting", "label": "AI agents for accounting firms" }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which AI tools are best for CA firms in India?",
+      "answer": "It depends on whether you want a tool or a system. A tool gives your team another login and leaves the setup, checking and upkeep to you; an installed system is built around your clients' exports, checked before review and run for you every month. If a tool already covers a workflow well, the Diagnostic will say so."
+    },
+    {
+      "question": "Can AI do GSTR-2B reconciliation with the purchase register in TallyPrime?",
+      "answer": "Yes, as an engine built for your firm: it reads the purchase register exported from TallyPrime and the GSTR-2B from the GST portal, matches them, and lists missing invoices, mismatches and ITC at risk for your team to review. Like every GST workbook we produce, it is recalculated in real Excel before anyone sees it."
+    },
+    {
+      "question": "How do I reconcile TDS with 26AS and AIS?",
+      "answer": "Start from the general ledger, not the return: rebuild what TDS should have been deducted, expense head by expense head, then compare it with the return, Form 26AS and AIS. Differences come back as a list to explain or correct. Our TDS engine starts from the general ledger in this way; the 26AS and AIS comparison is added where it is in scope."
+    },
+    {
+      "question": "Is there an AI agent for TallyPrime or Zoho Books?",
+      "answer": "Yes, in the sense that we build agents that work from TallyPrime and Zoho Books exports and return workings your team reviews. We are not a partner of either vendor and don't sell a plug-in; the agents run inside your firm's drive."
+    },
+    {
+      "question": "Can AI help with ledger scrutiny and tax-audit workings?",
+      "answer": "Yes. Every ledger line is tested against rules, AI writes observations only on the flagged rows, and your team reviews the exceptions. The workings support your tax audit and Form 3CD reporting, but preparing, signing and filing Form 3CD stay with the CA."
+    },
+    {
+      "question": "Is client data safe under ICAI confidentiality rules and the DPDP Act?",
+      "answer": "Those duties stay with your firm, so the system is built to fit them: engines in your own drive, agents limited to the systems you agree to, and nothing signed or filed by us. Data handling is scoped with you in the Diagnostic. We make no compliance claim on your behalf."
+    },
+    {
+      "question": "Will AI replace chartered accountants?",
+      "answer": "No. AI takes on reconciliation, data preparation and first-pass checks, while professional judgement, client advice and sign-off stay with the CA. What changes is how much of the day goes on matching and how much on review."
+    },
+    {
+      "question": "How do you handle client requests on WhatsApp?",
+      "answer": "The WhatsApp desk acknowledges each request, routes it and runs the work on your firm's tested engines. A reviewer model checks anything going to a client or touching a tax position before it is sent, and every job is logged."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "It is scoped after the Diagnostic, a paid audit of your firm's workflows. The price depends on how many workflows you start with, the systems they touch and how much monthly running they need. Book a call to start."
+    }
+  ],
+  "related": [
+    "ind-accounting",
+    "sol-audit",
+    "sol-vcfo",
+    "sol-whatsapp",
+    "sol-knowledge",
+    "how-we-work"
+  ],
+  "service": {
+    "name": "AI automation for CA firms",
+    "serviceType": "AI automation for chartered accountancy firms",
+    "areaServed": ["IN"],
+    "audience": "Chartered accountancy (CA) firms in India"
+  }
+}

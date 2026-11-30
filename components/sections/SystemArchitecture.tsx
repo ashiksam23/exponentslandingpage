@@ -18,18 +18,18 @@ export const SystemArchitecture: React.FC = () => (
 
     <div className="relative mt-12 md:mt-16">
       {/* Static connector: vertical on mobile, horizontal through the badges on md+ */}
-      <span aria-hidden="true" className="absolute bottom-8 left-4 top-4 w-px bg-line md:hidden" />
-      <span aria-hidden="true" className="absolute left-4 right-4 top-4 hidden h-px bg-line md:block" />
+      <span aria-hidden="true" className="absolute bottom-8 left-4 top-4 w-px bg-line lg:hidden" />
+      <span aria-hidden="true" className="absolute left-4 right-4 top-4 hidden h-px bg-line lg:block" />
 
-      <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
+      <ol className="relative grid gap-10 lg:grid-cols-4 lg:gap-8">
         {ARCHITECTURE.steps.map((step, i) => {
           const Icon = step.icon;
           return (
-            <Reveal as="li" key={step.n} delay={revealDelay(i)} className="relative pl-14 md:pl-0">
-              <span className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded border border-line-strong bg-surface font-mono text-small text-fg md:static">
+            <Reveal as="li" key={step.n} delay={revealDelay(i)} className="relative pl-14 lg:pl-0">
+              <span className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded border border-line-strong bg-surface font-mono text-small text-fg lg:static">
                 {step.n}
               </span>
-              <Icon aria-hidden="true" className="h-5 w-5 text-accent-fg md:mt-8" />
+              <Icon aria-hidden="true" className="h-5 w-5 text-accent-fg lg:mt-8" />
               <h3 className="mt-4 text-h3 text-fg">{step.title}</h3>
               <p className="mt-2 max-w-[40ch] text-body text-muted">{step.body}</p>
             </Reveal>
@@ -45,11 +45,10 @@ export const SystemArchitecture: React.FC = () => (
           {ARCHITECTURE.outcome}
         </p>
         <Link
-          to="home"
-          hash="pricing"
+          to="how-we-work"
           className="group inline-flex items-center gap-1.5 text-body font-medium text-fg underline-offset-4 hover:underline"
         >
-          See plans
+          {ARCHITECTURE.linkLabel}
           <ArrowRight
             aria-hidden="true"
             className="h-4 w-4 transition-transform duration-fast ease-premium group-hover:translate-x-0.5"

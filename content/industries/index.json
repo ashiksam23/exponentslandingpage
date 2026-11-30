@@ -1,0 +1,34 @@
+{
+  "page": "industries",
+  "eyebrow": "Industries",
+  "h1": "AI automation services for small businesses and professional-services firms, by industry",
+  "definition": "ExponentOS provides AI automation services for small businesses, SMEs and professional-services firms in India and the United States. We design, install and run AI agent systems for accounting and CPA firms, CA firms in India and other professional-services firms, with an evidence label on every claim.",
+  "updated": "2026-11-29",
+  "intro": [
+    "Each industry page names the workflows we install in that industry's own words, shows how the work is checked before a person approves it, and lists the evidence behind it. Our deepest proof is in accounting work, so that is where the list starts."
+  ],
+  "items": [
+    "ind-accounting",
+    "ind-ca-india",
+    "ind-professional-services"
+  ],
+  "extraCard": {
+    "title": "Executive office",
+    "body": "An AI chief of staff for an executive's inbox and calendar: reply drafts in their voice inside their own mailbox, with nothing sent automatically.",
+    "page": "sol-cos"
+  },
+  "faq": [
+    {
+      "question": "Do you work with SMEs outside these industries?",
+      "answer": "Yes, if the work fits. The Diagnostic, a paid audit of your workflows, tests whether a first workflow suits tested engines and human approval before you commit to a build. If the fit isn't there, it says so."
+    },
+    {
+      "question": "Do you work in India and the US?",
+      "answer": "Yes. We work with firms in India and the United States, and each page uses its market's vocabulary: CA firms, GST, TDS and TallyPrime in India; CPA firms, bookkeeping, QuickBooks and Xero in the US."
+    },
+    {
+      "question": "Is pricing different by country?",
+      "answer": "We don't publish prices for either country. Every engagement is scoped after the Diagnostic, based on the workflows, the systems they connect to and the monthly running they need. Book a call to start."
+    }
+  ]
+}

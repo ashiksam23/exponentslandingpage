@@ -2,8 +2,10 @@ import React, { useId, useMemo, useState } from 'react';
 import { Hand, Plane, Users } from 'lucide-react';
 import type { Page } from '../../types';
 import { ArticleLayout, Callout, CalloutList, DefinitionGrid, Steps } from '../layout/ArticleLayout';
+import { buttonClasses } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { CtaLink } from '../ui/CtaLink';
+import { Link } from '../ui/Link';
 import { Reveal, revealDelay } from '../ui/Reveal';
 
 interface CockpitRuleProps {
@@ -48,31 +50,31 @@ const MODE_CONFIG: Record<
     Icon: Plane,
     badgeClasses: 'bg-accent-solid text-white border border-transparent',
     label: 'Autopilot',
-    tagline: 'Hand it off. Spot-check the output.',
+    tagline: 'The system runs it. A person spot-checks.',
     userRole: 'Reviewer',
     definition:
-      'AI handles the task end to end with little intervention. You review the output and correct course if needed.',
-    notWhen: 'The task needs emotional intelligence, confidential context or a delicate relationship call.',
+      'The system handles the task end to end, ideally on tested engines with checks built in. A person reviews the exceptions and spot-checks the output.',
+    notWhen: 'The output goes to a client, touches a tax position or needs a delicate relationship call.',
   },
   Collaboration: {
     Icon: Users,
     badgeClasses: 'bg-fg text-bg border border-transparent',
     label: 'Collaboration',
-    tagline: 'Iterate together. Neither gets there alone.',
-    userRole: 'Co-creator',
+    tagline: 'AI drafts. A person approves.',
+    userRole: 'Approver',
     definition:
-      'You and AI work in several rounds. AI drafts; you refine. The result is better than either would produce alone.',
-    notWhen: 'Speed matters and a rough draft costs little. In that case, use Autopilot and spot-check.',
+      'Human-in-the-loop: AI produces the draft, a person edits and approves it, and nothing goes out until they do. The result is better than either would produce alone.',
+    notWhen: 'The answer is fully testable by rules and a wrong output is cheap to catch. Then use Autopilot.',
   },
   Manual: {
     Icon: Hand,
     badgeClasses: 'bg-surface-2 text-muted border border-line-strong',
     label: 'Manual',
-    tagline: 'Own it. AI gets in the way here.',
-    userRole: 'Executor',
+    tagline: 'A person leads. AI can gather, not decide.',
+    userRole: 'Owner',
     definition:
-      'Do it yourself. The chance of a usable AI output is too low, or a wrong output costs more than the time saved.',
-    notWhen: "You're using “manual” to avoid learning to prompt well. Be honest with yourself about that.",
+      'Human in the lead: a person does the work and makes the call. The chance of a usable AI output is too low, or a wrong output costs more than the time saved.',
+    notWhen: "You're using “manual” to avoid writing down how the work is done. Be honest with yourself about that.",
   },
 };
 
@@ -105,10 +107,10 @@ function computeResult(state: CalcState): CalcResult | null {
 
   if (ratio >= 4 && prob === 'High') {
     mode = 'Autopilot';
-    rationale = `AI gets this done ${ratio.toFixed(1)}x faster than doing it by hand, with a high chance of success. Delegate it and spot-check the result.`;
+    rationale = `AI gets this done ${ratio.toFixed(1)}x faster than doing it by hand, with a high chance of success. Let the system run it and have a person spot-check the result.`;
   } else if (ratio >= 2 && (prob === 'Medium' || prob === 'High')) {
     mode = 'Collaboration';
-    rationale = `AI is ${ratio.toFixed(1)}x faster with a ${prob.toLowerCase()} chance of success. Work through it together for the best result.`;
+    rationale = `AI is ${ratio.toFixed(1)}x faster with a ${prob.toLowerCase()} chance of success. Let AI draft and have a person approve before anything goes out.`;
   } else {
     mode = 'Manual';
     if (prob === 'Low') {
@@ -140,8 +142,27 @@ const TOC = [
   { id: 'three-modes', label: 'Three operating modes' },
   { id: 'framework', label: 'The cost-benefit framework' },
   { id: 'calculator', label: 'Mode calculator' },
+  { id: 'firm-examples', label: 'Examples from firm work' },
   { id: 'examples', label: 'Reference examples' },
   { id: 'rule-of-thumb', label: 'Rule of thumb' },
+];
+
+const FIRM_EXAMPLES: { task: string; mode: DelegationMode; why: string }[] = [
+  {
+    task: 'A bank reconciliation',
+    mode: 'Autopilot',
+    why: 'A matching engine with its own tests does every match, and the answer can be checked against the statement and the ledger. A person reviews only the unmatched items. Autopilot is safe here because the numbers come from tested code, not from a language model.',
+  },
+  {
+    task: 'A reply to a client email',
+    mode: 'Collaboration',
+    why: 'AI drafts the reply inside the thread in the sender’s voice, and a person edits and sends it. Nothing goes out automatically, because tone and commitments to a client need a human eye.',
+  },
+  {
+    task: 'A tax position',
+    mode: 'Manual',
+    why: 'The professional decides. AI and the engines can assemble the workings and the supporting figures, but the judgement and the sign-off stay with the person accountable for it.',
+  },
 ];
 
 const MODE_BADGE_BASE = 'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium';
@@ -323,41 +344,51 @@ export const CockpitRule: React.FC<CockpitRuleProps> = () => (
   <ArticleLayout
     breadcrumbs={[{ label: 'Home', to: 'home' }, { label: 'Resources' }, { label: 'Cockpit Rule' }]}
     eyebrow="Interactive framework"
-    title="The Cockpit Rule"
-    lede="A structured framework for deciding when to delegate to AI, when to work with it, and when to do the work yourself."
+    title="The Cockpit Rule: a human-in-the-loop framework for deciding what AI should run"
+    lede="An interactive framework for deciding which tasks AI should run, which need a person to approve, and which should stay with you."
     date="Feb 22, 2026"
     dateTime="2026-02-22"
+    updated="Nov 29, 2026"
+    updatedDateTime="2026-11-29"
     readTime="6 min read"
     toc={TOC}
     cta={false}
     related={[
       {
         to: 'blueprint',
-        title: 'The Operational Sovereignty Blueprint',
-        description: 'How to scale a service business without adding headcount.',
+        title: 'The blueprint',
+        description: 'Systemise a professional-services firm with AI agents, step by step.',
       },
       {
         to: 'post-cos',
-        title: 'The new Chief of Staff',
-        description: 'What an AI Chief of Staff actually does, and where people still matter.',
+        title: 'AI chief of staff vs executive assistant',
+        description: 'What each actually does, and where people still matter.',
       },
     ]}
   >
     <Callout label="Summary">
       <CalloutList
         items={[
-          'Over-delegating and under-delegating to AI are equally expensive mistakes.',
-          'The Cockpit Rule defines three modes: Autopilot, Collaboration and Manual.',
+          'Human-in-the-loop means deciding, task by task, what AI runs, what a person approves and what stays with a person.',
+          'The Cockpit Rule defines three modes: Autopilot (a person spot-checks), Collaboration (a person approves) and Manual (a person leads).',
           'Three inputs decide the mode: human baseline time, AI probability of success and AI process time.',
-          'Use the calculator below to get a recommendation in under a minute.',
-          'The best tasks to delegate are slow by hand, well within what AI does well, and easy to check.',
+          'Anything that reaches a client or touches a tax position needs a person to approve it.',
+          'The best tasks to hand to AI are slow by hand, well within what AI does well, and easy to check.',
         ]}
       />
     </Callout>
 
-    <h2 id="two-mistakes">Two expensive mistakes</h2>
     <p>
-      Most people using AI tools fall into one of two traps. The first is over-delegation: handing AI tasks that need
+      <strong>
+        The Cockpit Rule is a human-in-the-loop framework: for each task it tells you whether AI should run it with a
+        person spot-checking, draft it for a person to approve, or leave it to a person entirely. The answer depends on
+        how long the task takes by hand, how likely AI is to get it right and how long the full AI loop takes.
+      </strong>
+    </p>
+
+    <h2 id="two-mistakes">What are the two expensive mistakes?</h2>
+    <p>
+      Over-delegating and under-delegating. Most people using AI tools fall into one of these two traps. The first is over-delegation: handing AI tasks that need
       human judgment, missing context or a feel for the relationship. The output reads fluently but is subtly wrong, in
       ways that damage credibility and take time to fix.
     </p>
@@ -383,7 +414,7 @@ export const CockpitRule: React.FC<CockpitRuleProps> = () => (
       ]}
     />
 
-    <h2 id="three-modes">Three operating modes</h2>
+    <h2 id="three-modes">What are the three operating modes?</h2>
     <p>
       Inspired by Ethan Mollick's writing on human–AI collaboration. The Cockpit Rule gives every task a clear operating
       mode. Like a pilot choosing between autopilot, manual control and working with the crew, the choice depends on
@@ -467,6 +498,24 @@ otherwise (AI is not faster, or success is unlikely):
     </p>
     <Calculator />
 
+    <h2 id="firm-examples">How does it apply to firm work?</h2>
+    <p>
+      In an accounting or professional-services firm the stakes of a wrong output are higher, so the approval points
+      matter more than the speed. Three common tasks show the three modes.
+    </p>
+
+    <ul className="mt-8 grid gap-4" aria-label="Examples from firm work">
+      {FIRM_EXAMPLES.map((ex) => (
+        <li key={ex.task} className="rounded border border-line bg-surface p-5 md:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="text-h3 text-fg">{ex.task}</h3>
+            <ModeBadge mode={ex.mode} />
+          </div>
+          <p className="mt-2 text-small text-muted">{ex.why}</p>
+        </li>
+      ))}
+    </ul>
+
     <h2 id="examples">Reference examples</h2>
     <p>Typical estimates for common tasks. Your numbers will differ; use the calculator for your own.</p>
 
@@ -520,12 +569,16 @@ otherwise (AI is not faster, or success is unlikely):
 
     <Card className="mt-16">
       <p className="eyebrow">ExponentOS</p>
-      <h2 className="!mb-0 !mt-3 !text-h3 text-fg">Want this run for you?</h2>
+      <h2 className="!mb-0 !mt-3 !text-h3 text-fg">Want this installed in your firm?</h2>
       <p className="mt-2 max-w-[56ch] text-body text-muted">
-        We apply the Cockpit Rule to your inbox, calendar, content and finance ops.
+        Book a call; we start with a paid Diagnostic that maps your workflows and sets the approval points, then we
+        build, install and run the agents.
       </p>
-      <div className="mt-6">
-        <CtaLink source="cockpit-rule-end" />
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <CtaLink source="cockpit-rule-end">Book a call</CtaLink>
+        <Link to="how-we-work" className={buttonClasses({ variant: 'outline' })}>
+          See how we work
+        </Link>
       </div>
     </Card>
   </ArticleLayout>

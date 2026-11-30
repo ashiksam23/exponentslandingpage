@@ -50,19 +50,6 @@ const ComparisonTable: React.FC = () => (
         </tr>
       </thead>
       <tbody>
-        <tr className="border-b border-line">
-          <th scope="row" className="px-6 py-4 text-small font-medium text-fg">
-            Monthly cost
-          </th>
-          {COMPARISON.columns.map((c) => (
-            <td
-              key={c.key}
-              className={`px-6 py-4 text-small tabular-nums ${c.key === US ? 'bg-accent/5 font-medium text-fg' : 'text-muted'}`}
-            >
-              {COMPARISON.cost[c.key]}
-            </td>
-          ))}
-        </tr>
         {COMPARISON.rows.map((row, i) => (
           <tr key={row.label} className={i < COMPARISON.rows.length - 1 ? 'border-b border-line' : ''}>
             <th scope="row" className="px-6 py-4 text-small font-medium text-fg">
@@ -144,19 +131,6 @@ const ComparisonMobile: React.FC = () => {
           <span className="w-[4.5rem] text-right text-xs font-semibold leading-tight text-fg">{other.label}</span>
         </div>
         <dl>
-          <div className="border-b border-line px-4 py-4">
-            <dt className="text-small font-medium text-fg">Monthly cost</dt>
-            <dd className="mt-2 grid grid-cols-2 gap-4 text-small tabular-nums">
-              <span>
-                <span className="block text-xs text-subtle">{usLabel}</span>
-                <span className="font-medium text-fg">{COMPARISON.cost[US]}</span>
-              </span>
-              <span>
-                <span className="block text-xs text-subtle">{other.label}</span>
-                <span className="text-muted">{COMPARISON.cost[other.key]}</span>
-              </span>
-            </dd>
-          </div>
           {COMPARISON.rows.map((row, i) => (
             <div
               key={row.label}
@@ -182,7 +156,7 @@ const ComparisonMobile: React.FC = () => {
 };
 
 export const Comparison: React.FC = () => (
-  <Section id="comparison" tone="subtle" labelledBy="comparison-title">
+  <Section id="comparison" tone="subtle" borderTop labelledBy="comparison-title">
     <SectionHeader
       eyebrow={COMPARISON.eyebrow}
       title={COMPARISON.title}
@@ -196,6 +170,7 @@ export const Comparison: React.FC = () => (
       <div className="md:hidden">
         <ComparisonMobile />
       </div>
+      <p className="mt-6 max-w-[70ch] text-small text-subtle">{COMPARISON.footnote}</p>
     </Reveal>
   </Section>
 );

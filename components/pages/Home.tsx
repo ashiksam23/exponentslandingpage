@@ -1,13 +1,13 @@
 import React from 'react';
 import type { Page } from '../../types';
 import { Hero } from '../sections/Hero';
+import { Industries } from '../sections/Industries';
 import { Diagnosis } from '../sections/Diagnosis';
-import { Proof } from '../sections/Proof';
+import { UseCases } from '../sections/UseCases';
 import { SystemArchitecture } from '../sections/SystemArchitecture';
 import { Testimonials } from '../sections/Testimonials';
-import { Quantification } from '../sections/Quantification';
 import { Comparison } from '../sections/Comparison';
-import { Pricing } from '../sections/Pricing';
+import { Engagement } from '../sections/Engagement';
 import { FAQ } from '../sections/FAQ';
 
 export interface HomeProps {
@@ -15,17 +15,20 @@ export interface HomeProps {
   onNavigate?: (page: Page, opts?: { hash?: string }) => void;
 }
 
-/** Home page. StickyCTA is rendered globally by App. */
+/**
+ * Home page. Order: #hero (with proof strip) -> #industries -> #problem -> #solutions -> #how-it-works
+ * -> #proof -> #comparison -> #engagement -> #faq. The #final-cta band and StickyCTA are global (App).
+ */
 export const Home: React.FC<HomeProps> = () => (
   <>
     <Hero />
+    <Industries />
     <Diagnosis />
-    <Proof />
+    <UseCases />
     <SystemArchitecture />
     <Testimonials />
-    <Quantification />
     <Comparison />
-    <Pricing />
+    <Engagement />
     <FAQ />
   </>
 );

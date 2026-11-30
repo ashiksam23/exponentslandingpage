@@ -1,6 +1,6 @@
 import React from 'react';
-import type { Page } from '../../types';
-import { FOOTER, NAV_ITEMS, SITE_CONFIG } from '../../constants';
+import type { NavLink, Page } from '../../types';
+import { FOOTER, INDUSTRY_LINKS, RESOURCE_LINKS, SITE_CONFIG, SOLUTION_LINKS } from '../../constants';
 import { CtaLink } from '../ui/CtaLink';
 import { Link } from '../ui/Link';
 import { Logo } from '../ui/Logo';
@@ -11,12 +11,17 @@ import { buttonClasses } from '../ui/Button';
 const linkClass =
   'inline-block py-1.5 text-small text-muted transition-colors duration-fast ease-premium hover:text-fg';
 
-const RESOURCES: { label: string; page: Page }[] = [
-  { label: 'Blog', page: 'blog' },
-  { label: 'Blueprint', page: 'blueprint' },
-  { label: 'Cockpit Rule', page: 'cockpit-rule' },
-  { label: 'Playbooks', page: 'casestudies' },
-];
+const LinkItems: React.FC<{ links: NavLink[] }> = ({ links }) => (
+  <>
+    {links.map((l) => (
+      <li key={`${l.page}-${l.label}`}>
+        <Link to={l.page} className={linkClass}>
+          {l.label}
+        </Link>
+      </li>
+    ))}
+  </>
+);
 
 const Column: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => {
   const id = `footer-${title.toLowerCase()}`;
@@ -30,7 +35,7 @@ const Column: React.FC<{ title: string; children: React.ReactNode }> = ({ title,
   );
 };
 
-export const Footer: React.FC = () => (
+export const Footer: React.FC<{ currentPage?: Page }> = ({ currentPage }) => (
   <footer className="bg-bg">
     {/* (a) Final CTA band */}
     <section
@@ -50,47 +55,41 @@ export const Footer: React.FC = () => (
         <p className="mx-auto mt-5 max-w-[56ch] text-body-lg text-muted">{FOOTER.lede}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <CtaLink source="footer" size="lg" />
-          <Link to="home" hash="pricing" className={buttonClasses({ variant: 'outline', size: 'lg' })}>
-            See pricing
-          </Link>
+          {currentPage !== 'how-we-work' && (
+            <Link to="how-we-work" className={buttonClasses({ variant: 'outline', size: 'lg' })}>
+              How we work
+            </Link>
+          )}
         </div>
-        <p className="mx-auto mt-8 max-w-[60ch] text-small text-muted">
-          <span className="font-medium text-fg">{SITE_CONFIG.guarantee.title}.</span> {SITE_CONFIG.guarantee.full}
-        </p>
+        <p className="mx-auto mt-8 max-w-[60ch] text-small text-muted">{SITE_CONFIG.reassurance.join(' · ')}</p>
       </Reveal>
     </section>
 
     {/* (b) Footer grid */}
     <div className="border-t border-line py-16">
-      <div className="mx-auto grid w-full max-w-wide gap-12 px-6 sm:grid-cols-3 md:grid-cols-[1.5fr_1fr_1fr_1fr] md:gap-8">
-        <div className="sm:col-span-3 md:col-span-1">
+      <div className="mx-auto grid w-full max-w-wide gap-12 px-6 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] lg:gap-8">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Link to="home" aria-label="ExponentOS home" className="inline-flex rounded">
             <Logo />
           </Link>
-          <p className="mt-4 max-w-xs text-small text-muted">{SITE_CONFIG.tagline}</p>
+          {/* Canonical entity sentence: word for word, do not paraphrase (constants.ts SITE_CONFIG.entity). */}
+          <p className="mt-4 max-w-sm text-small text-muted">{SITE_CONFIG.entity}</p>
         </div>
 
-        <Column title="Product">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.target}>
-              <Link to="home" hash={item.target} className={linkClass}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
+        <Column title="Industries">
+          <LinkItems links={INDUSTRY_LINKS} />
         </Column>
 
-        <Column title="Resources">
-          {RESOURCES.map((r) => (
-            <li key={r.page}>
-              <Link to={r.page} className={linkClass}>
-                {r.label}
-              </Link>
-            </li>
-          ))}
+        <Column title="Solutions">
+          <LinkItems links={SOLUTION_LINKS} />
         </Column>
 
         <Column title="Company">
+          <li>
+            <Link to="how-we-work" className={linkClass}>
+              How we work
+            </Link>
+          </li>
           <li>
             <CtaLink
               source="footer-nav"
@@ -116,6 +115,10 @@ export const Footer: React.FC = () => (
               </a>
             </li>
           ))}
+        </Column>
+
+        <Column title="Resources">
+          <LinkItems links={RESOURCE_LINKS} />
         </Column>
       </div>
     </div>

@@ -1,0 +1,126 @@
+{
+  "page": "sol-audit",
+  "kind": "solution",
+  "eyebrow": "Solutions · Audit & compliance back office",
+  "h1": "An AI audit and compliance back office for accounting firms",
+  "definition": "An AI audit and compliance back office is a set of tested engines, installed in your firm's own drive, that read every client export and test every line. Python does the totals, matches and thresholds, AI writes observations only on the rows a rule flags, and every output is checked before your reviewer signs off.",
+  "updated": "2026-11-29",
+  "heroProofIds": [
+    "uc1-ledger-flags"
+  ],
+  "atAGlance": {
+    "for": "The partner or principal of a small CA or CPA firm.",
+    "problem": "Every client sends exports that look different, workings like TDS are rebuilt by hand each season, and checking depends on whoever has time.",
+    "install": "Engines in your own drive that parse each export, test every total and flag only what needs a reviewer's eye."
+  },
+  "sections": [
+    {
+      "id": "why-exports-break",
+      "heading": "Why do client exports break manual checking?",
+      "body": [
+        "Because no two clients send the same file. One sends a Tally export, another a Zoho Books or QuickBooks report, a third an ERP dump, and the rest arrive as bank-statement PDFs, portal returns and marketplace settlement reports.",
+        "Each shape has to be cleaned before anyone can test it, so the same workings are rebuilt by hand every month and every season. Checking then depends on whoever has time, which usually means sampling instead of testing the full population."
+      ]
+    },
+    {
+      "id": "what-we-install",
+      "heading": "What we install",
+      "body": [
+        "A library of engines that lives in your firm's own drive and is written and maintained by AI coding agents under our supervision. The engines do the arithmetic; the language model only writes on top of results the engines have already proved."
+      ],
+      "bullets": [
+        {
+          "title": "A parser for each export shape",
+          "text": "Tally, Zoho Books, ERP dumps, bank PDFs and portal returns are read into one consistent structure, so the same tests run on every client. A new shape, such as a QuickBooks export, gets its own parser."
+        },
+        {
+          "title": "Python does every total, match and threshold test",
+          "text": "Reconciliations, ledger analysis, journal entry tests and TDS workings are computed deterministically, line by line, across the full population.",
+          "proofId": "uc1-bank-rec"
+        },
+        {
+          "title": "Observation text only where a rule flags a row",
+          "text": "AI drafts the observation for each flagged line, so your reviewer reads a short list of exceptions instead of the whole ledger.",
+          "proofId": "uc1-ledger-flags"
+        },
+        {
+          "title": "An audit trail behind every figure",
+          "text": "Each output links back to the source file, the rule that fired and the checks it passed, so a reviewer can trace any number back to where it came from."
+        }
+      ]
+    },
+    {
+      "id": "how-work-is-checked",
+      "heading": "How is the work checked before a reviewer sees it?",
+      "body": [
+        "Every output passes five gates in order, and a reviewer only sees work that has cleared all of them. When a reviewer corrects something, the correction becomes a rule that runs for every client."
+      ],
+      "ordered": true,
+      "bullets": [
+        {
+          "title": "Verify script",
+          "text": "Checks that totals tie back to the source export and that nothing was dropped or double counted."
+        },
+        {
+          "title": "Test suite",
+          "text": "Every engine has its own tests, and a change that breaks one does not go into use."
+        },
+        {
+          "title": "Recalculation in real Excel",
+          "text": "Workbooks with live formulas are opened and recalculated in Excel itself, which catches errors that a file-level check cannot see.",
+          "proofId": "uc1-excel-gate"
+        },
+        {
+          "title": "Independent reviewer model",
+          "text": "A second model that did not build the output reviews it, so the check does not share the builder's blind spots."
+        },
+        {
+          "title": "Your reviewer's fix becomes a rule",
+          "text": "Corrections are encoded into the engine, so the same issue is caught for every client from then on.",
+          "proofId": "uc1-tds-rebuild"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can AI test 100% of ledger lines or journal entries?",
+      "answer": "Yes, when the testing is done by deterministic code rather than by a language model reading the ledger. Our engines run every total, match and threshold test across the full population, and AI only writes observations on the rows a rule flags."
+    },
+    {
+      "question": "Does AI replace the auditor's judgement?",
+      "answer": "No. The engines narrow a full ledger down to the lines that need attention and show the evidence for each one. The auditor or CA decides what the findings mean, and nothing is signed off without them."
+    },
+    {
+      "question": "What happens when the reviewer corrects something?",
+      "answer": "The correction is turned into a rule in the engine and covered by a test. From then on the same check runs on every client, so the firm's standard improves each time a reviewer intervenes."
+    },
+    {
+      "question": "Which exports do you handle?",
+      "answer": "We build parsers for the exports your clients actually send. Engines in use today read Tally, Zoho Books, ERP dumps, bank-statement PDFs, tax portal returns and marketplace reports; QuickBooks, Xero or any other shape gets its own parser and tests when it is in scope. No partnership with any of these vendors is implied."
+    },
+    {
+      "question": "Why recalculate workbooks in real Excel?",
+      "answer": "Because some errors only appear when Excel itself calculates the formulas. A workbook can pass every automated check on the file and still show the wrong figure once opened, so recalculation in real Excel is one of the gates before a reviewer sees it."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Pricing is scoped after a paid Diagnostic of your workflows, because it depends on how many workflows, export shapes and integrations are involved. Book a call and we will walk through how the Diagnostic works."
+    }
+  ],
+  "related": [
+    "ind-accounting",
+    "ind-ca-india",
+    "sol-review",
+    "sol-knowledge"
+  ],
+  "service": {
+    "name": "AI audit and compliance back office",
+    "serviceType": "AI for audit and compliance",
+    "areaServed": [
+      "IN",
+      "US"
+    ],
+    "audience": "Accounting, CA and CPA firms"
+  }
+}
