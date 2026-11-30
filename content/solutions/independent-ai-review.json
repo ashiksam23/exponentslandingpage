@@ -1,0 +1,118 @@
+{
+  "page": "sol-review",
+  "kind": "solution",
+  "eyebrow": "Solutions · Independent AI review",
+  "h1": "An independent AI review of the work your team already does",
+  "definition": "Independent AI review is a second, blind pass over a process your people already run. Several agents re-score the work against your own rubric or rules, the results are set side by side with your team's, and every check is built so it does not share the assumptions of whoever designed the process. People resolve the differences.",
+  "updated": "2026-11-29",
+  "heroProofIds": [
+    "uc7-cv-misses"
+  ],
+  "atAGlance": {
+    "for": "Any leader who suspects a manual process, such as audit working papers, document sorting or interview panels, is missing things.",
+    "problem": "A manual process rarely gets an independent check, so nobody knows what it misses.",
+    "install": "Blind re-scoring by several agents against your process's own rubric, set beside your team's results for people to review."
+  },
+  "sections": [
+    {
+      "id": "what-manual-processes-miss",
+      "heading": "What does a manual process miss when nobody checks it?",
+      "body": [
+        "Nobody knows, and that is the problem. Most manual processes are checked, if at all, by someone who already shares the first reviewer's assumptions, so the same blind spots repeat from one cycle to the next.",
+        "An independent review gives you a second, blind pass in the form of an AI second opinion on the process itself. It does not decide anything; it shows where the second pass and your team disagree, so a person can look at those cases first."
+      ],
+      "proofIds": [
+        "uc7-cv-misses"
+      ]
+    },
+    {
+      "id": "keeping-the-reviewer-independent",
+      "heading": "How do you keep an AI reviewer independent?",
+      "body": [
+        "By separating it from the work it checks and from earlier conclusions. A reviewer that has seen the answer tends to agree with it, so independence is designed in, not assumed."
+      ],
+      "bullets": [
+        {
+          "title": "Blind re-scoring by several agents",
+          "text": "Several agents score the same work against the process's own rubric or rules without seeing the human result.",
+          "proofId": "uc7-interview-agree"
+        },
+        {
+          "title": "Results set side by side",
+          "text": "The agents' scores are laid next to your team's, so agreements and differences are visible at a glance."
+        },
+        {
+          "title": "A fresh agent for root-cause analysis",
+          "text": "Root-cause analyses are run by a new agent that is not allowed to read earlier analyses, so it cannot anchor on them."
+        },
+        {
+          "title": "Checks that don't share the builder's assumptions",
+          "text": "Tests are designed separately from the thing they test, so a flaw in the original logic is not copied into the check.",
+          "proofId": "uc7-independence"
+        }
+      ]
+    },
+    {
+      "id": "where-it-applies",
+      "heading": "Where does an independent AI review apply?",
+      "body": [
+        "Anywhere a team applies a rubric or a set of rules by hand and nobody independently checks the result. In each case it is a check on a human process, and the decision stays with the people who own it."
+      ],
+      "bullets": [
+        {
+          "title": "Audit working papers",
+          "text": "A second pass over workings and conclusions against the firm's own checklist, before the partner's review.",
+          "link": {
+            "page": "sol-audit",
+            "label": "Audit and compliance back office"
+          }
+        },
+        {
+          "title": "Document sorting",
+          "text": "Re-checking how a team has sorted or banded a pile of documents against its own criteria, to surface possible misses for a person to look at again."
+        },
+        {
+          "title": "Interview panels",
+          "text": "Blind re-scoring of interview notes against the panel's own rubric, to test whether the panel's scoring is consistent and independent. It never screens, ranks or rejects anyone."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is automation bias?",
+      "answer": "Automation bias is the tendency to accept a machine's output without checking it, or to let it sway a judgement that should be independent. We design against it: the AI reviews blind, and when human comments begin echoing the AI, the system flags that the human check is no longer independent."
+    },
+    {
+      "question": "Can AI review audit working papers?",
+      "answer": "Yes, as a second pass. Agents re-check the workings against the firm's own checklist and rules and list the points that differ, and the reviewer or partner decides what they mean."
+    },
+    {
+      "question": "How is this different from using one AI model to check itself?",
+      "answer": "A model checking its own work shares its own assumptions, so it tends to repeat its mistakes. Here several agents score blind, root-cause analyses come from a fresh agent that cannot read earlier analyses, and the checks are built separately from the work they test."
+    },
+    {
+      "question": "Does the AI make the decision?",
+      "answer": "No. It surfaces differences between its blind pass and your team's results, and people resolve them. The process, the decision and the accountability stay with your team."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Pricing is scoped after a paid Diagnostic, because it depends on which process is reviewed, the size of each batch and how often it runs. Book a call and we will explain how the Diagnostic works."
+    }
+  ],
+  "related": [
+    "sol-audit",
+    "sol-knowledge",
+    "ind-accounting",
+    "ind-professional-services"
+  ],
+  "service": {
+    "name": "Independent AI review",
+    "serviceType": "Independent AI review of human processes",
+    "areaServed": [
+      "IN",
+      "US"
+    ],
+    "audience": "Professional-services firms and SMEs"
+  }
+}

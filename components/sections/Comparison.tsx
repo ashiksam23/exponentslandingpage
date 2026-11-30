@@ -1,176 +1,176 @@
-import React from 'react';
+import React, { useId, useRef, useState } from 'react';
+import { Check, Minus, X } from 'lucide-react';
+import { COMPARISON } from '../../constants';
+import type { ComparisonKey, ComparisonValue } from '../../types';
+import { Reveal } from '../ui/Reveal';
 import { Section } from '../ui/Section';
-import { motion } from 'framer-motion';
-import { Check, X, Minus } from 'lucide-react';
+import { SectionHeader } from '../ui/SectionHeader';
 
-interface ComparisonRow {
-  feature: string;
-  exponentOS: 'yes' | 'no' | 'partial';
-  virtualAssistant: 'yes' | 'no' | 'partial';
-  fullTimeCOO: 'yes' | 'no' | 'partial';
-  diyTools: 'yes' | 'no' | 'partial';
-}
+const VALUE_LABEL: Record<ComparisonValue, string> = { yes: 'Yes', partial: 'Partly', no: 'No' };
 
-const COMPARISON_ROWS: ComparisonRow[] = [
-  { feature: "Monthly Cost", exponentOS: 'yes', virtualAssistant: 'partial', fullTimeCOO: 'no', diyTools: 'yes' },
-  { feature: "Zero Management Burden", exponentOS: 'yes', virtualAssistant: 'no', fullTimeCOO: 'no', diyTools: 'partial' },
-  { feature: "AI-Powered Automation", exponentOS: 'yes', virtualAssistant: 'no', fullTimeCOO: 'no', diyTools: 'partial' },
-  { feature: "Strategic Decision Support", exponentOS: 'yes', virtualAssistant: 'no', fullTimeCOO: 'yes', diyTools: 'no' },
-  { feature: "Content Repurposing Engine", exponentOS: 'yes', virtualAssistant: 'partial', fullTimeCOO: 'no', diyTools: 'no' },
-  { feature: "Financial Operations", exponentOS: 'yes', virtualAssistant: 'no', fullTimeCOO: 'yes', diyTools: 'no' },
-  { feature: "Instant Onboarding (48hrs)", exponentOS: 'yes', virtualAssistant: 'no', fullTimeCOO: 'no', diyTools: 'partial' },
-  { feature: "Scales Without Hiring", exponentOS: 'yes', virtualAssistant: 'no', fullTimeCOO: 'no', diyTools: 'yes' },
-];
-
-const COST_DATA = {
-  exponentOS: "$550-$3K/mo",
-  virtualAssistant: "$2-5K/mo",
-  fullTimeCOO: "$15-35K/mo",
-  diyTools: "$200-500/mo"
-};
-
-const StatusIcon: React.FC<{ status: 'yes' | 'no' | 'partial' }> = ({ status }) => {
-  if (status === 'yes') return <Check className="w-5 h-5 text-brand-red" />;
-  if (status === 'no') return <X className="w-5 h-5 text-brand-neutral-400" />;
-  return <Minus className="w-5 h-5 text-brand-neutral-500" />;
-};
-
-export const Comparison: React.FC = () => {
+const ValueIcon: React.FC<{ value: ComparisonValue }> = ({ value }) => {
+  const Icon = value === 'yes' ? Check : value === 'partial' ? Minus : X;
+  const tone = value === 'yes' ? 'text-accent-fg' : value === 'partial' ? 'text-muted' : 'text-subtle';
   return (
-    <Section id="comparison" className="bg-brand-neutral-50 dark:bg-brand-neutral-950 pt-20 pb-20 md:pt-32 md:pb-32 transition-colors duration-300">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-brand-black dark:text-white mb-4 uppercase tracking-tight transition-colors duration-300">
-            The Asymmetric Advantage
-          </h2>
-          <p className="text-brand-neutral-500 text-sm max-w-xl mx-auto">
-            Compare ExponentOS against traditional alternatives.
-          </p>
-        </motion.div>
-
-        {/* Desktop Table */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="hidden md:block overflow-x-auto"
-        >
-          <table className="w-full border-collapse">
-            <thead>
-              <tr className="border-b-2 border-brand-neutral-200 dark:border-brand-neutral-800">
-                <th className="text-left p-4 text-sm font-semibold text-brand-neutral-500 uppercase tracking-wider">
-                  Feature
-                </th>
-                <th className="p-4 text-center">
-                  <div className="inline-flex flex-col items-center">
-                    <span className="text-lg font-bold text-brand-red">ExponentOS</span>
-                    <span className="text-xs text-brand-neutral-500 mt-1">{COST_DATA.exponentOS}</span>
-                  </div>
-                </th>
-                <th className="p-4 text-center">
-                  <div className="inline-flex flex-col items-center">
-                    <span className="text-lg font-bold text-brand-black dark:text-white">Virtual Assistant</span>
-                    <span className="text-xs text-brand-neutral-500 mt-1">{COST_DATA.virtualAssistant}</span>
-                  </div>
-                </th>
-                <th className="p-4 text-center">
-                  <div className="inline-flex flex-col items-center">
-                    <span className="text-lg font-bold text-brand-black dark:text-white">Full-Time COO</span>
-                    <span className="text-xs text-brand-neutral-500 mt-1">{COST_DATA.fullTimeCOO}</span>
-                  </div>
-                </th>
-                <th className="p-4 text-center">
-                  <div className="inline-flex flex-col items-center">
-                    <span className="text-lg font-bold text-brand-black dark:text-white">DIY Tools</span>
-                    <span className="text-xs text-brand-neutral-500 mt-1">{COST_DATA.diyTools}</span>
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARISON_ROWS.map((row, index) => (
-                <motion.tr
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05 }}
-                  className="border-b border-brand-neutral-200 dark:border-brand-neutral-800 hover:bg-white dark:hover:bg-brand-neutral-900 transition-colors"
-                >
-                  <td className="p-4 text-sm font-medium text-brand-black dark:text-white">
-                    {row.feature}
-                  </td>
-                  <td className="p-4 text-center bg-brand-red/5 dark:bg-brand-red/10">
-                    <div className="flex justify-center">
-                      <StatusIcon status={row.exponentOS} />
-                    </div>
-                  </td>
-                  <td className="p-4 text-center">
-                    <div className="flex justify-center">
-                      <StatusIcon status={row.virtualAssistant} />
-                    </div>
-                  </td>
-                  <td className="p-4 text-center">
-                    <div className="flex justify-center">
-                      <StatusIcon status={row.fullTimeCOO} />
-                    </div>
-                  </td>
-                  <td className="p-4 text-center">
-                    <div className="flex justify-center">
-                      <StatusIcon status={row.diyTools} />
-                    </div>
-                  </td>
-                </motion.tr>
-              ))}
-            </tbody>
-          </table>
-        </motion.div>
-
-        {/* Mobile Cards */}
-        <div className="md:hidden space-y-6">
-          {['ExponentOS', 'Virtual Assistant', 'Full-Time COO', 'DIY Tools'].map((option, optionIndex) => {
-            const key = option.toLowerCase().replace(/[^a-z]/g, '') as 'exponentos' | 'virtualassistant' | 'fulltimecoo' | 'diytools';
-            const keyMap: Record<string, keyof ComparisonRow> = {
-              'exponentos': 'exponentOS',
-              'virtualassistant': 'virtualAssistant',
-              'fulltimecoo': 'fullTimeCOO',
-              'diytools': 'diyTools'
-            };
-            const dataKey = keyMap[key];
-            const costKey = dataKey as keyof typeof COST_DATA;
-
-            return (
-              <motion.div
-                key={optionIndex}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className={`p-6 border ${optionIndex === 0 ? 'border-brand-red bg-brand-red/5' : 'border-brand-neutral-200 dark:border-brand-neutral-800'}`}
-              >
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className={`text-xl font-bold ${optionIndex === 0 ? 'text-brand-red' : 'text-brand-black dark:text-white'}`}>
-                    {option}
-                  </h3>
-                  <span className="text-sm text-brand-neutral-500">{COST_DATA[costKey]}</span>
-                </div>
-                <div className="space-y-3">
-                  {COMPARISON_ROWS.map((row, rowIndex) => (
-                    <div key={rowIndex} className="flex items-center justify-between">
-                      <span className="text-sm text-brand-neutral-600 dark:text-brand-neutral-400">{row.feature}</span>
-                      <StatusIcon status={row[dataKey] as 'yes' | 'no' | 'partial'} />
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </Section>
+    <span className="inline-flex items-center gap-2">
+      <Icon aria-hidden="true" className={`h-5 w-5 ${tone}`} />
+      <span className="sr-only">{VALUE_LABEL[value]}</span>
+    </span>
   );
 };
+
+const US: ComparisonKey = 'exponentOS';
+const OTHERS = COMPARISON.columns.filter((c) => c.key !== US);
+const usLabel = COMPARISON.columns.find((c) => c.key === US)?.label ?? 'ExponentOS';
+
+/* Desktop: a real table */
+const ComparisonTable: React.FC = () => (
+  <div className="overflow-hidden rounded border border-line bg-surface">
+    <table className="w-full border-collapse text-left">
+      <caption className="sr-only">{COMPARISON.title}</caption>
+      <thead>
+        <tr className="border-b border-line">
+          <th scope="col" className="w-[32%] px-6 py-5 text-small font-medium text-muted">
+            <span className="sr-only">Feature</span>
+          </th>
+          {COMPARISON.columns.map((c) => {
+            const us = c.key === US;
+            return (
+              <th
+                key={c.key}
+                scope="col"
+                className={`px-6 py-5 text-small font-semibold ${
+                  us ? 'border-t-2 border-t-accent bg-accent/5 text-accent-fg' : 'text-fg'
+                }`}
+              >
+                {c.label}
+              </th>
+            );
+          })}
+        </tr>
+      </thead>
+      <tbody>
+        {COMPARISON.rows.map((row, i) => (
+          <tr key={row.label} className={i < COMPARISON.rows.length - 1 ? 'border-b border-line' : ''}>
+            <th scope="row" className="px-6 py-4 text-small font-medium text-fg">
+              {row.label}
+            </th>
+            {COMPARISON.columns.map((c) => (
+              <td key={c.key} className={`px-6 py-4 ${c.key === US ? 'bg-accent/5' : ''}`}>
+                <ValueIcon value={row.values[c.key]} />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
+
+/* Mobile: pick one alternative, compare two columns */
+const ComparisonMobile: React.FC = () => {
+  const [selected, setSelected] = useState<ComparisonKey>(OTHERS[0].key);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const uid = useId().replace(/:/g, '');
+  const groupLabelId = `compare-with-${uid}`;
+  const other = OTHERS.find((o) => o.key === selected) ?? OTHERS[0];
+
+  const move = (i: number) => {
+    const n = OTHERS.length;
+    const next = ((i % n) + n) % n;
+    setSelected(OTHERS[next].key);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <div>
+      <p id={groupLabelId} className="eyebrow">
+        Compare with
+      </p>
+      <div
+        role="radiogroup"
+        aria-labelledby={groupLabelId}
+        className="mt-3 grid grid-cols-3 gap-1 rounded border border-line bg-surface p-1"
+      >
+        {OTHERS.map((o, i) => {
+          const checked = o.key === selected;
+          return (
+            <button
+              key={o.key}
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
+              type="button"
+              role="radio"
+              aria-checked={checked}
+              tabIndex={checked ? 0 : -1}
+              onClick={() => setSelected(o.key)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                  e.preventDefault();
+                  move(i + 1);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                  e.preventDefault();
+                  move(i - 1);
+                }
+              }}
+              className={`min-h-[44px] rounded px-2 py-2 text-small font-medium leading-tight transition-colors duration-fast ease-premium ${
+                checked ? 'bg-surface-2 text-fg shadow-[inset_0_0_0_1px_rgb(var(--line-strong))]' : 'text-muted hover:text-fg'
+              }`}
+            >
+              {o.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 overflow-hidden rounded border border-line bg-surface">
+        <div aria-hidden="true" className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 border-b border-line px-4 py-3">
+          <span />
+          <span className="w-[4.5rem] text-right text-xs font-semibold leading-tight text-accent-fg">{usLabel}</span>
+          <span className="w-[4.5rem] text-right text-xs font-semibold leading-tight text-fg">{other.label}</span>
+        </div>
+        <dl>
+          {COMPARISON.rows.map((row, i) => (
+            <div
+              key={row.label}
+              className={`grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-4 py-4 ${
+                i < COMPARISON.rows.length - 1 ? 'border-b border-line' : ''
+              }`}
+            >
+              <dt className="text-small text-fg">{row.label}</dt>
+              <dd className="flex w-[4.5rem] justify-end">
+                <span className="sr-only">{usLabel}: </span>
+                <ValueIcon value={row.values[US]} />
+              </dd>
+              <dd className="flex w-[4.5rem] justify-end">
+                <span className="sr-only">{other.label}: </span>
+                <ValueIcon value={row.values[other.key]} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  );
+};
+
+export const Comparison: React.FC = () => (
+  <Section id="comparison" tone="subtle" borderTop labelledBy="comparison-title">
+    <SectionHeader
+      eyebrow={COMPARISON.eyebrow}
+      title={COMPARISON.title}
+      lede={COMPARISON.lede}
+      titleId="comparison-title"
+    />
+    <Reveal className="mt-12 md:mt-16">
+      <div className="hidden md:block">
+        <ComparisonTable />
+      </div>
+      <div className="md:hidden">
+        <ComparisonMobile />
+      </div>
+      <p className="mt-6 max-w-[70ch] text-small text-subtle">{COMPARISON.footnote}</p>
+    </Reveal>
+  </Section>
+);

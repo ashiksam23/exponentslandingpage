@@ -1,0 +1,7 @@
+[
+  { "label": "Measured", "definition": "Counted from logs, files or the system's own checks." },
+  { "label": "Self-reported", "definition": "The agent's own audit of its logs." },
+  { "label": "Shipped", "definition": "In use; the outcome has not been measured." },
+  { "label": "Client-reported", "definition": "A client's own words or decision." },
+  { "label": "Pilot", "definition": "A test or trial, not live service." }
+]

@@ -1,0 +1,213 @@
+{
+  "page": "ind-accounting",
+  "kind": "industry",
+  "eyebrow": "Industries · Accounting & CPA firms",
+  "h1": "AI agents for accounting and CPA firms that check their own work",
+  "definition": "ExponentOS installs and runs AI agents for accounting firms and CPA firms. Tested engines parse client exports, run reconciliations and ledger analysis, and prepare workpapers and month-end reports. An independent reviewer model checks the output, your reviewer signs off, and every figure has a log behind it.",
+  "lede": "For CPA firms, audit firms and bookkeeping practices running tax prep, client accounting services (CAS) and fractional-CFO work. We install the system, run it every month, and your team keeps the judgement.",
+  "updated": "2026-11-29",
+  "heroProofIds": [
+    "uc1-ledger-flags",
+    "uc1-bank-rec",
+    "uc6-annual-review"
+  ],
+  "worksWith": {
+    "title": "Built around the exports you already have",
+    "items": [
+      "QuickBooks",
+      "Xero",
+      "Excel",
+      "Bank-statement PDFs",
+      "ERP exports",
+      "Email inbox",
+      "WhatsApp"
+    ],
+    "note": "Engines in use today read Tally, Zoho Books, ERP and bank-PDF exports; for QuickBooks, Xero or another system we write a parser for your export shape. No partnership or certification implied."
+  },
+  "sections": [
+    {
+      "id": "what-ai-agents-do",
+      "heading": "What can AI agents do in an accounting or CPA firm?",
+      "body": [
+        "AI agents in an accounting firm take on the repetitive, checkable work: reading client exports, matching and totalling, and preparing the first pass your reviewer reads. Each agent runs on a tested engine, so the numbers come from code rather than a language model's guess.",
+        "Every client sends files that look different, and the checking usually depends on whoever has time. These are the workflows we install first."
+      ],
+      "bullets": [
+        {
+          "title": "Reconciliations and bank recs",
+          "text": "Bank statements, ledgers and subledgers are matched by code. Unmatched items come back as a list for your staff to clear.",
+          "link": { "page": "sol-audit", "label": "Audit and compliance back office" },
+          "proofId": "uc1-bank-rec"
+        },
+        {
+          "title": "Full-population ledger analysis",
+          "text": "Every line of the general ledger is tested against your threshold and pattern rules, not a sample. AI writes an observation only on the lines a rule flags.",
+          "link": { "page": "sol-audit", "label": "Audit and compliance back office" },
+          "proofId": "uc1-ledger-flags"
+        },
+        {
+          "title": "Workpaper checks before review",
+          "text": "Ties are checked and workbooks are recalculated in real Excel before a workpaper reaches your reviewer's queue.",
+          "link": { "page": "sol-audit", "label": "Audit and compliance back office" },
+          "proofId": "uc1-excel-gate"
+        },
+        {
+          "title": "Month-end and management reporting",
+          "text": "For CAS and fractional-CFO work, one data source feeds the dashboard and the reporting pack, and the build stops if control totals don't tie to the ledger.",
+          "link": { "page": "sol-vcfo", "label": "Virtual-CFO reporting" },
+          "proofId": "uc6-ties"
+        },
+        {
+          "title": "Team and client requests",
+          "text": "Requests that arrive on WhatsApp or by email, with the files attached, are acknowledged, routed and run on the same engines. A reviewer model checks anything bound for a client before it is sent.",
+          "link": { "page": "sol-whatsapp", "label": "WhatsApp AI desk" },
+          "proofId": "uc2-requests"
+        },
+        {
+          "title": "The partner's review method on every job",
+          "text": "How your most experienced reviewer reads a file is written down as checklists and red flags, then runs on every engagement, not only the ones they touch.",
+          "link": { "page": "sol-knowledge", "label": "Expert knowledge capture" },
+          "proofId": "uc8-ledger-step"
+        },
+        {
+          "title": "An independent second pass on manual review",
+          "text": "A separate agent re-checks a manual process blind, against your own rules, and shows where its findings differ from your team's.",
+          "link": { "page": "sol-review", "label": "Independent AI review" },
+          "proofId": "uc7-independence"
+        }
+      ]
+    },
+    {
+      "id": "how-work-is-checked",
+      "heading": "How is the work checked before a reviewer sees it?",
+      "body": [
+        "Every output passes a fixed set of gates before a person sees it, and each gate is code that runs every time. If one fails, the output stops there."
+      ],
+      "ordered": true,
+      "bullets": [
+        {
+          "title": "A verify script checks the ties",
+          "text": "Totals, cross-footings and control figures are recomputed and compared with the source export."
+        },
+        {
+          "title": "The test suite runs",
+          "text": "Each engine has its own tests, and they run on every change and every run, so a fix for one client can't quietly break another."
+        },
+        {
+          "title": "Workbooks recalculate in real Excel",
+          "text": "Formulas are recalculated in Excel itself, which catches errors that automated checks can pass."
+        },
+        {
+          "title": "A second model reviews the output",
+          "text": "A reviewer model that did not build the output checks it against the request and the source files."
+        },
+        {
+          "title": "Your reviewer signs off",
+          "text": "The workpaper reaches your reviewer with its log: the inputs, the rules applied and every flag raised."
+        },
+        {
+          "title": "Corrections become rules",
+          "text": "When your reviewer corrects something, the fix becomes a rule that runs for every client from then on."
+        }
+      ]
+    },
+    {
+      "id": "human-in-the-loop",
+      "heading": "Human-in-the-loop review, with an audit trail",
+      "body": [
+        "The engines prepare and check the work, and a person decides. Workpapers, reports and anything sent to a client in your firm's name go through your reviewer.",
+        "Every figure traces back to the export it came from, the rule that produced it and the run that checked it. The system supports your firm's supervision and review rather than replacing them.",
+        "We don't claim certification or endorsement by any professional body. We build the system so your firm's own review standards apply to it."
+      ]
+    },
+    {
+      "id": "comparison",
+      "heading": "How does an AI system compare with a new hire or a software tool?",
+      "body": [
+        "An installed AI system covers the checkable volume of work and leaves the judgement with your people. The table compares it with the two usual alternatives."
+      ],
+      "table": {
+        "caption": "An installed AI agent system compared with a new hire and a software tool for accounting-firm workflows. General characteristics, not a review of any product.",
+        "columns": ["What you need", "ExponentOS system", "New hire", "Software tool"],
+        "rows": [
+          ["Works across every client export shape", "Yes. A parser is written for each shape you receive.", "Yes, by hand, at the pace of one person.", "The formats the product supports."],
+          ["Deterministic checks", "Every total, match and threshold test is code, with tests.", "Depends on who has time to check.", "The rules the product ships with."],
+          ["Independent review", "A separate reviewer model checks before your reviewer does.", "A second person, if one is free.", "Usually not included."],
+          ["Log behind every figure", "Inputs, rules and checks logged for every run.", "As complete as the preparer makes the workpaper.", "Varies by product."],
+          ["Run and maintained monthly", "Yes. We monitor, fix and improve it.", "Needs training and supervision.", "Your team configures and maintains it."],
+          ["Nothing new to manage", "Works in your drive, inbox and WhatsApp.", "Another person to hire, train and manage.", "Another login for your team to learn."]
+        ]
+      }
+    },
+    {
+      "id": "client-data",
+      "heading": "Is it safe to use AI with client data?",
+      "body": [
+        "It can be, when you know where the data lives and who can act on it. We build the engines inside your firm's own drive, and the agents reach only the systems you agree to.",
+        "Which systems the agents can reach, what is stored and for how long are scoped with you in the Diagnostic, before any client file is touched.",
+        "Whoever you work with, ask how they apply the safeguards in IRS Publication 4557 and whether they can share a SOC 2 report. Those are fair questions for any provider, including us."
+      ]
+    },
+    {
+      "id": "ca-firms",
+      "heading": "Is yours a chartered accountancy firm in India?",
+      "body": [
+        "Chartered accountants work with GST, TDS, TallyPrime and ledger scrutiny for tax audit, so we keep a separate page in that vocabulary."
+      ],
+      "bullets": [
+        {
+          "title": "CA firms in India",
+          "text": "TDS rebuilt from the general ledger, GST workbooks checked in real Excel, bank reconciliation and full-year ledger scrutiny.",
+          "link": { "page": "ind-ca-india", "label": "AI automation for CA firms" }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What workflows can AI automate in a CPA firm?",
+      "answer": "AI can take on the checkable, repetitive work: bank and account reconciliations, full-population ledger analysis, workpaper preparation and checks, month-end and management reporting, and routing team requests. It works best where the rules are clear and a reviewer already checks the output. Judgement, client advice and sign-off stay with your staff."
+    },
+    {
+      "question": "Is this a software tool?",
+      "answer": "No. We install a system inside your firm's own drive and channels, then run and maintain it every month. It is closer to AI consulting for accounting firms, except that we also build the system and keep it running."
+    },
+    {
+      "question": "Is it worth it for a small CPA firm?",
+      "answer": "It can be. Small firms tend to feel key-person bottlenecks and seasonal peaks the most, but it depends on the workflow. The Diagnostic tells you whether a first workflow is worth automating before you commit to a build, and says so if it isn't."
+    },
+    {
+      "question": "Is AI output reviewed by a person before it reaches clients?",
+      "answer": "Yes. Every output passes automated checks and an independent reviewer model, then your reviewer approves it before it reaches a client. Nothing is filed on your behalf."
+    },
+    {
+      "question": "Is client data safe?",
+      "answer": "The engines run inside your firm's own drive, and the agents reach only the systems you agree to. How client data is handled is scoped with you in the Diagnostic, before any client file is touched. Ask any provider, including us, how they apply IRS Publication 4557 and whether they have a SOC 2 report."
+    },
+    {
+      "question": "Do you prepare US tax returns?",
+      "answer": "No. Our tax-engine proof so far is from India, so in the US we work on bookkeeping exports, reconciliations, workpapers, ledger analysis and month-end reporting. Tax preparation and filing stay with your firm."
+    },
+    {
+      "question": "How long does it take?",
+      "answer": "It depends on the workflow and on how many export shapes and systems it touches. The Diagnostic maps that and sets a plan and timeline for the first workflow before any build starts."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Pricing depends on the number of workflows, the integrations they need and how much monthly running and review they involve. It is scoped after the Diagnostic, a paid audit of your workflows. Book a call to start."
+    }
+  ],
+  "related": [
+    "ind-ca-india",
+    "sol-audit",
+    "sol-vcfo",
+    "sol-whatsapp",
+    "how-we-work"
+  ],
+  "service": {
+    "name": "AI agents for accounting and CPA firms",
+    "serviceType": "AI agent implementation for accounting firms",
+    "areaServed": ["US", "IN"],
+    "audience": "Accounting and CPA firms"
+  }
+}

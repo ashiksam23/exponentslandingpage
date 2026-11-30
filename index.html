@@ -1,295 +1,45 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Favicon: Minimalist Red Circle (NotebookLM style) -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23E24A37' /%3E%3C/svg%3E" />
-
-  <!-- ENGINEER: Resource Hints for Performance (LCP) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-    as="style">
-
-  <!-- STRATEGOS: Positioning Metadata -->
-  <title>ExponentOS | The Leverage Operating System for Founders</title>
-  <meta name="title" content="ExponentOS | The Leverage Operating System for Founders">
-  <meta name="description"
-    content="Stop trading your genius for administrative chaos. ExponentOS installs operational sovereignty with AI-driven executive support, content automation, and strategic logistics.">
-  <meta name="keywords"
-    content="fractional COO, AI executive assistant, business operating system, autonomous admin, CEO productivity, scale up operations, ExponentOS, founder leverage, chief of staff ai, operational sovereignty">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="language" content="English">
-  <meta name="author" content="ExponentOS Inc.">
-  <meta name="revisit-after" content="7 days">
-  <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <link rel="canonical" href="https://exponentos.com" />
-
-  <!-- ORACLE: Social Proof & Sharing (Open Graph) -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://exponentos.com">
-  <meta property="og:title" content="ExponentOS | The Leverage Operating System for Founders">
-  <meta property="og:description"
-    content="Stop trading your genius for administrative chaos. ExponentOS installs operational sovereignty > The Asymmetric Advantage you can't build yourself.">
-  <meta property="og:image" content="https://exponentos.com/og-image.jpg">
-  <meta property="og:site_name" content="ExponentOS">
-  <meta property="og:locale" content="en_US">
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://exponentos.com">
-  <meta property="twitter:title" content="ExponentOS | The Leverage Operating System for Founders">
-  <meta property="twitter:description"
-    content="Stop trading your genius for administrative chaos. ExponentOS installs operational sovereignty.">
-  <meta property="twitter:image" content="https://exponentos.com/og-image.jpg">
-  <meta property="twitter:creator" content="@exponentos">
-
-  <!-- ORACLE: Structured Data (JSON-LD) - The Truth Engine -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "ExponentOS",
-        "headline": "The Leverage Operating System for Constrained Catalysts",
-        "operatingSystem": "Cloud-based",
-        "applicationCategory": "BusinessApplication",
-        "description": "ExponentOS is an AI-driven operational platform designed to remove administrative bottlenecks for high-performance founders.",
-        "offers": {
-          "@type": "Offer",
-          "price": "550",
-          "priceCurrency": "USD",
-          "priceValidUntil": "2026-12-31",
-          "availability": "https://schema.org/InStock",
-          "url": "https://exponentos.com/#pricing"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is this just an Executive Assistant?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. ExponentOS is a hybrid system combining AI processing with elite human verification. It handles complex workflows like content repurposing and financial operations, not just calendar scheduling."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How fast is the onboarding?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Immediate. The system installs in 48 hours. We audit your current administrative debt and deploy the necessary modules (Inbox, Finance, Content) instantly."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://exponentos.com/#organization",
-        "name": "ExponentOS",
-        "url": "https://exponentos.com",
-        "logo": "https://exponentos.com/logo.png",
-        "sameAs": [
-          "https://twitter.com/exponentos",
-          "https://linkedin.com/company/exponentos"
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <!-- Google Fonts: Inter (Preloaded in Head, Applied Here) -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
-          },
-          colors: {
-            brand: {
-              black: '#050505', // Darker, richer black
-              white: '#FFFFFF',
-              red: '#E24A37',
-              neutral: {
-                50: '#F9FAFB',
-                100: '#F3F4F6',
-                200: '#E5E7EB',
-                300: '#D1D5DB',
-                400: '#9CA3AF',
-                500: '#6B7280',
-                600: '#4B5563',
-                700: '#374151',
-                800: '#1F2937',
-                900: '#111827',
-                950: '#030712',
-              }
-            }
-          },
-          backgroundImage: {
-            'grid-pattern': "linear-gradient(to right, #262626 1px, transparent 1px), linear-gradient(to bottom, #262626 1px, transparent 1px)",
-            'grid-pattern-light': "linear-gradient(to right, #e5e5e5 1px, transparent 1px), linear-gradient(to bottom, #e5e5e5 1px, transparent 1px)",
-          },
-          letterSpacing: {
-            tighter: '-0.05em',
-            tight: '-0.025em',
-            normal: '0em',
-            wide: '0.025em',
-            wider: '0.05em',
-            widest: '0.1em',
-          },
-          transitionTimingFunction: {
-            'premium': 'cubic-bezier(0.16, 1, 0.3, 1)', // Smooth, expensive feel
-          },
-          animation: {
-            'slide-down': 'slide-down 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'scan-line': 'scan-line 2s linear infinite',
-          },
-          keyframes: {
-            'slide-down': {
-              '0%': { transform: 'translateY(-100%)' },
-              '100%': { transform: 'translateY(100%)' },
-            },
-            'scan-line': {
-              '0%': { transform: 'translateY(-100%)' },
-              '100%': { transform: 'translateY(200%)' },
-            }
-          }
-        }
-      }
+    try {
+      var s = localStorage.getItem('theme');
+      var d = s ? s === 'dark' : (window.matchMedia ? matchMedia('(prefers-color-scheme: dark)').matches : true);
+      document.documentElement.classList.toggle('dark', d);
+    } catch (e) {
+      document.documentElement.classList.add('dark');
     }
   </script>
-  <style>
-    body {
-      background-color: #050505;
-      color: #FFFFFF;
-      font-family: 'Inter', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
-    }
-
-    /* Light mode override */
-    html.light body {
-      background-color: #FAFAFA;
-      /* Slightly off-white for premium feel */
-      color: #0A0A0A;
-    }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      /* Slightly wider for better usability */
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #0A0A0A;
-    }
-
-    html.light ::-webkit-scrollbar-track {
-      background: #F0F0F0;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #262626;
-      border: 2px solid #0A0A0A;
-      /* Padding effect */
-      border-radius: 4px;
-    }
-
-    html.light ::-webkit-scrollbar-thumb {
-      background: #D4D4D4;
-      border: 2px solid #FAFAFA;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #E24A37;
-    }
-
-    /* Selection Color - Premium Red */
-    ::selection {
-      background-color: rgba(226, 74, 55, 0.3);
-      color: inherit;
-    }
-
-    /* Remove all default border radius if strictly following angular design, 
-         but allow small radius for 'premium' softness if needed. 
-         Keeping it 0px for now as per brand. */
-    * {
-      border-radius: 0px !important;
-    }
-
-    /* Vertical Text Utility */
-    .vertical-text {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      transform: rotate(180deg);
-    }
-
-    /* Global Grid Overlay */
-    .bg-grid-fixed {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: -1;
-      background-size: 50px 50px;
-      /* Larger grid for cleaner look */
-      mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
-      -webkit-mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
-      opacity: 0.03;
-      /* More subtle */
-    }
-
-    html.dark .bg-grid-fixed {
-      background-image: linear-gradient(to right, #404040 1px, transparent 1px), linear-gradient(to bottom, #404040 1px, transparent 1px);
-      opacity: 0.04;
-    }
-
-    html.light .bg-grid-fixed {
-      background-image: linear-gradient(to right, #000000 1px, transparent 1px), linear-gradient(to bottom, #000000 1px, transparent 1px);
-      opacity: 0.02;
-    }
-  </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@18.2.0",
-    "react/": "https://esm.sh/react@18.2.0/",
-    "react-dom": "https://esm.sh/react-dom@18.2.0",
-    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
-    "framer-motion": "https://esm.sh/framer-motion@10.16.4?deps=react@18.2.0,react-dom@18.2.0",
-    "lucide-react": "https://esm.sh/lucide-react@0.294.0?deps=react@18.2.0,react-dom@18.2.0",
-    "clsx": "https://esm.sh/clsx@2.1.0",
-    "tailwind-merge": "https://esm.sh/tailwind-merge@2.2.1",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "vite": "https://aistudiocdn.com/vite@^7.2.4",
-    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1"
-  }
-}
-</script>
+  <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <!-- Prerendered Reveal blocks start at opacity:0 (framer-motion); show them when JS is off. -->
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+  <!--seo:start-->
+  <title>ExponentOS: Custom AI Agents for Professional-Services Firms &amp; SMEs</title>
+  <meta name="description" content="ExponentOS designs, installs and runs AI agent systems for accounting, CA and CPA firms, other professional-services firms and SMEs in India and the US." />
+  <link rel="canonical" href="https://exponentos.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://exponentos.com/" />
+  <meta property="og:title" content="ExponentOS: Custom AI Agents for Professional-Services Firms &amp; SMEs" />
+  <meta property="og:description" content="ExponentOS designs, installs and runs AI agent systems for accounting, CA and CPA firms, other professional-services firms and SMEs in India and the US." />
+  <meta property="og:image" content="https://exponentos.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ExponentOS: Custom AI agents, installed and run inside your firm." />
+  <meta property="og:site_name" content="ExponentOS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ExponentOS: Custom AI Agents for Professional-Services Firms &amp; SMEs" />
+  <meta name="twitter:description" content="ExponentOS designs, installs and runs AI agent systems for accounting, CA and CPA firms, other professional-services firms and SMEs in India and the US." />
+  <meta name="twitter:image" content="https://exponentos.com/og-image.png" />
+  <!--seo:end-->
 </head>
-
 <body>
-  <div class="bg-grid-fixed"></div>
   <div id="root"></div>
   <script type="module" src="/index.tsx"></script>
 </body>
-
 </html>

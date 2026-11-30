@@ -1,0 +1,34 @@
+[
+  {
+    "question": "What does ExponentOS do?",
+    "answer": "ExponentOS designs, installs and runs AI agent systems inside the operations of professional-services firms and SMEs in India and the United States, starting with accounting, CA and CPA firms. Tested engines do the numbers and AI works on top. The agents work where your team already works (WhatsApp, the inbox, your own drive), a person approves what matters, and every claim has a log behind it."
+  },
+  {
+    "question": "Is this a software tool?",
+    "answer": "No. There is no new app for your team to log in to. We build the system around your workflows, install it inside your own channels and drive, and run it for you every month: monitoring it, fixing it and improving it."
+  },
+  {
+    "question": "Which firms is it for?",
+    "answer": "Accounting, CA and CPA firms first, because that is where our deepest proof is. After that, other professional-services firms and SMEs (small businesses, in US terms) whose work runs on exports, WhatsApp threads, inboxes and documents. We work with firms in India and the United States."
+  },
+  {
+    "question": "How much does it cost?",
+    "answer": "It depends on the scope, so there is no public price list. The main drivers are how many workflows are in scope, which systems the agents connect to, and what running them each month involves. Every engagement starts with a paid Diagnostic, which ends with a scoped quote; book a call to talk it through."
+  },
+  {
+    "question": "Is a person involved before anything reaches a client?",
+    "answer": "Yes. The system is human-in-the-loop: an independent reviewer model checks work before a person sees it, and a person on your team approves anything that matters before it goes out. In the inbox system, nothing is sent automatically; replies wait as drafts for you."
+  },
+  {
+    "question": "Is our client data safe?",
+    "answer": "The engines are installed inside your firm's own drive, and the agents only use the accounts and folders you connect. Every action is logged, and nothing reaches a client without a person approving it. We go through where your data is stored and processed for each workflow on the call, before anything is installed."
+  },
+  {
+    "question": "Which tools do you work with?",
+    "answer": "We work from the exports and accounts you already have. Our engines today read Tally and Zoho Books exports, ERP dumps, bank-statement PDFs, portal returns and Excel workbooks, and the agents work in WhatsApp and the inbox. For another system, such as QuickBooks or Xero, we write a parser for its export shape during the build. Naming a product does not imply a partnership with its vendor."
+  },
+  {
+    "question": "How are your numbers measured?",
+    "answer": "Every figure on this site carries an evidence label. Measured means counted from logs, files or the system's own checks; Self-reported means the agent's own audit of its logs; Shipped means in use, with the outcome not yet measured; and Client-reported means a client's own words or decision. Clients are anonymised."
+  }
+]

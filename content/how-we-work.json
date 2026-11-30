@@ -1,0 +1,161 @@
+{
+  "page": "how-we-work",
+  "kind": "solution",
+  "eyebrow": "How we work",
+  "h1": "How we work: Diagnostic, Build & install, Run",
+  "definition": "ExponentOS delivers AI implementation services in three stages: a paid Diagnostic of your workflows, then we build and install the agents and engines inside your systems, then we run them for you every month. Pricing is scoped after the Diagnostic.",
+  "lede": "The Diagnostic is an AI workflow audit and readiness assessment in one. Build & install is where our AI agent development services sit. Run means managed AI agents, looked after every month by the people who built them.",
+  "updated": "2026-11-29",
+  "sections": [
+    {
+      "id": "stages-summary",
+      "heading": "The three stages at a glance",
+      "body": [
+        "Each stage ends with a decision that is yours. You can stop after the Diagnostic with the workflow map and the scoped quote in hand."
+      ],
+      "table": {
+        "caption": "What happens, what you get and what you decide at each stage",
+        "columns": ["Stage", "What happens", "What you get", "What you decide"],
+        "rows": [
+          [
+            "1. Diagnostic",
+            "We trace how requests, exports and checks move through your firm today, and mark what an engine can do and where a person must approve.",
+            "A workflow map, a recommended first workflow and a scoped quote",
+            "Go ahead, change the scope, or stop"
+          ],
+          [
+            "2. Build & install",
+            "We write and test the engines, connect the agents to your channels and drive, set the approval points and replay on your real history.",
+            "A working system on your own files and channels, with a log behind every output",
+            "Who approves what, and when it goes live"
+          ],
+          [
+            "3. Run",
+            "We monitor, fix and improve the system every month, and turn your reviewers' corrections into rules.",
+            "A system that keeps working as your clients and files change",
+            "What to add next, and whether to keep it running"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "before-go-live",
+      "heading": "How a system is tested before it goes live",
+      "body": [
+        "A new system does not start on live client work. Before go-live we run it against your own past work and compare its results with what your team produced, and every workbook is recalculated in real Excel, not only in code.",
+        "The figures below come from systems we built this way. Each carries its evidence label."
+      ],
+      "proofIds": ["uc2-replay", "uc1-bank-rec", "uc1-excel-gate"]
+    },
+    {
+      "id": "principles",
+      "heading": "Principles",
+      "body": [
+        "These hold in every engagement, whatever the workflow."
+      ],
+      "bullets": [
+        {
+          "title": "Deterministic engines first",
+          "text": "Parsers and Python do every total, match and threshold test, so the same input always gives the same answer. Language models read, sort and draft on top; they do not do the arithmetic."
+        },
+        {
+          "title": "Human-in-the-loop, human in the lead",
+          "text": "A person on your team approves anything that matters before it reaches a client, the principal or a tax position. The system prepares and checks; your people keep the judgement and the sign-off."
+        },
+        {
+          "title": "An audit trail behind every claim",
+          "text": "Every output has a log: which files were read, which checks ran and who approved it. If a figure is questioned, you can show where it came from."
+        },
+        {
+          "title": "Your channels and your drive",
+          "text": "The agents work in WhatsApp, the inbox and your own drive, from the exports you already produce. There is no new platform for your team to learn.",
+          "link": { "page": "solutions", "label": "See the use cases" }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "heading": "What does it cost?",
+      "body": [
+        "AI implementation cost depends on scope, so we do not publish a price list. Three things drive it, and the Diagnostic pins each one down before you commit to a build.",
+        "Pricing is scoped after the Diagnostic. Book a call."
+      ],
+      "bullets": [
+        {
+          "title": "Number of workflows",
+          "text": "One reconciliation is a smaller build than a back office covering GST, TDS, bank recs and ledger scrutiny."
+        },
+        {
+          "title": "Integrations",
+          "text": "Which systems the agents read from and deliver to: accounting software exports, spreadsheets, bank-statement PDFs, the inbox, WhatsApp."
+        },
+        {
+          "title": "Run requirements",
+          "text": "How often the system runs, how many people approve its work, and how much monitoring and change it needs each month."
+        }
+      ]
+    },
+    {
+      "id": "vs-agency",
+      "heading": "How is this different from an AI automation agency?",
+      "body": [
+        "Agency work often ends at handover: an automation is built, delivered and left with your team. Ours is done-for-you AI implementation that keeps going after launch."
+      ],
+      "bullets": [
+        {
+          "title": "We stay and run it",
+          "text": "The Run stage is part of the engagement: we monitor the system every month, fix what breaks and improve it as your work changes."
+        },
+        {
+          "title": "Checks come before outputs",
+          "text": "Every engine ships with its own tests and verify scripts, and an independent reviewer model checks work before a person sees it."
+        },
+        {
+          "title": "Built for your team, not resold to your clients",
+          "text": "We install internal operations systems for your firm. We do not resell a client-facing chatbot under your name."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long does implementation take?",
+      "answer": "It depends on the workflow: a single reconciliation is quicker to build than a back office that covers several. The Diagnostic sets the plan and the timeline for your first workflow, and the system goes live only after it has been replayed on your real history."
+    },
+    {
+      "question": "Do we need technical staff?",
+      "answer": "No. We write, install and run the engines and agents, and your team keeps working in WhatsApp, the inbox and your own drive. What we need from you is time from the people who do the work, during the Diagnostic and when reviewing the first outputs."
+    },
+    {
+      "question": "What happens after launch?",
+      "answer": "The Run stage starts. Every month we monitor the system, fix what breaks, improve the workflow, and turn your reviewers' corrections into rules that the next run applies. When you are ready, we add the next workflow."
+    },
+    {
+      "question": "Who owns the engines and the data at the end?",
+      "answer": "Your client data and the work the system produces are yours throughout. Who owns the engines and code, and what happens to them if you stop the Run stage, is agreed in writing before the build starts, so there are no surprises at the end."
+    },
+    {
+      "question": "Is it worth it for a small CPA or CA firm?",
+      "answer": "It can be, because a small firm feels it most when one reviewer's time is the bottleneck. Whether it pays for your firm depends on the workflow, which is what the Diagnostic tests: if no workflow is worth automating yet, we will say so."
+    },
+    {
+      "question": "Can we start with one workflow?",
+      "answer": "Yes, and we recommend it. The Diagnostic picks the first workflow, usually the one where checking takes the most time or carries the most risk, and we add others once it is running."
+    },
+    {
+      "question": "What does the Diagnostic cost?",
+      "answer": "The Diagnostic is paid, and its fee depends on how many workflows and people are involved. We scope it with you on the first call, before you commit to anything."
+    }
+  ],
+  "related": ["industries", "solutions", "ind-accounting", "ind-ca-india", "sol-audit", "sol-whatsapp"],
+  "cta": {
+    "title": "Start with the Diagnostic",
+    "body": "A paid audit of your workflows that ends with a workflow map, a recommended first workflow and a scoped quote."
+  },
+  "service": {
+    "name": "AI implementation services",
+    "serviceType": "AI agent implementation",
+    "areaServed": ["IN", "US"],
+    "audience": "Accounting, CA and CPA firms, professional-services firms and SMEs"
+  }
+}

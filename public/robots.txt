@@ -1,0 +1,43 @@
+# ExponentOS robots.txt
+# A plain-text summary of the site for AI assistants: https://exponentos.com/llms.txt (full text: /llms-full.txt)
+
+User-agent: *
+Allow: /
+
+# AI search and assistant crawlers: allowed explicitly.
+# Training bots (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) allowed by default: FOUNDER TO CONFIRM
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://exponentos.com/sitemap.xml

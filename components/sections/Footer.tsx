@@ -1,58 +1,133 @@
 import React from 'react';
-import { Button } from '../ui/Button';
-import { SITE_CONFIG } from '../../constants';
+import type { NavLink, Page } from '../../types';
+import { FOOTER, INDUSTRY_LINKS, RESOURCE_LINKS, SITE_CONFIG, SOLUTION_LINKS } from '../../constants';
+import { CtaLink } from '../ui/CtaLink';
+import { Link } from '../ui/Link';
+import { Logo } from '../ui/Logo';
+import { Eyebrow } from '../ui/Eyebrow';
+import { Reveal } from '../ui/Reveal';
+import { buttonClasses } from '../ui/Button';
 
-export const Footer: React.FC = () => {
+const linkClass =
+  'inline-block py-1.5 text-small text-muted transition-colors duration-fast ease-premium hover:text-fg';
+
+const LinkItems: React.FC<{ links: NavLink[] }> = ({ links }) => (
+  <>
+    {links.map((l) => (
+      <li key={`${l.page}-${l.label}`}>
+        <Link to={l.page} className={linkClass}>
+          {l.label}
+        </Link>
+      </li>
+    ))}
+  </>
+);
+
+const Column: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => {
+  const id = `footer-${title.toLowerCase()}`;
   return (
-    <footer className="bg-white dark:bg-brand-black border-t border-brand-neutral-200 dark:border-brand-neutral-800 pt-16 md:pt-24 pb-12 transition-colors duration-300 relative overflow-hidden">
-
-      {/* Background Geometric Decoration */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-40">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] border border-brand-neutral-200 dark:border-brand-neutral-800 rotate-45 translate-x-1/3 -translate-y-1/3 transition-colors duration-300"></div>
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] border border-brand-neutral-200 dark:border-brand-neutral-800 rotate-45 -translate-x-1/3 translate-y-1/3 transition-colors duration-300"></div>
-      </div>
-
-      <div className="container mx-auto px-4 flex flex-col items-center text-center relative z-10">
-
-        <h2 className="text-4xl sm:text-5xl md:text-8xl font-bold mb-10 tracking-tighter uppercase leading-[0.85] select-none transition-colors duration-500 ease-premium">
-          Stop Managing.<br />
-          <span className="text-brand-red">Lead Now.</span>
-        </h2>
-
-        <div className="max-w-3xl mx-auto mb-20">
-          <p className="text-xl md:text-3xl font-light mb-12 transition-colors duration-500 ease-premium leading-tight tracking-wide">
-            <span className="text-brand-neutral-400 dark:text-brand-neutral-500 block sm:inline">The 1x world manages people.</span>
-            <span className="hidden sm:inline"> </span>
-            <span className="text-brand-black dark:text-white font-medium block sm:inline">The 10x world installs leverage.</span>
-          </p>
-          <div className="flex flex-col items-center gap-6">
-            <Button
-              variant="primary"
-              size="lg"
-              className="w-full sm:w-auto px-12 py-4 text-sm shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,1)] hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_#E24A37] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-300 ease-premium font-bold tracking-widest uppercase"
-            >
-              {SITE_CONFIG.ctaText}
-            </Button>
-            <span className="text-[10px] uppercase tracking-widest text-brand-neutral-400">
-              We guarantee a clear path to ROI. Ask us about our 30-Day Value Guarantee.
-            </span>
-          </div>
-        </div>
-
-        <div className="w-full border-t border-brand-neutral-200 dark:border-brand-neutral-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-brand-neutral-500 dark:text-brand-neutral-600 text-[10px] uppercase tracking-widest transition-colors duration-300">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-brand-red animate-pulse"></span>
-            <p>All Systems Operational</p>
-          </div>
-          <p>
-            &copy; {new Date().getFullYear()} <span className="text-brand-black dark:text-white font-bold">Exponent</span><span className="text-brand-red font-bold">OS</span> Inc.
-          </p>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-brand-black dark:hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-brand-black dark:hover:text-white transition-colors">Terms</a>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <nav aria-labelledby={id}>
+      <h2 id={id} className="eyebrow">
+        {title}
+      </h2>
+      <ul className="mt-4 space-y-1">{children}</ul>
+    </nav>
   );
 };
+
+export const Footer: React.FC<{ currentPage?: Page }> = ({ currentPage }) => (
+  <footer className="bg-bg">
+    {/* (a) Final CTA band */}
+    <section
+      id="final-cta"
+      aria-labelledby="final-cta-title"
+      className="relative isolate overflow-hidden border-t border-line py-24 md:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
+      />
+      <Reveal className="mx-auto w-full max-w-narrow px-6 text-center">
+        <Eyebrow>Get started</Eyebrow>
+        <h2 id="final-cta-title" className="mt-4 text-balance text-h1 text-fg">
+          {FOOTER.title}
+        </h2>
+        <p className="mx-auto mt-5 max-w-[56ch] text-body-lg text-muted">{FOOTER.lede}</p>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <CtaLink source="footer" size="lg" />
+          {currentPage !== 'how-we-work' && (
+            <Link to="how-we-work" className={buttonClasses({ variant: 'outline', size: 'lg' })}>
+              How we work
+            </Link>
+          )}
+        </div>
+        <p className="mx-auto mt-8 max-w-[60ch] text-small text-muted">{SITE_CONFIG.reassurance.join(' · ')}</p>
+      </Reveal>
+    </section>
+
+    {/* (b) Footer grid */}
+    <div className="border-t border-line py-16">
+      <div className="mx-auto grid w-full max-w-wide gap-12 px-6 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] lg:gap-8">
+        <div className="sm:col-span-2 lg:col-span-1">
+          <Link to="home" aria-label="ExponentOS home" className="inline-flex rounded">
+            <Logo />
+          </Link>
+          {/* Canonical entity sentence: word for word, do not paraphrase (constants.ts SITE_CONFIG.entity). */}
+          <p className="mt-4 max-w-sm text-small text-muted">{SITE_CONFIG.entity}</p>
+        </div>
+
+        <Column title="Industries">
+          <LinkItems links={INDUSTRY_LINKS} />
+        </Column>
+
+        <Column title="Solutions">
+          <LinkItems links={SOLUTION_LINKS} />
+        </Column>
+
+        <Column title="Company">
+          <li>
+            <Link to="how-we-work" className={linkClass}>
+              How we work
+            </Link>
+          </li>
+          <li>
+            <CtaLink
+              source="footer-nav"
+              variant="ghost"
+              showArrow={false}
+              className="!h-auto !justify-start !px-0 !py-1.5 !text-small !font-normal hover:!bg-transparent"
+            >
+              {SITE_CONFIG.ctaShort}
+            </CtaLink>
+          </li>
+          {SITE_CONFIG.contactEmail && (
+            <li>
+              <a href={`mailto:${SITE_CONFIG.contactEmail}`} className={linkClass}>
+                {SITE_CONFIG.contactEmail}
+              </a>
+            </li>
+          )}
+          {SITE_CONFIG.social.map((s) => (
+            <li key={s.href}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {s.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </Column>
+
+        <Column title="Resources">
+          <LinkItems links={RESOURCE_LINKS} />
+        </Column>
+      </div>
+    </div>
+
+    {/* (c) Bottom bar */}
+    <div className="border-t border-line py-6">
+      <div className="mx-auto w-full max-w-wide px-6 text-xs text-subtle">
+        © {new Date().getFullYear()} ExponentOS. All rights reserved.
+      </div>
+    </div>
+  </footer>
+);

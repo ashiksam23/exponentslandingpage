@@ -1,28 +1,34 @@
 import React from 'react';
+import type { Page } from '../../types';
 import { Hero } from '../sections/Hero';
+import { Industries } from '../sections/Industries';
 import { Diagnosis } from '../sections/Diagnosis';
+import { UseCases } from '../sections/UseCases';
 import { SystemArchitecture } from '../sections/SystemArchitecture';
-import { Proof } from '../sections/Proof';
 import { Testimonials } from '../sections/Testimonials';
-import { Quantification } from '../sections/Quantification';
 import { Comparison } from '../sections/Comparison';
-import { Pricing } from '../sections/Pricing';
+import { Engagement } from '../sections/Engagement';
 import { FAQ } from '../sections/FAQ';
-import { StickyCTA } from '../layout/StickyCTA';
 
-export const Home: React.FC = () => {
-  return (
-    <>
-      <Hero />
-      <Diagnosis />
-      <SystemArchitecture />
-      <Proof />
-      <Testimonials />
-      <Quantification />
-      <Comparison />
-      <Pricing />
-      <FAQ />
-      <StickyCTA />
-    </>
-  );
-};
+export interface HomeProps {
+  /** Accepted for parity with other pages; unused (sections use <Link>). */
+  onNavigate?: (page: Page, opts?: { hash?: string }) => void;
+}
+
+/**
+ * Home page. Order: #hero (with proof strip) -> #industries -> #problem -> #solutions -> #how-it-works
+ * -> #proof -> #comparison -> #engagement -> #faq. The #final-cta band and StickyCTA are global (App).
+ */
+export const Home: React.FC<HomeProps> = () => (
+  <>
+    <Hero />
+    <Industries />
+    <Diagnosis />
+    <UseCases />
+    <SystemArchitecture />
+    <Testimonials />
+    <Comparison />
+    <Engagement />
+    <FAQ />
+  </>
+);

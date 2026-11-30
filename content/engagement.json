@@ -1,0 +1,53 @@
+{
+  "steps": [
+    {
+      "id": "diagnostic",
+      "name": "Diagnostic",
+      "summary": "A paid audit of your workflows: how the work actually moves through your firm today, and which part of it should go on an engine first.",
+      "whatHappens": [
+        "We sit with the people who do the work and trace where requests, exports and checks actually go.",
+        "We look at the systems and files involved: accounting software, spreadsheets, inboxes, WhatsApp groups and shared drives.",
+        "We mark which steps a tested engine can do, where AI helps on top, and where a person must approve."
+      ],
+      "youGet": [
+        "A map of the workflows we looked at",
+        "A recommended first workflow",
+        "A scoped quote for building and running it"
+      ],
+      "youDecide": "Whether to go ahead with the first workflow, change its scope, or stop there."
+    },
+    {
+      "id": "build",
+      "name": "Build & install",
+      "summary": "We write and test the engines, connect the agents to your channels, and replay the system on your real history before it goes live.",
+      "whatHappens": [
+        "We write the engines that parse your exports and do the totals, matches and threshold tests, and the tests that check them.",
+        "We connect the agents to your channels (WhatsApp, the inbox) and your own drive, and set the approval points.",
+        "We replay the system on real past work and compare it with what your team did, before it touches live work."
+      ],
+      "youGet": [
+        "A working system on your own files and channels",
+        "A log behind every output it produces",
+        "A named approval step for anything that matters"
+      ],
+      "youDecide": "Who approves what, and when the system goes live on real work."
+    },
+    {
+      "id": "run",
+      "name": "Run",
+      "summary": "Managed monthly: we monitor the system, fix what breaks, improve it, and turn your reviewers' corrections into rules.",
+      "whatHappens": [
+        "We monitor the system and fix what breaks.",
+        "When a reviewer corrects an output, the correction becomes a rule for the next run.",
+        "We improve the workflow and add the next one when you are ready."
+      ],
+      "youGet": [
+        "A system that keeps working as your clients and files change",
+        "Reviewer corrections turned into rules",
+        "Fixes and improvements as part of the monthly run"
+      ],
+      "youDecide": "What to add next, and whether to keep the system running."
+    }
+  ],
+  "pricingNote": "Pricing is scoped after the Diagnostic. Book a call."
+}
