@@ -1,14 +1,15 @@
 /**
  * Analytics. Synchronous, never throws.
- * Forwards to Vercel Analytics (window.va) or Plausible (window.plausible) when present.
+ * Forwards to Vercel Analytics (@vercel/analytics) or Plausible (window.plausible) when present.
  * Logs to the console in development only.
  */
+
+import { track as vercelTrack } from '@vercel/analytics';
 
 type AnalyticsEventProperties = Record<string, unknown>;
 
 declare global {
   interface Window {
-    va?: (event: string, payload?: Record<string, unknown>) => void;
     plausible?: (event: string, options?: { props?: Record<string, unknown> }) => void;
   }
 }
@@ -38,8 +39,10 @@ class AnalyticsService {
         console.log(`[analytics] ${eventName}`, properties ?? {});
       }
       if (typeof window === 'undefined') return;
-      if (typeof window.va === 'function') {
-        window.va('event', { name: eventName, data: properties });
+      // Page views are tracked automatically by inject(); only forward custom events.
+      // (Custom events need a Vercel Pro plan; on Hobby this call is a harmless no-op.)
+      if (eventName !== 'page_view') {
+        vercelTrack(eventName, properties as Record<string, string | number | boolean | null> | undefined);
       }
       if (typeof window.plausible === 'function') {
         window.plausible(eventName, properties ? { props: properties } : undefined);
