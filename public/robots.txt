@@ -1,5 +1,5 @@
 # ExponentOS robots.txt
-# A plain-text summary of the site for AI assistants: https://exponentos.com/llms.txt (full text: /llms-full.txt)
+# A plain-text summary of the site for AI assistants: https://www.exponentos.com/llms.txt (full text: /llms-full.txt)
 
 User-agent: *
 Allow: /
@@ -40,4 +40,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://exponentos.com/sitemap.xml
+Sitemap: https://www.exponentos.com/sitemap.xml

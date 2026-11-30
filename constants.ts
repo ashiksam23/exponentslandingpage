@@ -47,7 +47,7 @@ import type {
 
 export const SITE_CONFIG = {
   name: 'ExponentOS',
-  url: 'https://exponentos.com',
+  url: 'https://www.exponentos.com',
   ctaLink: 'https://calendar.app.google/w9U9vMTWTaDKa9gi9',
   ctaText: 'Book a call',
   ctaShort: 'Book a call',

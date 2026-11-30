@@ -31,7 +31,7 @@ export interface SeoRoute {
   breadcrumb?: SeoBreadcrumb[];
 }
 
-export const SITE_URL = 'https://exponentos.com';
+export const SITE_URL = 'https://www.exponentos.com';
 export const DEFAULT_OG_IMAGE = '/og-image.png';
 export const SEO_ROUTES = routes as SeoRoute[];
 
