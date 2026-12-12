@@ -8,6 +8,30 @@ import { track as vercelTrack } from '@vercel/analytics';
 
 type AnalyticsEventProperties = Record<string, unknown>;
 
+/**
+ * First-party counter (Cloudflare Worker `exponentos-metrics`): page views and booking clicks, so we can see
+ * which pages lead to calls (Vercel custom events need a Pro plan). Sends path, button and referrer host only:
+ * no cookies, no identifiers; the Worker never stores IP addresses. Live site only.
+ */
+const COUNTER_URL = 'https://exponentos-metrics.exponentos-metrics.workers.dev/e';
+
+function sendCount(t: 'pv' | 'cta', label?: string): void {
+  try {
+    if (!/^(www\.)?exponentos\.com$/.test(window.location.hostname) || !navigator.sendBeacon) return;
+    const body = JSON.stringify({
+      t,
+      p: window.location.pathname,
+      l: label,
+      r: t === 'pv' ? document.referrer || undefined : undefined,
+    });
+    navigator.sendBeacon(COUNTER_URL, new Blob([body], { type: 'text/plain' }));
+  } catch {
+    /* counting must never break the page */
+  }
+}
+
+let mailtoListener = false;
+
 declare global {
   interface Window {
     plausible?: (event: string, options?: { props?: Record<string, unknown> }) => void;
@@ -39,6 +63,19 @@ class AnalyticsService {
         console.log(`[analytics] ${eventName}`, properties ?? {});
       }
       if (typeof window === 'undefined') return;
+      if (eventName === 'page_view') {
+        sendCount('pv');
+        if (!mailtoListener) {
+          mailtoListener = true;
+          // Email links count as a contact click too.
+          document.addEventListener('click', (e) => {
+            const a = (e.target as Element | null)?.closest?.('a[href^="mailto:"]');
+            if (a) sendCount('cta', 'email');
+          });
+        }
+      } else if (eventName === 'cta_click') {
+        sendCount('cta', String(properties?.source ?? 'cta'));
+      }
       // Page views are tracked automatically by inject(); only forward custom events.
       // (Custom events need a Vercel Pro plan; on Hobby this call is a harmless no-op.)
       if (eventName !== 'page_view') {
