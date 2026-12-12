@@ -21,6 +21,7 @@ import { PostCoS, FAQ as COS_FAQ } from './components/pages/PostCoS';
 import { CockpitRule } from './components/pages/CockpitRule';
 import { NotFound } from './components/pages/NotFound';
 import { HowWeWork } from './components/pages/HowWeWork';
+import { Legal } from './components/pages/Legal';
 import { IndustryPage } from './components/templates/IndustryPage';
 import { SolutionPage } from './components/templates/SolutionPage';
 import { HubPage } from './components/templates/HubPage';
@@ -33,6 +34,7 @@ const eagerRenderPage = makeRenderPage({
   PostCoS,
   CockpitRule,
   NotFound,
+  Legal,
   HowWeWork,
   IndustryPage,
   SolutionPage,

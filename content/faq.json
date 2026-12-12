@@ -1,15 +1,23 @@
 [
   {
     "question": "What does ExponentOS do?",
-    "answer": "ExponentOS designs, installs and runs AI agent systems inside the operations of professional-services firms and SMEs in India and the United States, starting with accounting, CA and CPA firms. Tested engines do the numbers and AI works on top. The agents work where your team already works (WhatsApp, the inbox, your own drive), a person approves what matters, and every claim has a log behind it."
+    "answer": "ExponentOS designs, installs and runs AI agent systems inside the operations of SMEs and professional-services firms in India and the United States. When the one person who runs a business app such as Quickbase is leaving, we take over the seat. Tested code does the numbers and AI works on top. The agents work where your team already works (the app itself, the inbox, WhatsApp, your own drive), a person approves what matters, and every change has a log behind it."
   },
   {
     "question": "Is this a software tool?",
     "answer": "No. There is no new app for your team to log in to. We build the system around your workflows, install it inside your own channels and drive, and run it for you every month: monitoring it, fixing it and improving it."
   },
   {
-    "question": "Which firms is it for?",
-    "answer": "Accounting, CA and CPA firms first, because that is where our deepest proof is. After that, other professional-services firms and SMEs (small businesses, in US terms) whose work runs on exports, WhatsApp threads, inboxes and documents. We work with firms in India and the United States."
+    "question": "What happens when the person who runs our app leaves?",
+    "answer": "We take the seat. First we have the agents map the whole app into a written knowledge base, and we turn the departing person's way of reviewing changes into a checklist while they are still around. Then we run the app day to day: every change is planned, checked, tested on a copy where the platform allows, logged with an undo note, and a person on your side approves anything that matters. If the person has already left, we start from the app itself and its history."
+  },
+  {
+    "question": "How is this different from hiring a Quickbase consultant or an Airtable expert?",
+    "answer": "A consultant or freelance expert usually builds or fixes something and then hands it back to you. We take over the day-to-day running of the app and stay accountable for it each month: the agents keep a written map of the whole app, every change has a log and an undo note, and a person on your side approves anything that matters. If you need a one-off build instead, we will say so on the first call."
+  },
+  {
+    "question": "Who is it for?",
+    "answer": "Companies where one person runs a business-critical app, such as a Quickbase, Airtable or Smartsheet system, and that person is leaving, overloaded or already gone. We also build and run agent systems for accounting, CA and CPA firms, where our longest-running work is. We work with firms in India and the United States."
   },
   {
     "question": "How much does it cost?",
@@ -25,7 +33,7 @@
   },
   {
     "question": "Which tools do you work with?",
-    "answer": "We work from the exports and accounts you already have. Our engines today read Tally and Zoho Books exports, ERP dumps, bank-statement PDFs, portal returns and Excel workbooks, and the agents work in WhatsApp and the inbox. For another system, such as QuickBooks or Xero, we write a parser for its export shape during the build. Naming a product does not imply a partnership with its vendor."
+    "answer": "We work from the systems and exports you already have. Today the agents run a Quickbase app through its API and browser screens, and our engines read Tally and Zoho Books exports, ERP dumps, bank-statement PDFs, portal returns and Excel workbooks, and work in WhatsApp and the inbox. For Airtable, Smartsheet and other no-code apps, or systems such as QuickBooks or Xero, we map the app or write a parser for its export during the build. Naming a product does not imply a partnership with its vendor."
   },
   {
     "question": "How are your numbers measured?",

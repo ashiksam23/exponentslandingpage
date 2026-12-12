@@ -1,13 +1,14 @@
 {
   "page": "solutions",
   "eyebrow": "Solutions",
-  "h1": "AI agent use cases we install and run",
-  "definition": "These are the six AI agent use cases ExponentOS installs and runs today for professional-services firms and SMEs, each built on tested engines with a person approving what matters. Every page shows what we install, how the work is checked and the proof behind it, with an evidence label on every claim.",
-  "updated": "2026-11-29",
+  "h1": "AI agent systems we install and run",
+  "definition": "These are the AI agent systems ExponentOS installs and runs today for professional-services firms and SMEs, each built on tested engines with a person approving what matters. Every page shows what we install, how the work is checked and the proof behind it, with an evidence label on every claim.",
+  "updated": "2026-12-12",
   "intro": [
     "Each system below is installed inside your firm's own channels and drive, then run for you monthly. Proof comes from systems we have built and run, and every figure carries one of four labels: Measured means it was counted from logs, files or the system's own checks; Self-reported means it comes from the agent's own audit of its logs; Shipped means the system is in use but the outcome has not been measured; and Client-reported means it is a client's own words or decision."
   ],
   "items": [
+    "sol-ops-seat",
     "sol-audit",
     "sol-whatsapp",
     "sol-cos",

@@ -20,6 +20,7 @@ const lazyRenderPage = makeRenderPage({
   PostCoS: lazy(() => PAGE_LOADERS['post-cos']().then((m) => ({ default: m.PostCoS }))),
   CockpitRule: lazy(() => PAGE_LOADERS['cockpit-rule']().then((m) => ({ default: m.CockpitRule }))),
   NotFound: lazy(() => PAGE_LOADERS.notfound().then((m) => ({ default: m.NotFound }))),
+  Legal: lazy(() => PAGE_LOADERS.privacy().then((m) => ({ default: m.Legal }))),
   HowWeWork: lazy(() => PAGE_LOADERS['how-we-work']().then((m) => ({ default: m.HowWeWork }))),
   IndustryPage: lazy(() => PAGE_LOADERS['ind-accounting']().then((m) => ({ default: m.IndustryPage }))),
   SolutionPage: lazy(() => PAGE_LOADERS['sol-audit']().then((m) => ({ default: m.SolutionPage }))),

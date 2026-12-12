@@ -3,18 +3,18 @@
     {
       "id": "diagnostic",
       "name": "Diagnostic",
-      "summary": "A paid audit of your workflows: how the work actually moves through your firm today, and which part of it should go on an engine first.",
+      "summary": "A paid audit of how the work, or the app, actually runs today, and which part we should take over first.",
       "whatHappens": [
-        "We sit with the people who do the work and trace where requests, exports and checks actually go.",
-        "We look at the systems and files involved: accounting software, spreadsheets, inboxes, WhatsApp groups and shared drives.",
-        "We mark which steps a tested engine can do, where AI helps on top, and where a person must approve."
+        "We sit with the people who do the work, or who run the app, and trace where requests, changes and checks actually go.",
+        "We look at the systems and files involved: the business app, accounting software, spreadsheets, inboxes, WhatsApp groups and shared drives.",
+        "We mark which steps tested code can do, where AI helps on top, and where a person must approve."
       ],
       "youGet": [
-        "A map of the workflows we looked at",
-        "A recommended first workflow",
-        "A scoped quote for building and running it"
+        "A map of the app or workflows we looked at",
+        "A recommended first scope",
+        "A scoped quote for taking it over and running it"
       ],
-      "youDecide": "Whether to go ahead with the first workflow, change its scope, or stop there."
+      "youDecide": "Whether to go ahead, change the scope, or stop there."
     },
     {
       "id": "build",

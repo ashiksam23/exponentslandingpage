@@ -23,6 +23,7 @@ export const PAGE_TO_PATH: Record<Page, string> = {
   'ind-ca-india': '/industries/ca-firms-india',
   'ind-professional-services': '/industries/professional-services',
   solutions: '/solutions',
+  'sol-ops-seat': '/solutions/operations-seat',
   'sol-audit': '/solutions/audit-compliance-automation',
   'sol-whatsapp': '/solutions/whatsapp-ai-desk',
   'sol-cos': '/solutions/ai-chief-of-staff',
@@ -35,6 +36,8 @@ export const PAGE_TO_PATH: Record<Page, string> = {
   'post-sovereignty': '/blog/operational-sovereignty',
   'post-cos': '/blog/ai-chief-of-staff',
   'cockpit-rule': '/cockpit-rule',
+  privacy: '/privacy',
+  terms: '/terms',
   notfound: '/404',
 };
 
@@ -121,6 +124,7 @@ export const PAGE_LOADERS = {
   'ind-accounting': loadIndustry,
   'ind-ca-india': loadIndustry,
   'ind-professional-services': loadIndustry,
+  'sol-ops-seat': loadSolution,
   'sol-audit': loadSolution,
   'sol-whatsapp': loadSolution,
   'sol-cos': loadSolution,
@@ -133,6 +137,8 @@ export const PAGE_LOADERS = {
   'post-sovereignty': () => import('../components/pages/PostSovereignty'),
   'post-cos': () => import('../components/pages/PostCoS'),
   'cockpit-rule': () => import('../components/pages/CockpitRule'),
+  privacy: () => import('../components/pages/Legal'),
+  terms: () => import('../components/pages/Legal'),
   notfound: () => import('../components/pages/NotFound'),
 } satisfies Record<Exclude<Page, 'home'>, Loader>;
 
