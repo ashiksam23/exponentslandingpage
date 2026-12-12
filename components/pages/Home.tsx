@@ -1,12 +1,11 @@
 import React from 'react';
 import type { Page } from '../../types';
 import { Hero } from '../sections/Hero';
-import { Industries } from '../sections/Industries';
-import { Diagnosis } from '../sections/Diagnosis';
+import { ProofLedger } from '../sections/ProofLedger';
+import { SeatWalkthrough } from '../sections/SeatWalkthrough';
 import { UseCases } from '../sections/UseCases';
-import { SystemArchitecture } from '../sections/SystemArchitecture';
-import { Testimonials } from '../sections/Testimonials';
-import { Comparison } from '../sections/Comparison';
+import { NotAFit } from '../sections/NotAFit';
+import { Founder } from '../sections/Founder';
 import { Engagement } from '../sections/Engagement';
 import { FAQ } from '../sections/FAQ';
 
@@ -16,18 +15,18 @@ export interface HomeProps {
 }
 
 /**
- * Home page. Order: #hero (with proof strip) -> #industries -> #problem -> #solutions -> #how-it-works
- * -> #proof -> #comparison -> #engagement -> #faq. The #final-cta band and StickyCTA are global (App).
+ * Home page V2 ("The Working Paper"). Order: #hero -> #proof -> #how-it-works (alias #problem)
+ * -> #solutions (aliases #what-we-do, #industries) -> #not-a-fit (alias #comparison) -> #founder
+ * -> #engagement -> #faq. The #final-cta band and StickyCTA are global (App).
  */
 export const Home: React.FC<HomeProps> = () => (
   <>
     <Hero />
-    <Industries />
-    <Diagnosis />
+    <ProofLedger />
+    <SeatWalkthrough />
     <UseCases />
-    <SystemArchitecture />
-    <Testimonials />
-    <Comparison />
+    <NotAFit />
+    <Founder />
     <Engagement />
     <FAQ />
   </>

@@ -17,6 +17,7 @@ export interface PageComponents {
   PostCoS: C<Nav>;
   CockpitRule: C<Nav>;
   NotFound: C;
+  Legal: C<{ page: 'privacy' | 'terms' }>;
   HowWeWork: C;
   IndustryPage: C<{ page: IndustryPageKey }>;
   SolutionPage: C<{ page: SolutionPageKey }>;
@@ -37,6 +38,7 @@ export function makeRenderPage(c: PageComponents): RenderPage {
       case 'ind-ca-india':
       case 'ind-professional-services':
         return <c.IndustryPage key={page} page={page} />;
+      case 'sol-ops-seat':
       case 'sol-audit':
       case 'sol-whatsapp':
       case 'sol-cos':
@@ -56,6 +58,9 @@ export function makeRenderPage(c: PageComponents): RenderPage {
         return <c.PostCoS onNavigate={navigate} />;
       case 'cockpit-rule':
         return <c.CockpitRule onNavigate={navigate} />;
+      case 'privacy':
+      case 'terms':
+        return <c.Legal key={page} page={page} />;
       default:
         return <c.NotFound />;
     }

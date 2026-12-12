@@ -4,7 +4,7 @@ import type React from 'react';
 export type IndustryPageKey = 'ind-accounting' | 'ind-ca-india' | 'ind-professional-services';
 
 /** Solution landing pages (components/templates/SolutionPage.tsx, content/solutions/*.json). */
-export type SolutionPageKey = 'sol-audit' | 'sol-whatsapp' | 'sol-cos' | 'sol-vcfo' | 'sol-review' | 'sol-knowledge';
+export type SolutionPageKey = 'sol-ops-seat' | 'sol-audit' | 'sol-whatsapp' | 'sol-cos' | 'sol-vcfo' | 'sol-review' | 'sol-knowledge';
 
 /** Hub pages (components/templates/HubPage.tsx, content/{industries,solutions}/index.json). */
 export type HubPageKey = 'industries' | 'solutions';
@@ -23,6 +23,8 @@ export type Page =
   | 'post-sovereignty'
   | 'post-cos'
   | 'cockpit-rule'
+  | 'privacy'
+  | 'terms'
   | 'notfound';
 
 export type IconType = React.ElementType;
@@ -100,7 +102,7 @@ export const EVIDENCE_LABELS: readonly EvidenceLabel[] = ['Measured', 'Self-repo
 
 export interface ProofPoint {
   id: string;
-  useCase: 1 | 2 | 3 | 6 | 7 | 8;
+  useCase: 1 | 2 | 3 | 4 | 6 | 7 | 8;
   label: EvidenceLabel;
   /** Short headline figure, e.g. '0.26%'. Optional. */
   stat?: string;

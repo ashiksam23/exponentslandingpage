@@ -2,12 +2,12 @@
   {
     "page": "home",
     "path": "/",
-    "title": "ExponentOS: Custom AI Agents for Firms & SMEs",
-    "description": "ExponentOS designs, installs and runs AI agent systems for accounting, CA and CPA firms, other professional-services firms and SMEs in India and the US.",
+    "title": "Quickbase & Airtable Experts Who Run Your App | ExponentOS",
+    "description": "Quickbase, Airtable and Smartsheet experts who take over the app when your admin leaves. AI agents run it, your team approves, and every change is logged.",
     "ogType": "website",
     "kind": "home",
     "content": "content/faq.json",
-    "dateModified": "2026-11-29"
+    "dateModified": "2026-12-12"
   },
   {
     "page": "industries",
@@ -101,11 +101,11 @@
     "page": "solutions",
     "path": "/solutions",
     "title": "AI Agent Use Cases for Firms and SMEs | ExponentOS",
-    "description": "Six AI agent systems we install and run: audit back office, WhatsApp AI desk, AI chief of staff, virtual-CFO reporting, AI review and knowledge capture.",
+    "description": "AI agent systems we install and run: an operations seat for business apps, audit back office, WhatsApp AI desk, AI chief of staff and reporting.",
     "ogType": "website",
     "kind": "hub",
     "content": "content/solutions/index.json",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-12",
     "breadcrumb": [
       {
         "name": "Home",
@@ -113,6 +113,29 @@
       },
       {
         "name": "Solutions"
+      }
+    ]
+  },
+  {
+    "page": "sol-ops-seat",
+    "path": "/solutions/operations-seat",
+    "title": "Managed Quickbase Admin & Consultants, AI-Run | ExponentOS",
+    "description": "Quickbase admin left? We take over and run the app: a written map, logged and undoable changes, your team approving. Airtable and Smartsheet too.",
+    "ogType": "website",
+    "kind": "solution",
+    "content": "content/solutions/operations-seat.json",
+    "dateModified": "2026-12-12",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Solutions",
+        "path": "/solutions"
+      },
+      {
+        "name": "Managed Quickbase & Airtable"
       }
     ]
   },
@@ -380,6 +403,42 @@
       },
       {
         "name": "The Cockpit Rule"
+      }
+    ]
+  },
+  {
+    "page": "privacy",
+    "path": "/privacy",
+    "title": "Privacy | ExponentOS",
+    "description": "How ExponentOS handles personal data from this website and from client work: what we collect, why, where it is processed and how to reach us.",
+    "ogType": "website",
+    "kind": "page",
+    "dateModified": "2026-12-12",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Privacy"
+      }
+    ]
+  },
+  {
+    "page": "terms",
+    "path": "/terms",
+    "title": "Terms of use | ExponentOS",
+    "description": "The terms for using the ExponentOS website. Client engagements are governed by their own written agreement.",
+    "ogType": "website",
+    "kind": "page",
+    "dateModified": "2026-12-12",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Terms"
       }
     ]
   },

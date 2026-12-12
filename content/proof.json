@@ -74,6 +74,33 @@
     "caveat": "Backtest"
   },
   {
+    "id": "uc4-tasks",
+    "useCase": 4,
+    "label": "Measured",
+    "stat": "52 tasks",
+    "text": "52 documented change and investigation tasks in the first six weeks of taking over a business-critical app. Most include an undo note."
+  },
+  {
+    "id": "uc4-features",
+    "useCase": 4,
+    "label": "Measured",
+    "stat": "2 live",
+    "text": "A client profitability view and a billing split went live during the handover. Two further features passed every sandbox test on a verified copy of live and are waiting for the client's walkthrough."
+  },
+  {
+    "id": "uc4-self-catch",
+    "useCase": 4,
+    "label": "Measured",
+    "stat": "1,000 of 1,076",
+    "text": "The seat's daily self-test caught its own mistake: a live query that was silently capped at 1,000 of 1,076 rows."
+  },
+  {
+    "id": "uc4-primary-contact",
+    "useCase": 4,
+    "label": "Client-reported",
+    "text": "Partway through the handover, the client named the operator its primary contact for the app."
+  },
+  {
     "id": "uc6-annual-review",
     "useCase": 6,
     "label": "Measured",

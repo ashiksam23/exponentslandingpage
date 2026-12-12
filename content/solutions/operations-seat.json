@@ -1,0 +1,154 @@
+{
+  "page": "sol-ops-seat",
+  "kind": "solution",
+  "eyebrow": "Solutions · Managed Quickbase, Airtable & Smartsheet",
+  "h1": "Managed Quickbase administration: we take the seat when your admin leaves",
+  "definition": "Managed Quickbase administration is an ongoing takeover of the business app one person used to run. Unlike a Quickbase consultant who builds and hands back, our AI agents map the app, make each change with a log and an undo note, and check their own work. The same seat runs Airtable and Smartsheet apps.",
+  "updated": "2026-12-12",
+  "heroProofIds": [
+    "uc4-tasks",
+    "uc4-primary-contact"
+  ],
+  "atAGlance": {
+    "for": "A finance or operations leader whose Quickbase, Airtable or Smartsheet admin is leaving, overloaded or already gone, or who has become the accidental admin.",
+    "problem": "One person knows the app end to end. Changes are needed every week, the platform may have no sandbox or version history, and nobody else can safely touch it.",
+    "install": "A written map of the whole app, a guarded toolkit that saves the before-state of every change, and a seat that runs every day with a person approving what matters."
+  },
+  "sections": [
+    {
+      "id": "what-the-seat-does",
+      "heading": "What does the operations seat actually do?",
+      "body": [
+        "It does the job the departing person did: answers questions about the app, makes the changes the business asks for, investigates when numbers look wrong, and keeps the app's structure documented as it changes.",
+        "The difference is that every piece of that work is written down. Each change gets its own dated task folder with the plan, the check, the result and an undo note."
+      ],
+      "proofIds": [
+        "uc4-tasks",
+        "uc4-features"
+      ]
+    },
+    {
+      "id": "vs-consultant",
+      "heading": "How is this different from a Quickbase consultant or partner?",
+      "body": [
+        "Quickbase consultants and partners are good at projects: a new app, a rebuild, an integration. When the project ends, the running of the app comes back to you. The operations seat is the running: the weekly changes, the questions, the investigations when numbers look wrong."
+      ],
+      "table": {
+        "caption": "Ways to keep a business app running after its admin leaves",
+        "columns": [
+          "",
+          "Project consultant or partner",
+          "Hiring a new admin",
+          "Operations seat"
+        ],
+        "rows": [
+          [
+            "What you get",
+            "A build, fix or integration, then a handover",
+            "One person who learns the app over months",
+            "Day-to-day running, from the first weeks"
+          ],
+          [
+            "Who knows the app",
+            "The consultant, until the project ends",
+            "The new hire, once they have learned it",
+            "A written map of the whole app that you keep"
+          ],
+          [
+            "Each change",
+            "Delivered in the consultant's way",
+            "Depends on the person",
+            "Planned, checked, logged, with an undo note"
+          ],
+          [
+            "Key-person risk",
+            "Moves to the consultant",
+            "Comes back with the new hire",
+            "Stays low: the method and the map are written down"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "handover",
+      "heading": "How does the handover work?",
+      "ordered": true,
+      "bullets": [
+        {
+          "title": "Map the app",
+          "text": "Agents read the app's tables, fields, formulas, reports and automations and write a knowledge base of the whole system, committed to version control whenever the structure changes."
+        },
+        {
+          "title": "Capture the expert's method",
+          "text": "While the departing person is still around, we turn the way they review a change into a reviewer checklist that runs on every job.",
+          "link": {
+            "page": "sol-knowledge",
+            "label": "Expert knowledge capture"
+          }
+        },
+        {
+          "title": "Run changes with guard rails",
+          "text": "Writes through the API save the before-state and an undo file, and refuse to touch money tables or delete records they did not create. Screen changes stop at Save for a person to click."
+        },
+        {
+          "title": "Test before live",
+          "text": "Where the platform has no sandbox, changes are tested on a verified copy of live before anyone sees them."
+        },
+        {
+          "title": "Check its own work",
+          "text": "A daily self-test and the logs look for the seat's own mistakes, so problems are found by the system before they are found by your team.",
+          "proofId": "uc4-self-catch"
+        }
+      ]
+    },
+    {
+      "id": "which-apps",
+      "heading": "Which apps can you take over: Quickbase, Airtable, Smartsheet?",
+      "body": [
+        "Our first seat runs a Quickbase app that handles a company's billing and operations. Airtable bases and Smartsheet workspaces work the same way: the agents work through the app's API and screens, so we map each one during the Diagnostic before we commit to a scope.",
+        "If you are looking for an Airtable expert or a Smartsheet consultant for ongoing support rather than a one-off build, this is that service, run with a log behind every change. If the app runs on spreadsheets and scripts rather than a platform, we can usually take that over too. We will tell you plainly on the first call whether it is a fit."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Our Quickbase admin left. What do we do first?",
+      "answer": "Check who still has admin rights on the app and the account, and keep at least one person's access active. Then book a call: in 20 minutes we will tell you whether we can take the seat. If nobody with admin rights is left, Quickbase support can help re-establish account ownership, and we start once access is back."
+    },
+    {
+      "question": "What if the person has already left?",
+      "answer": "We start from the app itself: its structure, its history and whatever notes exist. It takes longer than a handover with the person still around, and the Diagnostic says how much longer before you commit."
+    },
+    {
+      "question": "Can you take over an Airtable base or Smartsheet someone else built?",
+      "answer": "Yes. The agents read the base or workspace through its API, write down how it works, and from then on every change is logged with an undo note. We confirm the scope in the Diagnostic before you commit."
+    },
+    {
+      "question": "Will the agents change things without asking?",
+      "answer": "No. Anything that matters is approved by a named person on your side. The toolkit refuses to touch money tables or delete records it did not create, saves the before-state of every change, and leaves screen changes at Save for a person to click."
+    },
+    {
+      "question": "Is this a replacement for hiring an admin?",
+      "answer": "It can be. Some companies use the seat permanently; others use it to keep the app safe until they hire, and the written knowledge base then becomes the new hire's handover."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Pricing is scoped after the Diagnostic, because it depends on the size of the app and how many changes it needs each month. Book a call: in 20 minutes we will tell you whether we can take the seat."
+    }
+  ],
+  "related": [
+    "sol-knowledge",
+    "sol-review",
+    "how-we-work",
+    "ind-professional-services"
+  ],
+  "service": {
+    "name": "Managed Quickbase, Airtable and Smartsheet administration",
+    "serviceType": "Managed Quickbase administration and no-code app support",
+    "areaServed": [
+      "IN",
+      "US"
+    ],
+    "audience": "SMEs and professional-services firms whose business app depends on one person"
+  }
+}

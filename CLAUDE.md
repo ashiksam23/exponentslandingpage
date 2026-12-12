@@ -24,10 +24,10 @@ No test runner is configured. `npm run build` and `npm run typecheck` must pass 
   the line is "Pricing is scoped after the Diagnostic. Book a call." `content/index.ts` rejects price-like copy in
   content JSON and `postbuild.mjs` fails the build if price text or an Offer price reaches any HTML.
 - **Proof lives ONLY in `content/proof.json`** (from exponentos-case-research/02-use-cases.md, use cases 1, 2, 3,
-  6, 7, 8). Pages reference proof by id; never restate a figure in copy. Every proof shows its evidence label
+  4, 6, 7, 8). Pages reference proof by id; never restate a figure in copy. Every proof shows its evidence label
   (Measured / Self-reported / Shipped / Client-reported / Pilot; definitions in `content/evidence-labels.json`).
   No client, person or organisation names, no region finer than India / United States, no client money figures.
-  FOUNDER TO CONFIRM: written client consent for the anonymised case material.
+  Client consent for the anonymised case material was confirmed by the founder on 2026-12-12.
 - **Copy lives in data**: `constants.ts` (SITE_CONFIG incl. the canonical `entity` and `how` sentences, nav,
   home section copy) and `content/*.json` (landing pages, hubs, FAQ, engagement, proof). `SITE_CONFIG.entity`
   is used word for word (hero, JSON-LD, llms.txt, footer); never paraphrase it. Items marked FOUNDER TO CONFIRM
@@ -38,8 +38,10 @@ No test runner is configured. `npm run build` and `npm run typecheck` must pass 
 
 ## Positioning (decided by the founder)
 
-ExponentOS designs, installs and runs AI agent systems inside the operations of professional-services firms
-and SMEs (India + United States), starting with accounting, CA and CPA firms. Category words are buyer words:
+Since 2026-12-12 the home page leads with the **operations seat**: when the one person who runs a business app
+(Quickbase first, then Airtable, Smartsheet and similar no-code apps) is leaving, we take over the seat
+(`/solutions/operations-seat`). Accounting, CA and CPA firms remain the deepest proof and keep their industry
+pages. First call: 20 minutes, a straight yes or no. Category words are buyer words:
 "custom AI agents", "AI agents for accounting firms", "AI automation for CA firms". "AI chief of staff" is the
 executive-office use case (`/solutions/ai-chief-of-staff`), never the headline. Use both vocabularies where they
 differ (CA firm / CPA firm; GST, TDS, Tally, Zoho Books / bookkeeping, QuickBooks, Xero). Only claim
@@ -64,7 +66,7 @@ Semantic tokens (use these, not raw hex): `bg`, `surface`, `surface-2`, `line`, 
 Legacy `brand-*` colours remain in `tailwind.config.js` but no component uses them; don't add new uses
 (safe to delete). Class names must be complete literals (compiled Tailwind purges concatenated classes).
 
-Type scale: `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-body-lg`, `text-body`, `text-small`,
+Type scale: `text-stat` (hero figure only), `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-body-lg`, `text-body`, `text-small`,
 `text-eyebrow`. Sentence case everywhere; only eyebrows are uppercase (`.eyebrow`: mono, 12px).
 Radius: every `rounded*` is 2px (override, not extend); `rounded-full` for dots/pills only.
 Widths: `max-w-content` 1200, `max-w-narrow` 768, `max-w-wide` 1400, `max-w-prose` 68ch.
@@ -84,9 +86,9 @@ Custom path router, no React Router. `Page` union lives in `types.ts`.
 - `components/ui/Link.tsx`: `<Link to hash>` renders a real `<a href>`. Use it for every internal link.
 
 Routes: `/` home · `/industries` hub · `/industries/{accounting-firms,ca-firms-india,professional-services}` ·
-`/solutions` hub · `/solutions/{audit-compliance-automation,whatsapp-ai-desk,ai-chief-of-staff,
+`/solutions` hub · `/solutions/{operations-seat,audit-compliance-automation,whatsapp-ai-desk,ai-chief-of-staff,
 virtual-cfo-reporting,independent-ai-review,expert-knowledge-capture}` · `/how-we-work` · `/blog` (+ 2 posts) ·
-`/blueprint` · `/cockpit-rule` · 404.
+`/blueprint` · `/cockpit-rule` · `/privacy` · `/terms` (components/pages/Legal) · 404.
 
 `lib/renderPage.tsx` holds the one page switch (`makeRenderPage(components)`). `App.tsx` feeds it lazy
 components; `entry-server.tsx` feeds it eager ones. `App` accepts `initialPage` / `renderPage` (server only).
@@ -153,10 +155,11 @@ components/
   pages/    Home (eager), HowWeWork, BlogPost (Blueprint, /blueprint), Blog, PostSovereignty, PostCoS,
             CockpitRule, NotFound
   templates/ IndustryPage, SolutionPage, HubPage, LandingLayout, blocks/*
-  sections/ Home order: Hero (#hero, + HeroDigest mock + 3-stat proof strip), Industries (#industries),
-            Diagnosis (#problem), UseCases (#solutions, alias #what-we-do), SystemArchitecture (#how-it-works),
-            Testimonials (#proof: proof ledger from content/proof.json + evidence legend; no quotes),
-            Comparison (#comparison, no prices), Engagement (#engagement), FAQ (#faq),
+  sections/ Home order (V2 "The Working Paper": ruled rows, not cards; red only on the CTA and one flagged
+            figure): Hero (#hero, + evidence sheet from proof.json), ProofLedger (#proof), SeatWalkthrough
+            (#how-it-works, alias #problem; illustrative run log), UseCases (#solutions, aliases #what-we-do,
+            #industries), NotAFit (#not-a-fit, alias #comparison), Founder (#founder), Engagement (#engagement),
+            FAQ (#faq),
             Footer (#final-cta band, takes currentPage to avoid self-links; footer columns Industries /
             Solutions / Company / Resources)
   ui/       Button (+ buttonClasses), CtaLink, Link, Section, Container, SectionHeader, Eyebrow,

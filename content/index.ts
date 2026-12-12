@@ -6,9 +6,8 @@
  *   at module load, so a bad file fails typecheck or `npm run build` (the SSR prerender imports this).
  *
  * proof.json is the SINGLE source of proof. Pages reference proof by id; never restate a number in copy.
- * It is written from exponentos-case-research/02-use-cases.md, use cases 1, 2, 3, 6, 7 and 8 only.
- * FOUNDER TO CONFIRM: the source notes the underlying case studies still need each client's written
- * consent before publication, even anonymised.
+ * It is written from exponentos-case-research/02-use-cases.md, use cases 1, 2, 3, 4, 6, 7 and 8.
+ * The founder confirmed client consent for the anonymised case material on 2026-12-12 (no names).
  */
 import type {
   EngagementContent,
@@ -30,6 +29,7 @@ import accountingFirms from './industries/accounting-firms.json';
 import caFirmsIndia from './industries/ca-firms-india.json';
 import professionalServices from './industries/professional-services.json';
 import industriesHub from './industries/index.json';
+import operationsSeat from './solutions/operations-seat.json';
 import auditCompliance from './solutions/audit-compliance-automation.json';
 import whatsappDesk from './solutions/whatsapp-ai-desk.json';
 import aiChiefOfStaff from './solutions/ai-chief-of-staff.json';
@@ -47,6 +47,7 @@ const LANDING_JSON = {
   'ind-accounting': accountingFirms,
   'ind-ca-india': caFirmsIndia,
   'ind-professional-services': professionalServices,
+  'sol-ops-seat': operationsSeat,
   'sol-audit': auditCompliance,
   'sol-whatsapp': whatsappDesk,
   'sol-cos': aiChiefOfStaff,
@@ -68,7 +69,7 @@ const fail = (where: string, msg: string): never => {
 };
 const isPage = (p: string): p is Page => Object.prototype.hasOwnProperty.call(PAGE_TO_PATH, p);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-const USE_CASES = [1, 2, 3, 6, 7, 8];
+const USE_CASES = [1, 2, 3, 4, 6, 7, 8];
 
 function validateProof(list: Widen<ProofPoint>[]): ProofPoint[] {
   const seen = new Set<string>();

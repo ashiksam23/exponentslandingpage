@@ -9,41 +9,13 @@
  *
  * FOUNDER TO CONFIRM before launch:
  *   - Legal entity name (previous index.html said "ExponentOS Inc."; unverified, not used)
- *   - Contact email (SITE_CONFIG.contactEmail is null until confirmed)
+ *   - Contact email hello@exponentos.com: the mailbox must exist before launch
  *   - Social profiles (SITE_CONFIG.social is empty until confirmed; no sameAs in JSON-LD)
- *   - Privacy policy and terms pages (none exist yet)
+ *   - Privacy and terms wording (components/pages/Legal.tsx, drafted 2026-12-12)
+ *   - Founder bio, photo and LinkedIn (FOUNDER below)
  */
-import {
-  BarChart3,
-  BookOpenCheck,
-  Briefcase,
-  Calculator,
-  ClipboardCheck,
-  Cpu,
-  FileSpreadsheet,
-  Inbox,
-  Landmark,
-  MessageSquare,
-  ScanSearch,
-  ShieldCheck,
-  UserCheck,
-} from 'lucide-react';
 import faqData from './content/faq.json';
-import type {
-  ArchitectureStep,
-  NavLink,
-  ComparisonKey,
-  ComparisonRow,
-  ComparisonValue,
-  FaqItem,
-  IconType,
-  LogoItem,
-  NavItem,
-  Page,
-  Pain,
-  ResourceLink,
-  Testimonial,
-} from './types';
+import type { FaqItem, LogoItem, NavItem, NavLink, Page, ResourceLink, Testimonial } from './types';
 
 export const SITE_CONFIG = {
   name: 'ExponentOS',
@@ -53,13 +25,13 @@ export const SITE_CONFIG = {
   ctaShort: 'Book a call',
   /** Canonical entity sentence. Use word for word (hero, JSON-LD, llms.txt, footer). Do not paraphrase. */
   entity:
-    'ExponentOS designs, installs and runs AI agent systems inside the operations of professional-services firms and SMEs in India and the United States, starting with accounting, CA and CPA firms.',
+    'ExponentOS designs, installs and runs AI agent systems inside the operations of SMEs and professional-services firms in India and the United States. When the one person who runs a business app such as Quickbase is leaving, we take over the seat.',
   /** Always follows `entity`. */
-  how: 'Tested engines do the numbers and AI works on top. The agents work where your team already works (WhatsApp, the inbox, your own drive), a person approves what matters, and every claim has a log behind it.',
+  how: 'Tested code does the numbers and AI works on top. The agents work where your team already works (the app itself, the inbox, WhatsApp, your own drive), a person approves what matters, and every change has a log behind it.',
   areaServed: ['India', 'United States'],
-  tagline: 'AI agent systems for professional-services firms and SMEs.',
-  reassurance: ['Diagnostic first', 'A person approves what matters', 'A log behind every claim'],
-  contactEmail: null as string | null,
+  tagline: 'We take over the business systems one person runs.',
+  reassurance: ['20-minute first call', 'A person approves what matters', 'A log and an undo note behind every change'],
+  contactEmail: 'hello@exponentos.com' as string | null,
   social: [] as { label: string; href: string }[],
 };
 
@@ -72,6 +44,7 @@ export const INDUSTRY_LINKS: NavLink[] = [
 ];
 
 export const SOLUTION_LINKS: NavLink[] = [
+  { label: 'Managed Quickbase & Airtable', page: 'sol-ops-seat', description: 'We take over the app one person runs' },
   { label: 'Audit & compliance back office', page: 'sol-audit', description: 'Every export parsed, every total tested' },
   { label: 'WhatsApp AI desk', page: 'sol-whatsapp', description: 'Team requests in, checked work out' },
   { label: 'AI chief of staff', page: 'sol-cos', description: 'Inbox and calendar, drafts in your voice' },
@@ -95,199 +68,121 @@ export const NAV_ITEMS: NavItem[] = [
   { type: 'menu', id: 'resources', label: 'Resources', items: RESOURCE_LINKS },
 ];
 
+/* ------------------------------------------------------------------------------------------------
+ * Home page V2 ("The Working Paper"): leads with the operations seat. Order:
+ * #hero -> #proof -> #how-it-works -> #solutions -> #not-a-fit -> #founder -> #engagement -> #faq -> #final-cta.
+ * Figures come only from content/proof.json (by id); never type a number into this copy.
+ * ---------------------------------------------------------------------------------------------- */
+
 export const HERO = {
-  eyebrow: 'For accounting, CA and CPA firms, professional-services firms and SMEs',
-  title: "Custom AI agents, installed and run inside your firm's operations.",
-  /** Words in the title shown in the accent colour (the one highlight on the page). */
-  highlight: 'installed and run',
-  /** The lede is SITE_CONFIG.entity + ' ' + SITE_CONFIG.how, word for word (see Hero.tsx). */
-  facts: ['Diagnostic → Build & install → Run', 'Evidence label on every claim', 'India and United States'],
-  primaryCta: 'Book a call',
-  secondaryCta: 'See how we work',
-  /** proof.json ids for the strip under the hero. */
-  proofIds: ['uc1-ledger-flags', 'uc2-replay', 'uc3-draft-share'],
-  proofCaption: 'From systems we run today. Each figure carries its evidence label.',
+  eyebrow: 'Quickbase, Airtable and Smartsheet experts',
+  title: 'The person who runs your system is leaving. We take the seat.',
+  sub: 'Managed administration for the business app your company runs on. AI agents map it, make the changes you ask for and check their own work. A person on your side approves anything that matters, and every change has a log and an undo note.',
+  primaryCta: 'Book a 20-minute call',
+  secondaryCta: 'See the evidence',
+  callNote: '20 minutes. A straight yes or no on whether we can take the seat.',
+  /** proof.json ids for the evidence sheet beside the H1. First = headline figure. */
+  sheetProofIds: ['uc4-tasks', 'uc4-self-catch', 'uc4-primary-contact'],
+  sheetTitle: 'Operations seat',
+  sheetNote: 'One business-critical app. Client anonymised.',
 };
 
-/** Home #industries ("Who we build for"). */
-export const INDUSTRIES: {
-  eyebrow: string;
-  title: string;
-  lede: string;
-  cards: { title: string; body: string; page: Page; linkLabel: string; icon: IconType }[];
-} = {
-  eyebrow: 'Industries',
-  title: 'Who we build for',
-  lede: 'We start where the work is numbers-heavy and has to be right: AI agents for accounting firms, CA firms and CPA firms. The same system then runs in other professional-services firms and SMEs.',
-  cards: [
-    {
-      title: 'Accounting & CPA firms',
-      body: 'Reconciliations, full-population ledger analysis, workpapers and month-end reporting, checked before your reviewer signs off.',
-      page: 'ind-accounting',
-      linkLabel: 'AI for accounting firms',
-      icon: Calculator,
-    },
-    {
-      title: 'CA firms in India',
-      body: 'TDS rebuilt from the general ledger, GST workbooks checked in real Excel, bank reconciliation and ledger scrutiny that tie out.',
-      page: 'ind-ca-india',
-      linkLabel: 'AI for CA firms',
-      icon: Landmark,
-    },
-    {
-      title: 'Professional-services firms',
-      body: 'Tax and advisory practices, consultancies and agencies whose teams run on WhatsApp, email and documents.',
-      page: 'ind-professional-services',
-      linkLabel: 'AI for professional services',
-      icon: Briefcase,
-    },
-    {
-      title: 'Executive office',
-      body: 'An AI chief of staff for your inbox and calendar: drafts in your voice, and nothing is sent without you.',
-      page: 'sol-cos',
-      linkLabel: 'AI chief of staff',
-      icon: Inbox,
-    },
-  ],
-};
-
-export const PROBLEM: {
-  eyebrow: string;
-  title: string;
-  lede: string;
-  pains: Pain[];
-  closer: string;
-} = {
-  eyebrow: 'The problem',
-  title: 'Your firm runs on people relaying work.',
-  lede: 'Exports get downloaded, pasted, checked and forwarded by hand. The work gets done, but it depends on who is in the office and who has time to check it.',
-  pains: [
-    {
-      title: 'Client exports in every shape',
-      body: 'Every client sends a different ledger, bank statement or register. Checking it falls to whoever has time that week.',
-      icon: FileSpreadsheet,
-    },
-    {
-      title: 'Requests arrive as voice notes',
-      body: 'Work comes in as WhatsApp voice notes, screenshots and forwarded threads, and someone has to turn each one into a task.',
-      icon: MessageSquare,
-    },
-    {
-      title: 'Inboxes and reports drift',
-      body: 'Replies wait in the inbox, and the figures in reports and dashboards slowly stop matching the books they came from.',
-      icon: Inbox,
-    },
-  ],
-  closer: "More software logins don't fix it. Someone has to install the system, check it and run it.",
-};
-
-/** Home #solutions: the six use cases, each with one labelled proof (proof.json id) and its solution page. */
-export const USE_CASES_SECTION = {
-  eyebrow: 'Solutions',
-  title: 'Six AI agent systems we install and run',
-  lede: 'Custom AI agents for business work that has to be right. Each one runs on tested engines inside your systems, and each claim below carries its evidence label.',
-  allLabel: 'All solutions',
-};
-
-export const MODULES: { id: string; title: string; job: string; proofId: string; page: Page; icon: IconType }[] = [
-  {
-    id: 'audit',
-    title: 'Audit & compliance back office',
-    job: 'Parses every client export, does every total and match in tested code, and flags only the lines a reviewer needs to see.',
-    proofId: 'uc1-ledger-flags',
-    page: 'sol-audit',
-    icon: ClipboardCheck,
-  },
-  {
-    id: 'whatsapp',
-    title: 'WhatsApp AI desk',
-    job: "Takes your team's requests on WhatsApp, runs the work on tested engines and reviews it before anything reaches a client.",
-    proofId: 'uc2-requests',
-    page: 'sol-whatsapp',
-    icon: MessageSquare,
-  },
-  {
-    id: 'chief-of-staff',
-    title: 'AI chief of staff',
-    job: "Triages the executive's inbox overnight and leaves reply drafts in their voice. Nothing is sent without them.",
-    proofId: 'uc3-draft-share',
-    page: 'sol-cos',
-    icon: Inbox,
-  },
-  {
-    id: 'vcfo',
-    title: 'Virtual-CFO & MIS reporting',
-    job: "Builds the dashboard, MIS report and CFO pack from one data set, and refuses to finish unless the figures tie to the ledger.",
-    proofId: 'uc6-annual-review',
-    page: 'sol-vcfo',
-    icon: BarChart3,
-  },
-  {
-    id: 'review',
-    title: 'Independent AI review',
-    job: 'A blind second pass on work your team already did by hand, such as a manually sorted pile of documents, set beside their results.',
-    proofId: 'uc7-cv-misses',
-    page: 'sol-review',
-    icon: ScanSearch,
-  },
-  {
-    id: 'knowledge',
-    title: 'Expert knowledge capture',
-    job: "Turns your best reviewer's method into a written skill with checklists and red flags that runs on every job.",
-    proofId: 'uc8-ledger-step',
-    page: 'sol-knowledge',
-    icon: BookOpenCheck,
-  },
-];
-
-export const ARCHITECTURE: {
-  eyebrow: string;
-  title: string;
-  lede: string;
-  steps: ArchitectureStep[];
-  outcome: string;
-  linkLabel: string;
-} = {
-  eyebrow: 'How it works',
-  title: 'Engines do the numbers. AI works on top. A person approves.',
-  lede: 'Language models are good at reading, sorting and drafting, and unreliable at arithmetic. So the figures come from tested code, and the AI works on top of it.',
-  steps: [
-    {
-      n: '01',
-      title: 'Tested engines',
-      body: 'Parsers read each export, and Python does every total, match and threshold test. The same input always gives the same answer.',
-      icon: Cpu,
-    },
-    {
-      n: '02',
-      title: 'Agents where you work',
-      body: 'The agents take requests and deliver work on WhatsApp, in the inbox and in your own drive. There is no new app for your team to learn.',
-      icon: MessageSquare,
-    },
-    {
-      n: '03',
-      title: 'Checked before you see it',
-      body: 'Verify scripts, test suites, recalculation in real Excel and an independent reviewer model check the work before a person does.',
-      icon: ShieldCheck,
-    },
-    {
-      n: '04',
-      title: 'A person approves what matters',
-      body: 'Human-in-the-loop by design: your reviewer signs off on anything that matters, and an audit trail sits behind every claim.',
-      icon: UserCheck,
-    },
-  ],
-  outcome: 'Your team keeps the judgement. The system keeps the record.',
-  linkLabel: 'See how we work',
-};
-
-/** Home #proof: the evidence ledger (proof.json ids) and the label legend. */
+/** Home #proof: a ruled ledger of labelled results, grouped. */
 export const EVIDENCE = {
   eyebrow: 'Proof',
-  title: 'Evidence, labelled',
+  title: 'Counted, not claimed.',
   lede: 'Every figure on this site says how we know it. Measured figures are counted from logs, files or the system’s own checks; the other labels say plainly when they are not.',
-  proofIds: ['uc1-tds-rebuild', 'uc1-bank-rec', 'uc2-replay', 'uc3-missed-sweep', 'uc6-ties', 'uc8-engineer-skill'],
-  footnote: 'Clients are anonymised.',
+  groups: [
+    { title: 'Operations seat', page: 'sol-ops-seat' as Page, proofIds: ['uc4-tasks', 'uc4-features', 'uc4-self-catch', 'uc4-primary-contact'] },
+    { title: 'Accounting, CA and CPA firms', page: 'sol-audit' as Page, proofIds: ['uc1-ledger-flags', 'uc1-bank-rec', 'uc6-annual-review'] },
+    { title: 'Agents where the team works', page: 'sol-whatsapp' as Page, proofIds: ['uc2-replay', 'uc3-draft-share'] },
+  ],
+  legendLabel: 'What the labels mean',
+  footnote: 'Clients are anonymised and gave their consent.',
+};
+
+/** Home #how-it-works: one handover, start to finish (illustrative run log + numbered notes). */
+export const SEAT_WALKTHROUGH = {
+  eyebrow: 'How it works',
+  title: 'One change request, from email to approval.',
+  lede: 'This is what a normal day in the seat looks like. The app is mapped once, then every change follows the same steps.',
+  steps: [
+    { n: '01', title: 'Map the app', body: 'Agents read every table, field, formula, report and automation and write it down. The map is versioned whenever the app changes.' },
+    { n: '02', title: "Keep the expert's method", body: 'Before the person leaves, the way they review a change becomes a checklist that runs on every job.' },
+    { n: '03', title: 'Change with guard rails', body: 'Every write saves the before-state and an undo file, refuses money tables and records it did not create, and is tested on a copy where the platform has no sandbox.' },
+    { n: '04', title: 'A person approves', body: 'Screen changes stop at Save for your person to click. Anything that matters waits for a named approver.' },
+  ],
+  outcome: 'Your team keeps the decisions. The seat keeps the record.',
+  linkLabel: 'How the operations seat works',
+};
+
+/** Home #solutions: an index of what we install. The seat leads; no proof here (it lives in #proof). */
+export const USE_CASES_SECTION = {
+  eyebrow: 'What we install',
+  title: 'Managed app administration first. Add the rest when you need it.',
+  lede: 'The same approach, tested code for the numbers and a person approving what matters, runs these systems too.',
+  allLabel: 'All solutions',
+  byFirmLabel: 'By firm type',
+};
+
+export const MODULES: { id: string; title: string; job: string; page: Page }[] = [
+  { id: 'ops-seat', title: 'Managed Quickbase, Airtable & Smartsheet', job: 'We take over the business app one person used to run, and run it every day.', page: 'sol-ops-seat' },
+  { id: 'knowledge', title: 'Expert knowledge capture', job: "Turns the departing expert's method into a checklist that runs on every job.", page: 'sol-knowledge' },
+  { id: 'audit', title: 'Audit & compliance back office', job: 'Parses every client export, tests every total in code and flags only what a reviewer must see.', page: 'sol-audit' },
+  { id: 'vcfo', title: 'Virtual-CFO & MIS reporting', job: 'Builds the reports from one data set and refuses to finish unless the figures tie to the ledger.', page: 'sol-vcfo' },
+  { id: 'whatsapp', title: 'WhatsApp AI desk', job: "Takes your team's requests on WhatsApp and posts checked work back.", page: 'sol-whatsapp' },
+  { id: 'chief-of-staff', title: 'AI chief of staff', job: "Triages an executive's inbox overnight and leaves drafts in their voice.", page: 'sol-cos' },
+  { id: 'review', title: 'Independent AI review', job: 'A blind second pass on work your team already did by hand.', page: 'sol-review' },
+];
+
+/** Home #not-a-fit: replaces the old comparison table. */
+export const NOT_A_FIT = {
+  eyebrow: 'Fit',
+  title: 'Not a fit if…',
+  lede: 'We would rather say no on the first call than take a seat we cannot run well.',
+  items: [
+    'You want software to run yourselves. We run the system for you; there is no new tool to learn.',
+    'Nobody on your side can approve a change. Anything that matters waits for a named person.',
+    'The app is being replaced in the next few months. Map it for the migration instead; we can help with that.',
+    'You need someone on site every day. The seat works remotely, through the app and your inbox.',
+    'You want a fixed price before anyone has looked at the app. Pricing follows the Diagnostic.',
+  ],
+};
+
+/**
+ * Home #founder. FOUNDER TO CONFIRM: bio wording, photo (FOUNDER.photo is null until a real photo is
+ * added to public/assets/), LinkedIn URL (null hides the link).
+ */
+export const FOUNDER = {
+  eyebrow: 'Who runs it',
+  name: 'Ashik Thomas',
+  role: 'Founder, ExponentOS',
+  bio: [
+    'I build and run AI agent systems inside client operations in India and the United States: an operations seat for a US company’s business-critical app, an audit engine for a CA firm, a WhatsApp desk for a team and an inbox chief of staff for an executive.',
+    'When you book a call, you talk to me, and I am the person accountable for the seat.',
+  ],
+  photo: null as { src: string; width: number; height: number } | null,
+  linkedin: null as string | null,
+  initials: 'AT',
+};
+
+/**
+ * Home #faq copy. Items live in content/faq.json (also the FAQPage JSON-LD).
+ * FOUNDER TO CONFIRM: the data-safety answer is deliberately conservative. Add hosting, model-provider or
+ * DPA terms only once they are confirmed.
+ */
+export const FAQ = {
+  eyebrow: 'FAQ',
+  title: 'Questions people ask before they book.',
+  aside: 'Something not covered here? Ask it on the call. We will tell you plainly whether we can take the seat.',
+};
+
+/** Also consumed by scripts/postbuild.mjs for FAQPage JSON-LD. Edit content/faq.json. */
+export const FAQ_ITEMS: FaqItem[] = faqData;
+
+export const FOOTER = {
+  title: 'Start with one seat.',
+  lede: 'A 20-minute call tells you whether we can take it. A paid Diagnostic then maps the app and scopes the work. Pricing is set after it.',
 };
 
 /**
@@ -296,66 +191,6 @@ export const EVIDENCE = {
  */
 export const TESTIMONIALS: Testimonial[] = [];
 export const LOGOS: LogoItem[] = [];
-
-const row = (label: string, ...v: [ComparisonValue, ComparisonValue, ComparisonValue, ComparisonValue]): ComparisonRow => ({
-  label,
-  values: { exponentOS: v[0], newHire: v[1], softwareTool: v[2], diyChatbot: v[3] },
-});
-
-/**
- * Home #comparison. No prices. "Partly" is used where it depends on the tool or the person:
- * a hire works in your channels and learns from feedback, but checks by hand and keeps no log;
- * software can validate and log inside its own app; DIY ChatGPT keeps chat history and custom
- * instructions, but nothing checks its arithmetic and nobody runs it for you.
- */
-export const COMPARISON: {
-  eyebrow: string;
-  title: string;
-  lede: string;
-  columns: { key: ComparisonKey; label: string }[];
-  rows: ComparisonRow[];
-  footnote: string;
-} = {
-  eyebrow: 'Compare',
-  title: 'An installed AI system vs the usual options',
-  lede: 'How a system we install and run compares with hiring another person, buying a software subscription or building it yourself on ChatGPT.',
-  columns: [
-    { key: 'exponentOS', label: 'ExponentOS system' },
-    { key: 'newHire', label: 'New hire' },
-    { key: 'softwareTool', label: 'Software subscription' },
-    { key: 'diyChatbot', label: 'DIY ChatGPT' },
-  ],
-  rows: [
-    row('Works inside your existing channels and drive', 'yes', 'yes', 'partial', 'partial'),
-    row('Deterministic checks on every figure', 'yes', 'no', 'partial', 'no'),
-    row('Independent review before work reaches a client', 'yes', 'partial', 'no', 'no'),
-    row('Log behind every output', 'yes', 'no', 'partial', 'partial'),
-    row("Learns your reviewers' corrections as rules", 'yes', 'partial', 'no', 'partial'),
-    row('Someone accountable for running it monthly', 'yes', 'yes', 'no', 'no'),
-    row('Nothing new for your team to manage', 'yes', 'no', 'no', 'no'),
-  ],
-  footnote: '"Partly" means it depends on the person or the product: a careful hire can have their work reviewed, and some software validates and logs inside its own app.',
-};
-
-/**
- * Home #faq copy. Items live in content/faq.json (also the FAQPage JSON-LD).
- * FOUNDER TO CONFIRM: the data-safety answer is deliberately conservative (engines in the firm's own
- * drive, logged actions, approval before anything reaches a client). Add hosting, model-provider or
- * DPA terms only once they are confirmed.
- */
-export const FAQ = {
-  eyebrow: 'FAQ',
-  title: 'Questions firms ask before they book.',
-  aside: 'Something not covered here? Ask it on a call. We will tell you plainly whether your workflow is a fit.',
-};
-
-/** Also consumed by scripts/postbuild.mjs for FAQPage JSON-LD. Edit content/faq.json. */
-export const FAQ_ITEMS: FaqItem[] = faqData;
-
-export const FOOTER = {
-  title: 'Put your first workflow on an engine.',
-  lede: 'A paid Diagnostic maps your workflows and scopes the build. Pricing is set after it.',
-};
 
 /**
  * Blog cover images (converted from the PNG originals with sips, JPEG quality 78).

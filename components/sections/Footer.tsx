@@ -41,20 +41,18 @@ export const Footer: React.FC<{ currentPage?: Page }> = ({ currentPage }) => (
     <section
       id="final-cta"
       aria-labelledby="final-cta-title"
-      className="relative isolate overflow-hidden border-t border-line py-24 md:py-32"
+      className="border-t border-line py-24 md:py-32"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
-      />
       <Reveal className="mx-auto w-full max-w-narrow px-6 text-center">
         <Eyebrow>Get started</Eyebrow>
-        <h2 id="final-cta-title" className="mt-4 text-balance text-h1 text-fg">
+        <h2 id="final-cta-title" className="mt-4 text-balance text-h2 text-fg">
           {FOOTER.title}
         </h2>
         <p className="mx-auto mt-5 max-w-[56ch] text-body-lg text-muted">{FOOTER.lede}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <CtaLink source="footer" size="lg" />
+          <CtaLink source="footer" size="lg">
+            Book a 20-minute call
+          </CtaLink>
           {currentPage !== 'how-we-work' && (
             <Link to="how-we-work" className={buttonClasses({ variant: 'outline', size: 'lg' })}>
               How we work
@@ -125,8 +123,16 @@ export const Footer: React.FC<{ currentPage?: Page }> = ({ currentPage }) => (
 
     {/* (c) Bottom bar */}
     <div className="border-t border-line py-6">
-      <div className="mx-auto w-full max-w-wide px-6 text-xs text-subtle">
-        © {new Date().getFullYear()} ExponentOS. All rights reserved.
+      <div className="mx-auto flex w-full max-w-wide flex-wrap items-center justify-between gap-3 px-6 text-xs text-subtle">
+        <span>© {new Date().getFullYear()} ExponentOS. All rights reserved.</span>
+        <span className="flex gap-5">
+          <Link to="privacy" className="hover:text-fg">
+            Privacy
+          </Link>
+          <Link to="terms" className="hover:text-fg">
+            Terms
+          </Link>
+        </span>
       </div>
     </div>
   </footer>
