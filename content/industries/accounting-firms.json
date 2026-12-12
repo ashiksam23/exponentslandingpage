@@ -5,7 +5,7 @@
   "h1": "AI agents for accounting and CPA firms that check their own work",
   "definition": "ExponentOS installs and runs AI agents for accounting firms and CPA firms. Tested engines parse client exports, run reconciliations and ledger analysis, and prepare workpapers and month-end reports. An independent reviewer model checks the output, your reviewer signs off, and every figure has a log behind it.",
   "lede": "For CPA firms, audit firms and bookkeeping practices running tax prep, client accounting services (CAS) and fractional-CFO work. We install the system, run it every month, and your team keeps the judgement.",
-  "updated": "2026-11-29",
+  "updated": "2026-12-12",
   "heroProofIds": [
     "uc1-ledger-flags",
     "uc1-bank-rec",
@@ -164,6 +164,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "Where should an accounting firm start with AI?",
+      "answer": "With one workflow that is repetitive, rule-based and already reviewed, such as bank reconciliations or ledger analysis. Good AI for accounting firms prepares and checks that work with code your team can test, then hands it to your reviewer. Once the first workflow runs reliably, the next one builds on the same engines."
+    },
     {
       "question": "What workflows can AI automate in a CPA firm?",
       "answer": "AI can take on the checkable, repetitive work: bank and account reconciliations, full-population ledger analysis, workpaper preparation and checks, month-end and management reporting, and routing team requests. It works best where the rules are clear and a reviewer already checks the output. Judgement, client advice and sign-off stay with your staff."
