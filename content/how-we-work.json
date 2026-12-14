@@ -5,7 +5,7 @@
   "h1": "How we work: Diagnostic, Build & install, Run",
   "definition": "ExponentOS delivers AI implementation services in three stages: a paid Diagnostic of your workflows, then we build and install the agents and engines inside your systems, then we run them for you every month. Pricing is scoped after the Diagnostic.",
   "lede": "The Diagnostic is an AI workflow audit and readiness assessment in one. Build & install is where our AI agent development services sit. Run means managed AI agents, looked after every month by the people who built them.",
-  "updated": "2026-11-29",
+  "updated": "2026-12-14",
   "sections": [
     {
       "id": "stages-summary",
@@ -104,7 +104,8 @@
       "bullets": [
         {
           "title": "We stay and run it",
-          "text": "The Run stage is part of the engagement: we monitor the system every month, fix what breaks and improve it as your work changes."
+          "text": "The Run stage is part of the engagement: we monitor the system every month, fix what breaks and improve it as your work changes. The same model runs a Quickbase, Airtable or Smartsheet app when the person who built it leaves.",
+          "link": { "page": "sol-ops-seat", "label": "Managed Quickbase administration" }
         },
         {
           "title": "Checks come before outputs",
@@ -147,7 +148,7 @@
       "answer": "The Diagnostic is paid, and its fee depends on how many workflows and people are involved. We scope it with you on the first call, before you commit to anything."
     }
   ],
-  "related": ["industries", "solutions", "ind-accounting", "ind-ca-india", "sol-audit", "sol-whatsapp"],
+  "related": ["sol-ops-seat", "industries", "solutions", "ind-accounting", "ind-ca-india", "sol-audit", "sol-whatsapp"],
   "cta": {
     "title": "Start with the Diagnostic",
     "body": "A paid audit of your workflows that ends with a workflow map, a recommended first workflow and a scoped quote."
