@@ -4,7 +4,7 @@
   "eyebrow": "Solutions · Independent AI review",
   "h1": "An independent AI review of the work your team already does",
   "definition": "Independent AI review is a second, blind pass over a process your people already run. Several agents re-score the work against your own rubric or rules, the results are set side by side with your team's, and every check is built so it does not share the assumptions of whoever designed the process. People resolve the differences.",
-  "updated": "2026-11-29",
+  "updated": "2026-12-14",
   "heroProofIds": [
     "uc7-cv-misses"
   ],
@@ -101,6 +101,7 @@
     }
   ],
   "related": [
+    "sol-ops-seat",
     "sol-audit",
     "sol-knowledge",
     "ind-accounting",
