@@ -9,18 +9,25 @@ import { Link } from '../ui/Link';
  */
 type LegalPage = 'privacy' | 'terms';
 
-const UPDATED = '12 December 2026';
+const UPDATED = '14 December 2026';
 
 const COPY: Record<LegalPage, { title: string; intro: string; sections: { heading: string; body: string[] }[] }> = {
   privacy: {
     title: 'Privacy',
-    intro: 'This page explains what personal data ExponentOS handles through this website and in client work, and why.',
+    intro: 'This page explains what personal data ExponentOS handles through this website, on WhatsApp and in client work, and why.',
     sections: [
       {
         heading: 'This website',
         body: [
           'The site is hosted on Vercel. We count page views and button clicks with Vercel Analytics and our own counter on Cloudflare. Neither uses cookies, stores your IP address or builds a profile of you; the counter keeps only the page, the button, the referring website and your country.',
           'When you book a call, the booking is handled by Google Calendar, and Google receives the details you enter there. When you email us, we keep the email to reply and to follow up on the conversation.',
+        ],
+      },
+      {
+        heading: 'WhatsApp',
+        body: [
+          'When you message our WhatsApp business number, Meta delivers your message, your phone number and your WhatsApp profile name to us through the WhatsApp Business Platform. We keep them in our own Cloudflare account to reply to you and to follow up on the conversation, and we use them for nothing else.',
+          'We only start a WhatsApp conversation with people who have given us their number for that purpose. You can ask us to stop messaging you, or to delete your messages, at any time.',
         ],
       },
       {
