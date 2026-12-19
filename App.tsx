@@ -23,6 +23,7 @@ const lazyRenderPage = makeRenderPage({
   Legal: lazy(() => PAGE_LOADERS.privacy().then((m) => ({ default: m.Legal }))),
   HowWeWork: lazy(() => PAGE_LOADERS['how-we-work']().then((m) => ({ default: m.HowWeWork }))),
   Customers: lazy(() => PAGE_LOADERS.customers().then((m) => ({ default: m.Customers }))),
+  Article: lazy(() => import('./components/pages/Article').then((m) => ({ default: m.Article }))),
   IndustryPage: lazy(() => PAGE_LOADERS['ind-accounting']().then((m) => ({ default: m.IndustryPage }))),
   SolutionPage: lazy(() => PAGE_LOADERS['sol-audit']().then((m) => ({ default: m.SolutionPage }))),
   HubPage: lazy(() => PAGE_LOADERS.industries().then((m) => ({ default: m.HubPage }))),

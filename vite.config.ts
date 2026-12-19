@@ -8,6 +8,12 @@ export default defineConfig(({ isSsrBuild }) => ({
     host: '0.0.0.0',
   },
   plugins: [react()],
+  // Scheduled articles: content/articles/*.md dated after the build date are left out of the live site.
+  // Vercel previews show them so they can be reviewed before their date.
+  define: {
+    __BUILD_DATE__: JSON.stringify(process.env.BUILD_DATE ?? new Date().toISOString().slice(0, 10)),
+    __SHOW_SCHEDULED__: JSON.stringify(process.env.VERCEL_ENV === 'preview' || process.env.SHOW_SCHEDULED === '1'),
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),

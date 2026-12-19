@@ -1,3 +1,4 @@
+import { LIVE_ARTICLES } from '../../content/articles';
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { Page } from '../../types';
@@ -112,6 +113,35 @@ export const Blog: React.FC<BlogProps> = () => {
       />
 
       <div className="mx-auto w-full max-w-content px-6 py-16 md:py-24">
+        {/* Markdown articles (content/articles), newest first; scheduled ones appear on their date */}
+        {LIVE_ARTICLES.length > 0 && (
+          <section aria-labelledby="blog-handover" className="mb-20">
+            <h2 id="blog-handover" className="text-h3 text-fg">
+              App handover guides
+            </h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-2">
+              {LIVE_ARTICLES.map((a, i) => (
+                <Reveal as="li" key={a.page} delay={revealDelay(i)}>
+                  <Link
+                    to={a.page}
+                    className="group flex h-full flex-col rounded border border-line bg-surface p-6 transition-colors duration-base ease-premium hover:border-line-strong md:p-8"
+                  >
+                    <p className="eyebrow">{a.eyebrow}</p>
+                    <h3 className="mt-4 text-h3 text-fg">{a.title}</h3>
+                    <p className="mt-3 text-body text-muted">{a.description}</p>
+                    <p className="mt-4 text-small text-subtle">
+                      <time dateTime={a.datePublished}>{a.datePublished}</time> · {a.readTime}
+                    </p>
+                    <div className="mt-auto">
+                      <ReadMore label="Read the guide" />
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Featured */}
         <Reveal>
           <Link

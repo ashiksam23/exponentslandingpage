@@ -12,7 +12,11 @@
  * they share the IndustryPage / SolutionPage / HubPage template chunks.
  */
 import { useEffect, useState } from 'react';
-import type { Page } from '../types';
+import type { ArticlePageKey, Page } from '../types';
+import { ARTICLE_SLUGS } from '../content/articles/slugs';
+
+const ARTICLE_PATHS = Object.fromEntries(ARTICLE_SLUGS.map((s) => [`art-${s}`, `/blog/${s}`])) as Record<ArticlePageKey, string>;
+export const isArticlePage = (p: string): p is ArticlePageKey => p.startsWith('art-');
 
 export const NAVIGATE_EVENT = 'exponent:navigate';
 
@@ -32,6 +36,7 @@ export const PAGE_TO_PATH: Record<Page, string> = {
   'sol-knowledge': '/solutions/expert-knowledge-capture',
   'how-we-work': '/how-we-work',
   customers: '/customer-stories',
+  ...ARTICLE_PATHS,
   blueprint: '/blueprint',
   blog: '/blog',
   'post-sovereignty': '/blog/operational-sovereignty',
@@ -118,6 +123,7 @@ type Loader = () => Promise<unknown>;
 const loadIndustry = () => import('../components/templates/IndustryPage');
 const loadSolution = () => import('../components/templates/SolutionPage');
 const loadHub = () => import('../components/templates/HubPage');
+const loadArticle = () => import('../components/pages/Article');
 
 export const PAGE_LOADERS = {
   industries: loadHub,
@@ -134,6 +140,7 @@ export const PAGE_LOADERS = {
   'sol-knowledge': loadSolution,
   'how-we-work': () => import('../components/pages/HowWeWork'),
   customers: () => import('../components/pages/Customers'),
+  ...(Object.fromEntries(ARTICLE_SLUGS.map((s) => [`art-${s}`, loadArticle])) as Record<ArticlePageKey, Loader>),
   blueprint: () => import('../components/pages/BlogPost'),
   blog: () => import('../components/pages/Blog'),
   'post-sovereignty': () => import('../components/pages/PostSovereignty'),
