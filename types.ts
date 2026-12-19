@@ -12,6 +12,11 @@ export type HubPageKey = 'industries' | 'solutions';
 /** Every page whose copy lives in a LandingContent JSON file. */
 export type LandingPageKey = IndustryPageKey | SolutionPageKey | 'how-we-work';
 
+import type { ArticleSlug } from './content/articles/slugs';
+
+/** One page per Markdown article in content/articles (path /blog/<slug>). */
+export type ArticlePageKey = `art-${ArticleSlug}`;
+
 export type Page =
   | 'home'
   | HubPageKey
@@ -19,6 +24,7 @@ export type Page =
   | SolutionPageKey
   | 'how-we-work'
   | 'customers'
+  | ArticlePageKey
   | 'blueprint'
   | 'blog'
   | 'post-sovereignty'

@@ -3,8 +3,8 @@
  * (entry-server.tsx: eager components, because renderToString cannot resolve React.lazy).
  */
 import React from 'react';
-import type { HubPageKey, IndustryPageKey, Page, SolutionPageKey } from '../types';
-import { navigate } from './router';
+import type { ArticlePageKey, HubPageKey, IndustryPageKey, Page, SolutionPageKey } from '../types';
+import { isArticlePage, navigate } from './router';
 
 type Nav = { onNavigate?: typeof navigate };
 type C<P = object> = React.ComponentType<P>;
@@ -20,6 +20,7 @@ export interface PageComponents {
   Legal: C<{ page: 'privacy' | 'terms' }>;
   HowWeWork: C;
   Customers: C;
+  Article: C<{ page: ArticlePageKey }>;
   IndustryPage: C<{ page: IndustryPageKey }>;
   SolutionPage: C<{ page: SolutionPageKey }>;
   HubPage: C<{ page: HubPageKey }>;
@@ -65,6 +66,7 @@ export function makeRenderPage(c: PageComponents): RenderPage {
       case 'terms':
         return <c.Legal key={page} page={page} />;
       default:
+        if (isArticlePage(page)) return <c.Article key={page} page={page} />;
         return <c.NotFound />;
     }
   };

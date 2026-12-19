@@ -22,6 +22,8 @@ import { CockpitRule } from './components/pages/CockpitRule';
 import { NotFound } from './components/pages/NotFound';
 import { HowWeWork } from './components/pages/HowWeWork';
 import { Customers } from './components/pages/Customers';
+import { Article } from './components/pages/Article';
+import { ARTICLE_FAQ_TEXT } from './content/articles';
 import { Legal } from './components/pages/Legal';
 import { IndustryPage } from './components/templates/IndustryPage';
 import { SolutionPage } from './components/templates/SolutionPage';
@@ -38,6 +40,7 @@ const eagerRenderPage = makeRenderPage({
   Legal,
   HowWeWork,
   Customers,
+  Article,
   IndustryPage,
   SolutionPage,
   HubPage,
@@ -68,7 +71,8 @@ const toText = (node: React.ReactNode): string =>
         .trim();
 
 /** FAQs shown on article pages (inline in their TSX), as plain text for FAQPage JSON-LD and llms-full.txt. */
-export const ARTICLE_FAQS: Record<string, { question: string; answer: string }[]> = Object.fromEntries(
+export const ARTICLE_FAQS: Record<string, { question: string; answer: string }[]> = {
+  ...Object.fromEntries(
   (
     [
       ['blueprint', BLUEPRINT_FAQ],
@@ -76,8 +80,11 @@ export const ARTICLE_FAQS: Record<string, { question: string; answer: string }[]
       ['post-cos', COS_FAQ],
     ] as [string, { q: string; a: React.ReactNode }[]][]
   ).map(([page, items]) => [page, items.map((i) => ({ question: i.q, answer: toText(i.a) }))])
-);
+  ),
+  ...ARTICLE_FAQ_TEXT,
+};
 
 export { CONTENT_BY_PAGE, HUBS, PROOF, PROOF_BY_ID, ENGAGEMENT } from './content';
 export { FAQ_ITEMS, SITE_CONFIG, INDUSTRY_LINKS, SOLUTION_LINKS, RESOURCE_LINKS } from './constants';
 export { PAGE_TO_PATH } from './lib/router';
+export { ARTICLE_ROUTES } from './content/articles';

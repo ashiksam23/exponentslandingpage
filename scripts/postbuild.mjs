@@ -56,11 +56,14 @@ if (!template.includes(ROOT_EMPTY)) fail(`${ROOT_EMPTY} missing in dist/index.ht
 
 if (!existsSync(ssrEntry)) fail('dist-ssr/entry-server.js not found. Run vite build --ssr entry-server.tsx --outDir dist-ssr.');
 const ssr = await import(pathToFileURL(ssrEntry).href);
-const { render, PROOF_BY_ID, ENGAGEMENT, FAQ_ITEMS, ARTICLE_FAQS, SITE_CONFIG, PAGE_TO_PATH } = ssr;
+const { render, PROOF_BY_ID, ENGAGEMENT, FAQ_ITEMS, ARTICLE_FAQS, SITE_CONFIG, PAGE_TO_PATH, ARTICLE_ROUTES } = ssr;
 const { INDUSTRY_LINKS, SOLUTION_LINKS, RESOURCE_LINKS } = ssr;
 
-const routes = JSON.parse(readFileSync(resolve(root, 'seo/routes.json'), 'utf8'));
-const routeByPage = Object.fromEntries(routes.map((r) => [r.page, r]));
+// Markdown articles (content/articles) add their own routes; scheduled ones get no HTML and stay out of every index.
+const allRoutes = [...JSON.parse(readFileSync(resolve(root, 'seo/routes.json'), 'utf8')), ...ARTICLE_ROUTES];
+const routes = allRoutes.filter((r) => !r.scheduled);
+const scheduledRoutes = allRoutes.filter((r) => r.scheduled);
+const routeByPage = Object.fromEntries(allRoutes.map((r) => [r.page, r]));
 const isIndexable = (r) => r.page !== 'notfound';
 
 /* ------------------------------------------------------------------ validation */
@@ -486,4 +489,5 @@ writeFileSync(resolve(dist, 'llms.txt'), llms);
 writeFileSync(resolve(dist, 'llms-full.txt'), llmsFull);
 written.push('dist/llms.txt', 'dist/llms-full.txt');
 
+if (scheduledRoutes.length) written.push(...scheduledRoutes.map((r) => `(scheduled, not written) ${r.path}  ${r.datePublished}`));
 console.log('[postbuild] wrote:\n  ' + written.join('\n  '));
