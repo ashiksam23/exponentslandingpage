@@ -278,6 +278,24 @@
     ]
   },
   {
+    "page": "customers",
+    "path": "/customers",
+    "title": "Customer Stories: AI Systems We Run | ExponentOS",
+    "description": "Anonymised stories of systems ExponentOS took over and runs: a Quickbase app after its engineer left, CA firm audit engines, a WhatsApp desk and more.",
+    "ogType": "website",
+    "kind": "page",
+    "dateModified": "2026-12-19",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Customer stories"
+      }
+    ]
+  },
+  {
     "page": "how-we-work",
     "path": "/how-we-work",
     "title": "AI Implementation: Diagnostic, Build, Run | ExponentOS",

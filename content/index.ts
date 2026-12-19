@@ -10,6 +10,7 @@
  * The founder confirmed client consent for the anonymised case material on 2026-12-12 (no names).
  */
 import type {
+  CustomersContent,
   EngagementContent,
   EvidenceLabel,
   HubContent,
@@ -25,6 +26,7 @@ import { PAGE_TO_PATH } from '../lib/router';
 
 import proofJson from './proof.json';
 import engagementJson from './engagement.json';
+import customersJson from './customers.json';
 import accountingFirms from './industries/accounting-firms.json';
 import caFirmsIndia from './industries/ca-firms-india.json';
 import professionalServices from './industries/professional-services.json';
@@ -181,3 +183,25 @@ export function proofIdsFor(c: LandingContent): string[] {
   }
   return out;
 }
+
+/** /customers. Proof by id only: the story copy itself may not contain digits (no restated figures). */
+function validateCustomers(c: Widen<CustomersContent>): CustomersContent {
+  const where = 'customers.json';
+  if (c.page !== 'customers') fail(where, 'page must be "customers"');
+  if (!ISO_DATE.test(c.updated)) fail(where, 'updated must be YYYY-MM-DD');
+  const ids = new Set<string>();
+  for (const s of c.stories) {
+    const w = `${where} #${s.id}`;
+    if (ids.has(s.id)) fail(w, 'duplicate story id');
+    ids.add(s.id);
+    if (s.region !== 'IN' && s.region !== 'US') fail(w, 'region must be IN|US');
+    checkProofIds(w, [s.headlineProofId, ...s.proofIds]);
+    checkPage(w, s.solution);
+    const copy = [s.title, s.client, s.system, ...s.situation, ...s.whatWeDid].join(' ');
+    if (/\d/.test(copy)) fail(w, 'story copy contains a digit: reference figures from proof.json by id');
+  }
+  checkCopy(where, c);
+  return c as CustomersContent;
+}
+
+export const CUSTOMERS: CustomersContent = validateCustomers(customersJson satisfies Widen<CustomersContent>);

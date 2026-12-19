@@ -64,6 +64,7 @@ export const RESOURCE_LINKS: ResourceLink[] = [
 export const NAV_ITEMS: NavItem[] = [
   { type: 'menu', id: 'industries', label: 'Industries', items: INDUSTRY_LINKS },
   { type: 'menu', id: 'solutions', label: 'Solutions', items: SOLUTION_LINKS },
+  { type: 'page', label: 'Customers', page: 'customers' },
   { type: 'page', label: 'How we work', page: 'how-we-work' },
   { type: 'menu', id: 'resources', label: 'Resources', items: RESOURCE_LINKS },
 ];

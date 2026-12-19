@@ -31,6 +31,7 @@ export const PAGE_TO_PATH: Record<Page, string> = {
   'sol-review': '/solutions/independent-ai-review',
   'sol-knowledge': '/solutions/expert-knowledge-capture',
   'how-we-work': '/how-we-work',
+  customers: '/customers',
   blueprint: '/blueprint',
   blog: '/blog',
   'post-sovereignty': '/blog/operational-sovereignty',
@@ -41,13 +42,13 @@ export const PAGE_TO_PATH: Record<Page, string> = {
   notfound: '/404',
 };
 
-/** path -> Page. /playbooks and /case-studies are 301'd to /solutions by vercel.json. */
+/** path -> Page. vercel.json 301s /playbooks to /solutions and /case-studies to /customers. */
 export const ROUTES: Record<string, Page> = {
   ...Object.fromEntries(
     (Object.entries(PAGE_TO_PATH) as [Page, string][]).filter(([p]) => p !== 'notfound').map(([p, path]) => [path, p])
   ),
   '/playbooks': 'solutions',
-  '/case-studies': 'solutions',
+  '/case-studies': 'customers',
 };
 
 export function getPageFromPath(pathname: string): Page {
@@ -132,6 +133,7 @@ export const PAGE_LOADERS = {
   'sol-review': loadSolution,
   'sol-knowledge': loadSolution,
   'how-we-work': () => import('../components/pages/HowWeWork'),
+  customers: () => import('../components/pages/Customers'),
   blueprint: () => import('../components/pages/BlogPost'),
   blog: () => import('../components/pages/Blog'),
   'post-sovereignty': () => import('../components/pages/PostSovereignty'),
