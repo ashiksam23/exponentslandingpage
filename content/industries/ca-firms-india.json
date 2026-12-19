@@ -37,9 +37,9 @@
       "id": "gstr-2b-reconciliation",
       "heading": "GST and GSTR-2B reconciliation",
       "body": [
-        "A GSTR-2B reconciliation is built like our other engines: code matches the purchase register from TallyPrime or Zoho Books against GSTR-2B and lists the invoices that are missing, mismatched or put input tax credit (ITC) at risk, so your team reviews the exceptions instead of every line. Whether it is your first workflow is decided in the Diagnostic.",
+        "A GSTR-2B reconciliation is built like our other engines: code matches the purchase register from TallyPrime or Zoho Books against GSTR-2B and lists the invoices that are missing, mismatched or put input tax credit (ITC) at risk, so your team reviews the exceptions instead of every line. Whether it is your first workflow is decided after the free check.",
         "Every GST workbook is recalculated in real Excel before review, because a workbook can pass every automated check and still be wrong.",
-        "Drafting replies to GST notices is a bespoke build we can scope in the Diagnostic."
+        "Drafting replies to GST notices is a bespoke build we can scope in a written proposal."
       ],
       "proofIds": ["uc1-excel-gate"]
     },
@@ -107,7 +107,7 @@
       "body": [
         "Under the ICAI Code of Ethics your firm owes its clients confidentiality, and under the Digital Personal Data Protection Act, 2023 it has obligations for the personal data it processes. An AI system has to fit inside those duties.",
         "The engines are built in your firm's own drive. We don't sign or file anything: the CA reviews and approves every working before it goes to a client or a portal.",
-        "Which systems the agents can reach, what is stored and for how long are scoped with you in the Diagnostic, before any client file is touched. We make no compliance claim on your behalf; the duties stay with your firm, and the system is built so you can meet them."
+        "Which systems the agents can reach, what is stored and for how long are agreed with you in writing, before any client file is touched. We make no compliance claim on your behalf; the duties stay with your firm, and the system is built so you can meet them."
       ]
     },
     {
@@ -147,7 +147,7 @@
   "faq": [
     {
       "question": "Which AI tools are best for CA firms in India?",
-      "answer": "It depends on whether you want a tool or a system. A tool gives your team another login and leaves the setup, checking and upkeep to you; an installed system is built around your clients' exports, checked before review and run for you every month. If a tool already covers a workflow well, the Diagnostic will say so."
+      "answer": "It depends on whether you want a tool or a system. A tool gives your team another login and leaves the setup, checking and upkeep to you; an installed system is built around your clients' exports, checked before review and run for you every month. If a tool already covers a workflow well, the free check will say so."
     },
     {
       "question": "Can AI do GSTR-2B reconciliation with the purchase register in TallyPrime?",
@@ -167,7 +167,7 @@
     },
     {
       "question": "Is client data safe under ICAI confidentiality rules and the DPDP Act?",
-      "answer": "Those duties stay with your firm, so the system is built to fit them: engines in your own drive, agents limited to the systems you agree to, and nothing signed or filed by us. Data handling is scoped with you in the Diagnostic. We make no compliance claim on your behalf."
+      "answer": "Those duties stay with your firm, so the system is built to fit them: engines in your own drive, agents limited to the systems you agree to, and nothing signed or filed by us. Data handling is agreed with you in writing. We make no compliance claim on your behalf."
     },
     {
       "question": "Will AI replace chartered accountants?",
@@ -179,7 +179,7 @@
     },
     {
       "question": "What does it cost?",
-      "answer": "It is scoped after the Diagnostic, a paid audit of your firm's workflows. The price depends on how many workflows you start with, the systems they touch and how much monthly running they need. Book a call to start."
+      "answer": "It is set in a written proposal after a free first check. The price depends on how many workflows you start with, the systems they touch and how much monthly running they need. Book a call to start."
     }
   ],
   "related": [

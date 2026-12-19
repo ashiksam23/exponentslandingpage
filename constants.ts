@@ -4,8 +4,8 @@
  *
  * HARD RULE: never invent customers, logos, testimonials, metrics, funding, team or press.
  *
- * NO PRICES ANYWHERE. The engagement model (content/engagement.json) is Diagnostic -> Build & install
- * -> Run, and pricing is scoped after the Diagnostic. Proof lives only in content/proof.json.
+ * NO PRICES ANYWHERE. The engagement model (content/engagement.json) is Free check -> Map & install
+ * -> Run, and pricing is in a written proposal after the free check. Proof lives only in content/proof.json.
  *
  * FOUNDER TO CONFIRM before launch:
  *   - Legal entity name (previous index.html said "ExponentOS Inc."; unverified, not used)
@@ -64,6 +64,7 @@ export const RESOURCE_LINKS: ResourceLink[] = [
 export const NAV_ITEMS: NavItem[] = [
   { type: 'menu', id: 'industries', label: 'Industries', items: INDUSTRY_LINKS },
   { type: 'menu', id: 'solutions', label: 'Solutions', items: SOLUTION_LINKS },
+  { type: 'page', label: 'Customers', page: 'customers' },
   { type: 'page', label: 'How we work', page: 'how-we-work' },
   { type: 'menu', id: 'resources', label: 'Resources', items: RESOURCE_LINKS },
 ];
@@ -93,7 +94,7 @@ export const EVIDENCE = {
   title: 'Counted, not claimed.',
   lede: 'Every figure on this site says how we know it. Measured figures are counted from logs, files or the system’s own checks; the other labels say plainly when they are not.',
   groups: [
-    { title: 'Operations seat', page: 'sol-ops-seat' as Page, proofIds: ['uc4-tasks', 'uc4-features', 'uc4-self-catch', 'uc4-primary-contact'] },
+    { title: 'Operations seat', page: 'sol-ops-seat' as Page, proofIds: ['uc4-features', 'uc8-engineer-skill'] },
     { title: 'Accounting, CA and CPA firms', page: 'sol-audit' as Page, proofIds: ['uc1-ledger-flags', 'uc1-bank-rec', 'uc6-annual-review'] },
     { title: 'Agents where the team works', page: 'sol-whatsapp' as Page, proofIds: ['uc2-replay', 'uc3-draft-share'] },
   ],
@@ -107,7 +108,7 @@ export const SEAT_WALKTHROUGH = {
   title: 'One change request, from email to approval.',
   lede: 'This is what a normal day in the seat looks like. The app is mapped once, then every change follows the same steps.',
   steps: [
-    { n: '01', title: 'Map the app', body: 'Agents read every table, field, formula, report and automation and write it down. The map is versioned whenever the app changes.' },
+    { n: '01', title: 'Write the App Manual', body: 'Agents read every table, field, formula, report and automation and write it down in plain English. The App Manual is versioned whenever the app changes, and it is yours to keep.' },
     { n: '02', title: "Keep the expert's method", body: 'Before the person leaves, the way they review a change becomes a checklist that runs on every job.' },
     { n: '03', title: 'Change with guard rails', body: 'Every write saves the before-state and an undo file, refuses money tables and records it did not create, and is tested on a copy where the platform has no sandbox.' },
     { n: '04', title: 'A person approves', body: 'Screen changes stop at Save for your person to click. Anything that matters waits for a named approver.' },
@@ -119,11 +120,14 @@ export const SEAT_WALKTHROUGH = {
 /** Home #solutions: an index of what we install. The seat leads; no proof here (it lives in #proof). */
 export const USE_CASES_SECTION = {
   eyebrow: 'What we install',
-  title: 'Managed app administration first. Add the rest when you need it.',
-  lede: 'The same approach, tested code for the numbers and a person approving what matters, runs these systems too.',
+  title: 'Run the app. Keep what the expert knew.',
+  lede: 'Every handover starts with these two. The other systems we run, for accounting firms, WhatsApp requests, inboxes and reporting, are on the solutions page.',
   allLabel: 'All solutions',
   byFirmLabel: 'By firm type',
 };
+
+/** The home page shows only these (the seat leads); the rest stay in MODULES for reuse and live on /solutions. */
+export const HOME_MODULE_IDS = ['ops-seat', 'knowledge'];
 
 export const MODULES: { id: string; title: string; job: string; page: Page }[] = [
   { id: 'ops-seat', title: 'Managed Quickbase, Airtable & Smartsheet', job: 'We take over the business app one person used to run, and run it every day.', page: 'sol-ops-seat' },
@@ -145,7 +149,7 @@ export const NOT_A_FIT = {
     'Nobody on your side can approve a change. Anything that matters waits for a named person.',
     'The app is being replaced in the next few months. Map it for the migration instead; we can help with that.',
     'You need someone on site every day. The seat works remotely, through the app and your inbox.',
-    'You want a fixed price before anyone has looked at the app. Pricing follows the Diagnostic.',
+    'You want a fixed price before anyone has looked at the app. Pricing comes in a written proposal after the free check.',
   ],
 };
 
@@ -182,7 +186,7 @@ export const FAQ_ITEMS: FaqItem[] = faqData;
 
 export const FOOTER = {
   title: 'Start with one seat.',
-  lede: 'A 20-minute call tells you whether we can take it. A paid Diagnostic then maps the app and scopes the work. Pricing is set after it.',
+  lede: 'A free 20-minute check tells you whether we can take it, with a written list of the risks. If it is a yes, you get a written proposal. Nothing is touched until you agree.',
 };
 
 /**

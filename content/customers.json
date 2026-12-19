@@ -1,0 +1,114 @@
+{
+  "page": "customers",
+  "eyebrow": "Customer stories",
+  "h1": "Customer stories: systems we took over and still run",
+  "definition": "Each story is a system ExponentOS took over or built and runs today: a US company's business app after its engineer left, a CA firm's audit and GST work, a team's WhatsApp requests, an executive's inbox and monthly management reports. Every figure says how we know it. Clients are anonymised and gave their consent.",
+  "updated": "2026-12-19",
+  "stories": [
+    {
+      "id": "operations-seat",
+      "title": "The engineer who ran a US company's core business app was leaving. We took the seat before he went.",
+      "client": "A US services company",
+      "region": "US",
+      "system": "A Quickbase app for scheduling, revenue, costs and billing",
+      "situation": [
+        "The company runs its operations on one Quickbase app, used by account managers, finance and production. One engineer knew it end to end, and his support was ending.",
+        "On the client's plan the platform had no sandbox and no version history, so most of what he knew lived in his head."
+      ],
+      "whatWeDid": [
+        "Agents read the whole app and wrote it down in plain English: every table, field, formula and connection.",
+        "The engineer's own way of reviewing a change became a checklist that runs on every request, tuned with his real replies before he left.",
+        "Every change saves its before-state and an undo note. Screen changes stop at Save for a person to click.",
+        "A daily self-test checks the seat's own work."
+      ],
+      "headlineProofId": "uc4-tasks",
+      "proofIds": ["uc4-features", "uc4-self-catch", "uc4-primary-contact", "uc8-engineer-skill"],
+      "solution": "sol-ops-seat",
+      "linkLabel": "How the operations seat works"
+    },
+    {
+      "id": "audit-engines",
+      "title": "A CA firm ran its audit season on engines that prove their own sums.",
+      "client": "A chartered-accountancy firm",
+      "region": "IN",
+      "system": "Audit, TDS and GST workings from Tally, Zoho Books, ERP exports and bank PDFs",
+      "situation": [
+        "Client exports never look alike, and workings such as TDS were prepared by hand. An early AI-assisted working came back from the reviewer rejected.",
+        "The firm decided that code, not a hand-filled template, would produce every final working."
+      ],
+      "whatWeDid": [
+        "One parser per export shape, and engines in code for every total, match and threshold test.",
+        "AI writes observations only on the rows the rules flag.",
+        "Each working passes its own checks, a recalculation in real Excel and a second-model review before a reviewer sees it.",
+        "When a reviewer corrects something, the fix becomes a rule for every client."
+      ],
+      "headlineProofId": "uc1-ledger-flags",
+      "proofIds": ["uc1-bank-rec", "uc1-tds-rebuild", "uc1-excel-gate", "uc8-ledger-step"],
+      "solution": "sol-audit",
+      "linkLabel": "The audit and compliance back office"
+    },
+    {
+      "id": "whatsapp-desk",
+      "title": "A firm's team asks on WhatsApp and gets checked work back in the same chat.",
+      "client": "The team of a chartered-accountancy firm",
+      "region": "IN",
+      "system": "Requests across the firm's WhatsApp chats, including voice notes and screenshots",
+      "situation": [
+        "Work requests arrived as WhatsApp messages and voice notes, not tickets. Someone had to read each one, run it, check it and post the result back by hand."
+      ],
+      "whatWeDid": [
+        "The agent reads the chats, transcribes voice notes and acknowledges each request in its own thread.",
+        "Look-ups are answered on the spot. Build work goes to a worker agent, then to an independent reviewer before anything is sent.",
+        "A delivery ledger blocks duplicate replies, and the principal's requests are never acknowledged automatically.",
+        "It was replay-tested on real past messages before it went live."
+      ],
+      "headlineProofId": "uc2-replay",
+      "proofIds": ["uc2-requests", "uc2-pdf-pilot"],
+      "solution": "sol-whatsapp",
+      "linkLabel": "How the WhatsApp AI desk works"
+    },
+    {
+      "id": "executive-inbox",
+      "title": "An executive now sends most of the reply drafts our agent leaves overnight.",
+      "client": "An executive at a US firm",
+      "region": "US",
+      "system": "Email and calendar",
+      "situation": [
+        "Only a few threads a day need the executive. Finding them in time, and replying before the moment passes, was the hard part.",
+        "We judged success by one thing: whether the executive sends the draft."
+      ],
+      "whatWeDid": [
+        "Each night the agent sorts the inbox and leaves reply drafts inside the threads that need the executive.",
+        "The executive's own edits rewrite the voice profile every week.",
+        "Sweeps find important mail that was missed or filed under Promotions."
+      ],
+      "headlineProofId": "uc3-draft-share",
+      "proofIds": ["uc3-missed-sweep", "uc3-promotions", "uc8-voice-profile"],
+      "solution": "sol-cos",
+      "linkLabel": "How the AI chief of staff works"
+    },
+    {
+      "id": "management-reporting",
+      "title": "Management reports that refuse to finish unless every figure ties to the books.",
+      "client": "SME clients of a CA firm",
+      "region": "IN",
+      "system": "Monthly and annual management reporting from Tally exports and client registers",
+      "situation": [
+        "Dashboards, reports and annexes were typed up separately, so figures drifted. Ties to the books were claimed, not proved, and clients re-sent packs with earlier months quietly changed."
+      ],
+      "whatWeDid": [
+        "One data set per client feeds every report, so a correction reaches all of them.",
+        "Hard checks tie the figures to the ledger, and the build stops if one fails.",
+        "Each month's pack is compared with the last, so silent restatements surface."
+      ],
+      "headlineProofId": "uc6-annual-review",
+      "proofIds": ["uc6-ties", "uc6-restatement"],
+      "solution": "sol-vcfo",
+      "linkLabel": "How virtual-CFO reporting works"
+    }
+  ],
+  "cta": {
+    "title": "Bring us the system only one person understands.",
+    "body": "A short first call tells you whether we can take it over. You talk to the person accountable for the work."
+  }
+}

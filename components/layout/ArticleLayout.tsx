@@ -268,7 +268,7 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
                   <Eyebrow accent>ExponentOS</Eyebrow>
                   <h2 className="mt-3 text-h3 text-fg">Want this installed in your firm?</h2>
                   <p className="mt-2 max-w-[56ch] text-body text-muted">
-                    Book a call; we start with a paid Diagnostic of your workflows, then build, install and run the
+                    Book a call; we start with a free check of your workflows, then map, install and run the
                     agents for you.
                   </p>
                 </div>

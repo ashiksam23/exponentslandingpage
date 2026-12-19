@@ -19,6 +19,7 @@ export interface PageComponents {
   NotFound: C;
   Legal: C<{ page: 'privacy' | 'terms' }>;
   HowWeWork: C;
+  Customers: C;
   IndustryPage: C<{ page: IndustryPageKey }>;
   SolutionPage: C<{ page: SolutionPageKey }>;
   HubPage: C<{ page: HubPageKey }>;
@@ -48,6 +49,8 @@ export function makeRenderPage(c: PageComponents): RenderPage {
         return <c.SolutionPage key={page} page={page} />;
       case 'how-we-work':
         return <c.HowWeWork />;
+      case 'customers':
+        return <c.Customers />;
       case 'blueprint':
         return <c.BlogPost onNavigate={navigate} />;
       case 'blog':

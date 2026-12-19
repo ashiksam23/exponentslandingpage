@@ -84,6 +84,11 @@ export const Footer: React.FC<{ currentPage?: Page }> = ({ currentPage }) => (
 
         <Column title="Company">
           <li>
+            <Link to="customers" className={linkClass}>
+              Customer stories
+            </Link>
+          </li>
+          <li>
             <Link to="how-we-work" className={linkClass}>
               How we work
             </Link>

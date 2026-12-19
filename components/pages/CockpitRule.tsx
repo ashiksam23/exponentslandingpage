@@ -571,7 +571,7 @@ otherwise (AI is not faster, or success is unlikely):
       <p className="eyebrow">ExponentOS</p>
       <h2 className="!mb-0 !mt-3 !text-h3 text-fg">Want this installed in your firm?</h2>
       <p className="mt-2 max-w-[56ch] text-body text-muted">
-        Book a call; we start with a paid Diagnostic that maps your workflows and sets the approval points, then we
+        Book a call; we start with a free check, then map your workflows and set the approval points, then we
         build, install and run the agents.
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">

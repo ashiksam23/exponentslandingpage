@@ -18,6 +18,7 @@ export type Page =
   | IndustryPageKey
   | SolutionPageKey
   | 'how-we-work'
+  | 'customers'
   | 'blueprint'
   | 'blog'
   | 'post-sovereignty'
@@ -171,6 +172,31 @@ export interface HubContent {
   items: Page[];
   extraCard?: { title: string; body: string; page: Page };
   faq?: FaqItem[];
+}
+
+/** /customers: anonymised stories. Figures come only from proof.json (by id); story copy has no digits. */
+export interface CustomerStory {
+  id: string;
+  title: string;
+  client: string;
+  region: 'IN' | 'US';
+  system: string;
+  situation: string[];
+  whatWeDid: string[];
+  headlineProofId: string;
+  proofIds: string[];
+  solution: Page;
+  linkLabel: string;
+}
+
+export interface CustomersContent {
+  page: 'customers';
+  eyebrow: string;
+  h1: string;
+  definition: string;
+  updated: string;
+  stories: CustomerStory[];
+  cta: { title: string; body: string };
 }
 
 export interface EngagementStep {

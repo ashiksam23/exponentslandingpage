@@ -12,7 +12,7 @@
   "atAGlance": {
     "for": "A finance or operations leader whose Quickbase, Airtable or Smartsheet admin is leaving, overloaded or already gone, or who has become the accidental admin.",
     "problem": "One person knows the app end to end. Changes are needed every week, the platform may have no sandbox or version history, and nobody else can safely touch it.",
-    "install": "A written map of the whole app, a guarded toolkit that saves the before-state of every change, and a seat that runs every day with a person approving what matters."
+    "install": "The App Manual (the whole app written down in plain English), a guarded toolkit that saves the before-state of every change, and a seat that runs every day with a person approving what matters."
   },
   "sections": [
     {
@@ -52,7 +52,7 @@
             "Who knows the app",
             "The consultant, until the project ends",
             "The new hire, once they have learned it",
-            "A written map of the whole app that you keep"
+            "The App Manual: the whole app written down, yours to keep"
           ],
           [
             "Each change",
@@ -75,8 +75,8 @@
       "ordered": true,
       "bullets": [
         {
-          "title": "Map the app",
-          "text": "Agents read the app's tables, fields, formulas, reports and automations and write a knowledge base of the whole system, committed to version control whenever the structure changes."
+          "title": "Write the App Manual",
+          "text": "Agents read the app's tables, fields, formulas, reports and automations and write the App Manual: the whole system in plain English, versioned whenever the structure changes, and yours to keep."
         },
         {
           "title": "Capture the expert's method",
@@ -105,7 +105,7 @@
       "id": "which-apps",
       "heading": "Which apps can you take over: Quickbase, Airtable, Smartsheet?",
       "body": [
-        "Our first seat runs a Quickbase app that handles a company's billing and operations. Airtable bases and Smartsheet workspaces work the same way: the agents work through the app's API and screens, so we map each one during the Diagnostic before we commit to a scope.",
+        "Our first seat runs a Quickbase app that handles a company's billing and operations. Airtable bases and Smartsheet workspaces work the same way: the agents work through the app's API and screens, so we write the App Manual for each one before any live change.",
         "If you are looking for an Airtable expert or a Smartsheet consultant for ongoing support rather than a one-off build, this is that service, run with a log behind every change. If the app runs on spreadsheets and scripts rather than a platform, we can usually take that over too. We will tell you plainly on the first call whether it is a fit."
       ]
     }
@@ -117,11 +117,11 @@
     },
     {
       "question": "What if the person has already left?",
-      "answer": "We start from the app itself: its structure, its history and whatever notes exist. It takes longer than a handover with the person still around, and the Diagnostic says how much longer before you commit."
+      "answer": "We start from the app itself: its structure, its history and whatever notes exist. It takes longer than a handover with the person still around, and the free check says how much longer before you commit."
     },
     {
       "question": "Can you take over an Airtable base or Smartsheet someone else built?",
-      "answer": "Yes. The agents read the base or workspace through its API, write down how it works, and from then on every change is logged with an undo note. We confirm the scope in the Diagnostic before you commit."
+      "answer": "Yes. The agents read the base or workspace through its API, write down how it works, and from then on every change is logged with an undo note. We confirm the scope in the written proposal before you commit."
     },
     {
       "question": "Will the agents change things without asking?",
@@ -133,7 +133,7 @@
     },
     {
       "question": "What does it cost?",
-      "answer": "Pricing is scoped after the Diagnostic, because it depends on the size of the app and how many changes it needs each month. Book a call: in 20 minutes we will tell you whether we can take the seat."
+      "answer": "Pricing is set in a written proposal after a free first check, because it depends on the size of the app and how many changes it needs each month. Book a call: in 20 minutes we will tell you whether we can take the seat."
     }
   ],
   "related": [

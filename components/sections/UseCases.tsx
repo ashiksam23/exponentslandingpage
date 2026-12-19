@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { INDUSTRY_LINKS, MODULES, USE_CASES_SECTION } from '../../constants';
+import { HOME_MODULE_IDS, INDUSTRY_LINKS, MODULES, USE_CASES_SECTION } from '../../constants';
 import { Link } from '../ui/Link';
 import { Section } from '../ui/Section';
 import { SectionHeader } from '../ui/SectionHeader';
@@ -26,7 +26,7 @@ export const UseCases: React.FC = () => (
     </div>
 
     <ul className="mt-10 grid border-t border-line md:mt-12 lg:grid-cols-2 lg:gap-x-12">
-      {MODULES.map((m) => (
+      {MODULES.filter((m) => HOME_MODULE_IDS.includes(m.id)).map((m) => (
         <li key={m.id} className="border-b border-line">
           <Link to={m.page} className="group flex items-start justify-between gap-6 py-5 md:py-6">
             <span>

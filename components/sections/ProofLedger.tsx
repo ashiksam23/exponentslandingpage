@@ -109,7 +109,16 @@ export const ProofLedger: React.FC = () => (
         </summary>
         <EvidenceLegend className="mt-4" />
       </details>
-      <p className="text-small text-subtle">{EVIDENCE.footnote}</p>
+      <div className="flex flex-col gap-2 sm:items-end">
+        <Link
+          to="customers"
+          className="group inline-flex items-center gap-1 text-small font-medium text-fg underline-offset-4 hover:underline"
+        >
+          Read the customer stories
+          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform duration-fast ease-premium group-hover:translate-x-0.5" />
+        </Link>
+        <p className="text-small text-subtle">{EVIDENCE.footnote}</p>
+      </div>
     </div>
   </Section>
 );

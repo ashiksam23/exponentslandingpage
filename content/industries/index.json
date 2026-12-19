@@ -20,7 +20,7 @@
   "faq": [
     {
       "question": "Do you work with SMEs outside these industries?",
-      "answer": "Yes, if the work fits. The Diagnostic, a paid audit of your workflows, tests whether a first workflow suits tested engines and human approval before you commit to a build. If the fit isn't there, it says so."
+      "answer": "Yes, if the work fits. The free check tells you whether a first workflow suits tested engines and human approval before you commit to anything. If the fit isn't there, we say so."
     },
     {
       "question": "Do you work in India and the US?",
@@ -28,7 +28,7 @@
     },
     {
       "question": "Is pricing different by country?",
-      "answer": "We don't publish prices for either country. Every engagement is scoped after the Diagnostic, based on the workflows, the systems they connect to and the monthly running they need. Book a call to start."
+      "answer": "We don't publish prices for either country. Every engagement is priced in a written proposal after a free first check, based on the workflows, the systems they connect to and the monthly running they need. Book a call to start."
     }
   ]
 }

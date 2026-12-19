@@ -2,42 +2,42 @@
   "steps": [
     {
       "id": "diagnostic",
-      "name": "Diagnostic",
-      "summary": "A paid audit of how the work, or the app, actually runs today, and which part we should take over first.",
+      "name": "Free check",
+      "summary": "A short call and a written list of the risks: how the app or the work runs today, what breaks if the person who runs it leaves, and what we would take over first. No access to your systems.",
       "whatHappens": [
-        "We sit with the people who do the work, or who run the app, and trace where requests, changes and checks actually go.",
-        "We look at the systems and files involved: the business app, accounting software, spreadsheets, inboxes, WhatsApp groups and shared drives.",
-        "We mark which steps tested code can do, where AI helps on top, and where a person must approve."
+        "You tell us what the app or workflow does, who runs it and what is changing.",
+        "We ask the questions a handover needs: what is written down, what isn't, and what must not break.",
+        "We say plainly whether we can take it over."
       ],
       "youGet": [
-        "A map of the app or workflows we looked at",
-        "A recommended first scope",
-        "A scoped quote for taking it over and running it"
+        "A written risk list",
+        "A straight yes or no on whether we can take it",
+        "A written proposal if it is a yes"
       ],
       "youDecide": "Whether to go ahead, change the scope, or stop there."
     },
     {
       "id": "build",
-      "name": "Build & install",
-      "summary": "We write and test the engines, connect the agents to your channels, and replay the system on your real history before it goes live.",
+      "name": "Map & install",
+      "summary": "We write down how the app or the work runs, set up the guard rails, and replay real past work in a copy before anything touches live.",
       "whatHappens": [
-        "We write the engines that parse your exports and do the totals, matches and threshold tests, and the tests that check them.",
-        "We connect the agents to your channels (WhatsApp, the inbox) and your own drive, and set the approval points.",
-        "We replay the system on real past work and compare it with what your team did, before it touches live work."
+        "Agents read the app or your exports and write the App Manual: every table, field, formula, report and automation, in plain English.",
+        "We capture the expert's method as a checklist, write the engines and their tests, and set the backups, undo notes and approval points.",
+        "We replay real past requests or work in a copy and compare the results with what your team did."
       ],
       "youGet": [
-        "A working system on your own files and channels",
-        "A log behind every output it produces",
-        "A named approval step for anything that matters"
+        "The App Manual (or the workflow map), yours to keep",
+        "A backup and undo plan, and a named approval step for anything that matters",
+        "Replay results side by side with your team's own work"
       ],
-      "youDecide": "Who approves what, and when the system goes live on real work."
+      "youDecide": "Whether the replay results are good enough to go live, and who approves what."
     },
     {
       "id": "run",
       "name": "Run",
-      "summary": "Managed monthly: we monitor the system, fix what breaks, improve it, and turn your reviewers' corrections into rules.",
+      "summary": "Managed monthly: we run the app or the workflow, make the changes you ask for, fix what breaks and turn your reviewers' corrections into rules.",
       "whatHappens": [
-        "We monitor the system and fix what breaks.",
+        "We make the changes you ask for, each with a log and an undo note, and fix what breaks.",
         "When a reviewer corrects an output, the correction becomes a rule for the next run.",
         "We improve the workflow and add the next one when you are ready."
       ],
@@ -49,5 +49,5 @@
       "youDecide": "What to add next, and whether to keep the system running."
     }
   ],
-  "pricingNote": "Pricing is scoped after the Diagnostic. Book a call."
+  "pricingNote": "Pricing is in a written proposal after the free check. Book a call."
 }
