@@ -9,7 +9,7 @@
     },
     {
       "source": "/case-studies",
-      "destination": "/customers",
+      "destination": "/customer-stories",
       "permanent": true
     }
   ],

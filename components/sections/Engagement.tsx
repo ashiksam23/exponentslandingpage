@@ -8,16 +8,16 @@ import { SectionHeader } from '../ui/SectionHeader';
 
 /**
  * Home #engagement. Steps, "You decide" and the pricing note come from content/engagement.json.
- * Three ruled columns; each ends in its "You decide" row, so "…or stop there" closes the Diagnostic.
- * No prices: pricing is scoped after the Diagnostic.
+ * Three ruled columns; each ends in its "You decide" row, so "…or stop there" closes the free check.
+ * No prices: pricing is in a written proposal after the free check.
  */
 export const Engagement: React.FC = () => (
   <Section id="engagement" labelledBy="engagement-title">
     <SectionHeader
       eyebrow="Engagement"
-      title="A 20-minute call, then the Diagnostic, then the seat."
+      title="A free check, then the App Manual, then the seat."
       titleId="engagement-title"
-      lede="The first call is a straight yes or no. If it is a yes, a paid Diagnostic maps the app and scopes the work. Nothing is built until you have seen the map and the scope."
+      lede="The first call is free and ends with a written list of the risks and a straight yes or no. If it is a yes, we write the App Manual and replay past requests in a copy. Nothing touches live until you have seen the results."
     />
 
     <ol className="mt-12 grid border-t border-line-strong md:mt-16 md:grid-cols-3 md:divide-x md:divide-line">

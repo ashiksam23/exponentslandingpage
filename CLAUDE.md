@@ -20,8 +20,9 @@ No test runner is configured. `npm run build` and `npm run typecheck` must pass 
   `TESTIMONIALS` and `LOGOS` in `constants.ts` stay empty until there is written permission; the UI hides
   empty arrays. No "All systems operational", fake live counters or projected stats.
 - **No prices anywhere.** No tiers, no "from $", no guarantee, no "48 hours", no Pod Lead. The engagement model is
-  Diagnostic (paid workflow audit) -> Build & install -> Run (managed monthly), from `content/engagement.json`;
-  the line is "Pricing is scoped after the Diagnostic. Book a call." `content/index.ts` rejects price-like copy in
+  Free check (a short call and a written risk list, no system access) -> Map & install (the App Manual, guard rails,
+  replay in a copy) -> Run (managed monthly), from `content/engagement.json` (step ids stay diagnostic/build/run);
+  the line is "Pricing is in a written proposal after the free check. Book a call." `content/index.ts` rejects price-like copy in
   content JSON and `postbuild.mjs` fails the build if price text or an Offer price reaches any HTML.
 - **Proof lives ONLY in `content/proof.json`** (from exponentos-case-research/02-use-cases.md, use cases 1, 2, 3,
   4, 6, 7, 8). Pages reference proof by id; never restate a figure in copy. Every proof shows its evidence label

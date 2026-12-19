@@ -258,7 +258,7 @@ export const PostSovereignty: React.FC<PostProps> = () => (
     />
 
     <p>
-      This is the same sequence we follow with clients: a paid Diagnostic maps the workflows, then we build and install
+      This is the same sequence we follow with clients: a free check, then we map the workflows and install
       the system and run it monthly. Read <Link to="how-we-work">how we work</Link>, or see{' '}
       <Link to="ind-professional-services">AI for professional-services firms</Link>.
     </p>

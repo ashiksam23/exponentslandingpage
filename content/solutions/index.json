@@ -23,7 +23,7 @@
     },
     {
       "question": "Which use case should we start with?",
-      "answer": "Usually the workflow that is most repetitive and most painful to check by hand. The paid Diagnostic maps your workflows and recommends a first one with a scoped quote, so you can decide before anything is built."
+      "answer": "Usually the workflow that is most repetitive and most painful to check by hand. The free check recommends a first one, and the written proposal scopes it, so you can decide before anything is built."
     }
   ]
 }

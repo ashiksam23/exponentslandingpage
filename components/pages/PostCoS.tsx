@@ -47,7 +47,7 @@ export const FAQ = [
   },
   {
     q: 'How is it priced?',
-    a: 'It is scoped after a paid Diagnostic, because the work depends on the mailboxes, calendars and watchers involved. Book a call to talk it through.',
+    a: 'It is set in a written proposal after a free first check, because the work depends on the mailboxes, calendars and watchers involved. Book a call to talk it through.',
   },
 ];
 
@@ -192,7 +192,7 @@ export const PostCoS: React.FC<PostProps> = () => (
         ['Calendar', 'Manages priorities and trade-offs', 'Flags moved or cancelled meetings'],
         ['New or sensitive situations', 'Handles them', 'Leaves them to a person'],
         ['Sending', 'Sends on your behalf when trusted to', 'Never sends; drafts wait for you'],
-        ['How it is priced', 'Salary and benefits', 'Scoped after a paid Diagnostic'],
+        ['How it is priced', 'Salary and benefits', 'Written proposal after a free check'],
       ]}
     />
 
@@ -220,7 +220,7 @@ export const PostCoS: React.FC<PostProps> = () => (
     </p>
     <p>
       If a managed system sounds right, see the <Link to="sol-cos">AI chief of staff for executives</Link> page, or read{' '}
-      <Link to="how-we-work">how we work</Link>: a paid Diagnostic, then build and install, then we run it monthly.
+      <Link to="how-we-work">how we work</Link>: a free check, then we map and install the system, then we run it monthly.
     </p>
 
     <h2 id="faq">Frequently asked questions</h2>

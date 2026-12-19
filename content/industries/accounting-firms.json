@@ -144,7 +144,7 @@
       "heading": "Is it safe to use AI with client data?",
       "body": [
         "It can be, when you know where the data lives and who can act on it. We build the engines inside your firm's own drive, and the agents reach only the systems you agree to.",
-        "Which systems the agents can reach, what is stored and for how long are scoped with you in the Diagnostic, before any client file is touched.",
+        "Which systems the agents can reach, what is stored and for how long are agreed with you in writing, before any client file is touched.",
         "Whoever you work with, ask how they apply the safeguards in IRS Publication 4557 and whether they can share a SOC 2 report. Those are fair questions for any provider, including us."
       ]
     },
@@ -178,7 +178,7 @@
     },
     {
       "question": "Is it worth it for a small CPA firm?",
-      "answer": "It can be. Small firms tend to feel key-person bottlenecks and seasonal peaks the most, but it depends on the workflow. The Diagnostic tells you whether a first workflow is worth automating before you commit to a build, and says so if it isn't."
+      "answer": "It can be. Small firms tend to feel key-person bottlenecks and seasonal peaks the most, but it depends on the workflow. The free check tells you whether a first workflow is worth taking over before you commit, and we say so if it isn't."
     },
     {
       "question": "Is AI output reviewed by a person before it reaches clients?",
@@ -186,7 +186,7 @@
     },
     {
       "question": "Is client data safe?",
-      "answer": "The engines run inside your firm's own drive, and the agents reach only the systems you agree to. How client data is handled is scoped with you in the Diagnostic, before any client file is touched. Ask any provider, including us, how they apply IRS Publication 4557 and whether they have a SOC 2 report."
+      "answer": "The engines run inside your firm's own drive, and the agents reach only the systems you agree to. How client data is handled is agreed with you in writing, before any client file is touched. Ask any provider, including us, how they apply IRS Publication 4557 and whether they have a SOC 2 report."
     },
     {
       "question": "Do you prepare US tax returns?",
@@ -194,11 +194,11 @@
     },
     {
       "question": "How long does it take?",
-      "answer": "It depends on the workflow and on how many export shapes and systems it touches. The Diagnostic maps that and sets a plan and timeline for the first workflow before any build starts."
+      "answer": "It depends on the workflow and on how many export shapes and systems it touches. The written proposal after the free check sets a plan and timeline for the first workflow before any build starts."
     },
     {
       "question": "What does it cost?",
-      "answer": "Pricing depends on the number of workflows, the integrations they need and how much monthly running and review they involve. It is scoped after the Diagnostic, a paid audit of your workflows. Book a call to start."
+      "answer": "Pricing depends on the number of workflows, the integrations they need and how much monthly running and review they involve. It is set in a written proposal after a free first check. Book a call to start."
     }
   ],
   "related": [

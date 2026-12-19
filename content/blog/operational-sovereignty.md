@@ -56,7 +56,7 @@ Because a new hire moves the work without moving the standard. Hiring swaps doin
 3. **Build the engine and the checks:** numbers in tested code, the agent in the channel the team already uses, and a clear approval point.
 4. **Run it and improve it:** every correction becomes a rule.
 
-This is the sequence we follow with clients: a paid Diagnostic, then build and install, then we run it monthly. See [how we work](/how-we-work) and [AI for professional-services firms](/industries/professional-services).
+This is the sequence we follow with clients: a free check, then we map and install the system, then we run it monthly. See [how we work](/how-we-work) and [AI for professional-services firms](/industries/professional-services).
 
 ---
 

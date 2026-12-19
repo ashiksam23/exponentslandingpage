@@ -214,8 +214,8 @@ export const Blog: React.FC<BlogProps> = () => {
             <div>
               <h2 className="text-h3 text-fg">Want this installed in your firm?</h2>
               <p className="mt-2 max-w-[56ch] text-body text-muted">
-                We design, install and run AI agent systems for professional-services firms and SMEs. Pricing is scoped
-                after a paid Diagnostic.
+                We design, install and run AI agent systems for professional-services firms and SMEs. Pricing is in a
+                written proposal after a free first check.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">

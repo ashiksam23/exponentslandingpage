@@ -137,8 +137,8 @@ export const StickyCTA: React.FC = () => {
             className="pointer-events-auto flex items-center gap-3 rounded-full border border-line bg-surface/90 py-1.5 pl-4 pr-1.5 shadow-xl shadow-black/10 backdrop-blur-md dark:shadow-black/40"
           >
             <p className="whitespace-nowrap text-small text-fg">
-              Map your first workflow
-              <span className="hidden text-muted sm:inline"> · Diagnostic first</span>
+              Is your admin leaving?
+              <span className="hidden text-muted sm:inline"> · Free handover check</span>
             </p>
             <CtaLink source="sticky" size="sm" className="rounded-full">
               {SITE_CONFIG.ctaShort}

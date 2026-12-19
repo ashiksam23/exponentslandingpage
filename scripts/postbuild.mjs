@@ -187,7 +187,7 @@ function structuredData(route) {
           serviceType: 'AI agent implementation',
           areaServed: areaServed(),
           provider: { '@id': ORG_ID },
-          // No offers: there is no public price list (pricing is scoped after the Diagnostic).
+          // No offers: there is no public price list (pricing is in a written proposal after the free check).
         },
         faqPage(FAQ_ITEMS)
       );
@@ -207,7 +207,7 @@ function structuredData(route) {
               '@type': 'Offer',
               position: i + 1,
               itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
-              // No price fields: pricing is scoped after the Diagnostic.
+              // No price fields: pricing is in a written proposal after the free check.
             })),
           },
         }),
@@ -346,7 +346,7 @@ const describe = (page) => {
 };
 const linkLine = (label, page) => `- [${label}](${urlForPage(page)}): ${describe(page)}`;
 const EVIDENCE_LINE = 'Every metric on this site carries a label: Measured, Self-reported, Shipped or Client-reported.';
-const PRICING_LINE = 'Pricing is scoped after a paid Diagnostic; no public price list.';
+const PRICING_LINE = 'The first check is free; pricing is in a written proposal after it. No public price list.';
 
 const blogPosts = routes.filter((r) => r.kind === 'blogpost');
 const llms = [
@@ -368,7 +368,11 @@ const llms = [
   '',
   '## How we work',
   '',
-  linkLine('How we work: Diagnostic, Build & install, Run', 'how-we-work'),
+  linkLine('How we work: Free check, Map & install, Run', 'how-we-work'),
+  '',
+  '## Customer stories',
+  '',
+  linkLine('Customer stories', 'customers'),
   '',
   '## Resources',
   '',

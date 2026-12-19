@@ -7,7 +7,7 @@
     "ogType": "website",
     "kind": "home",
     "content": "content/faq.json",
-    "dateModified": "2026-12-12"
+    "dateModified": "2026-12-19"
   },
   {
     "page": "industries",
@@ -17,7 +17,7 @@
     "ogType": "website",
     "kind": "hub",
     "content": "content/industries/index.json",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -36,7 +36,7 @@
     "ogType": "website",
     "kind": "industry",
     "content": "content/industries/accounting-firms.json",
-    "dateModified": "2026-12-12",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -59,7 +59,7 @@
     "ogType": "website",
     "kind": "industry",
     "content": "content/industries/ca-firms-india.json",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -82,7 +82,7 @@
     "ogType": "website",
     "kind": "industry",
     "content": "content/industries/professional-services.json",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -105,7 +105,7 @@
     "ogType": "website",
     "kind": "hub",
     "content": "content/solutions/index.json",
-    "dateModified": "2026-12-12",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -124,7 +124,7 @@
     "ogType": "website",
     "kind": "solution",
     "content": "content/solutions/operations-seat.json",
-    "dateModified": "2026-12-12",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -147,7 +147,7 @@
     "ogType": "website",
     "kind": "solution",
     "content": "content/solutions/audit-compliance-automation.json",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -170,7 +170,7 @@
     "ogType": "website",
     "kind": "solution",
     "content": "content/solutions/whatsapp-ai-desk.json",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -193,7 +193,7 @@
     "ogType": "website",
     "kind": "solution",
     "content": "content/solutions/ai-chief-of-staff.json",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -216,7 +216,7 @@
     "ogType": "website",
     "kind": "solution",
     "content": "content/solutions/virtual-cfo-reporting.json",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -239,7 +239,7 @@
     "ogType": "website",
     "kind": "solution",
     "content": "content/solutions/independent-ai-review.json",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -262,7 +262,7 @@
     "ogType": "website",
     "kind": "solution",
     "content": "content/solutions/expert-knowledge-capture.json",
-    "dateModified": "2026-12-12",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -279,7 +279,7 @@
   },
   {
     "page": "customers",
-    "path": "/customers",
+    "path": "/customer-stories",
     "title": "Customer Stories: AI Systems We Run | ExponentOS",
     "description": "Anonymised stories of systems ExponentOS took over and runs: a Quickbase app after its engineer left, CA firm audit engines, a WhatsApp desk and more.",
     "ogType": "website",
@@ -298,12 +298,12 @@
   {
     "page": "how-we-work",
     "path": "/how-we-work",
-    "title": "AI Implementation: Diagnostic, Build, Run | ExponentOS",
-    "description": "How ExponentOS delivers AI implementation: a paid Diagnostic of your workflows, then build and install, then we run it monthly. Pricing follows the Diagnostic.",
+    "title": "How We Work: Free Check, Map, Run | ExponentOS",
+    "description": "How ExponentOS takes over a business system: a free check with a written risk list, then we write the App Manual and install, then we run it monthly.",
     "ogType": "website",
     "kind": "service",
     "content": "content/how-we-work.json",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -321,7 +321,7 @@
     "description": "Practical guides to AI agents in accounting, CA and CPA firms and other professional-services firms: what to automate, how it is checked, who approves.",
     "ogType": "website",
     "kind": "hub",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -341,7 +341,7 @@
     "kind": "blogpost",
     "image": "/assets/blog/operational-sovereignty.jpg",
     "datePublished": "2026-01-24",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -365,7 +365,7 @@
     "kind": "blogpost",
     "image": "/assets/blog/ai-chief-of-staff.jpg",
     "datePublished": "2026-01-24",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -388,7 +388,7 @@
     "ogType": "article",
     "kind": "article",
     "datePublished": "2025-05-22",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",
@@ -410,7 +410,7 @@
     "ogType": "article",
     "kind": "article",
     "datePublished": "2026-02-22",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-19",
     "breadcrumb": [
       {
         "name": "Home",

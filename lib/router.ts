@@ -31,7 +31,7 @@ export const PAGE_TO_PATH: Record<Page, string> = {
   'sol-review': '/solutions/independent-ai-review',
   'sol-knowledge': '/solutions/expert-knowledge-capture',
   'how-we-work': '/how-we-work',
-  customers: '/customers',
+  customers: '/customer-stories',
   blueprint: '/blueprint',
   blog: '/blog',
   'post-sovereignty': '/blog/operational-sovereignty',

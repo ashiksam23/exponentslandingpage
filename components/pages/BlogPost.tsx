@@ -47,7 +47,7 @@ export const FAQ = [
   },
   {
     q: 'What does it cost?',
-    a: 'If you build it yourself, software is the smaller cost; the real investment is the time to map the work and test the engines. With ExponentOS, pricing is scoped after a paid Diagnostic of your workflows.',
+    a: 'If you build it yourself, software is the smaller cost; the real investment is the time to map the work and test the engines. With ExponentOS, pricing is in a written proposal after a free first check.',
   },
   {
     q: 'How long until we see results?',
@@ -315,7 +315,7 @@ export const BlogPost: React.FC<BlogPostProps> = () => (
       <p className="eyebrow">How we work</p>
       <h3 className="mt-3 text-h3 text-fg">Want these steps run for you?</h3>
       <p className="mt-2 max-w-[56ch] text-body text-muted">
-        We follow this playbook with every firm: a paid Diagnostic maps your workflows, then we build and install the
+        We follow this playbook with every firm: a free check first, then we map your workflows, install the
         system and run it monthly.
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
