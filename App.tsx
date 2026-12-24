@@ -40,6 +40,7 @@ const lazyRenderPage = makeRenderPage({
   PostSovereignty: lazy(() => PAGE_LOADERS['post-sovereignty']().then((m) => ({ default: m.PostSovereignty }))),
   PostCoS: lazy(() => PAGE_LOADERS['post-cos']().then((m) => ({ default: m.PostCoS }))),
   CockpitRule: lazy(() => PAGE_LOADERS['cockpit-rule']().then((m) => ({ default: m.CockpitRule }))),
+  HandoverCheck: lazy(() => PAGE_LOADERS['handover-check']().then((m) => ({ default: m.HandoverCheck }))),
   NotFound: lazy(() => PAGE_LOADERS.notfound().then((m) => ({ default: m.NotFound }))),
   Legal: lazy(() => PAGE_LOADERS.privacy().then((m) => ({ default: m.Legal }))),
   HowWeWork: lazy(() => loadHowWeWork().then(([m, content]) => ({ default: () => <m.HowWeWork content={content} /> }))),

@@ -86,9 +86,16 @@ const Story: React.FC<{ story: CustomerStory }> = ({ story }) => {
               ))}
             </ul>
           </div>
-          <Link to={story.solution} className={linkClass}>
-            {story.linkLabel} <Arrow />
-          </Link>
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            <Link to={story.solution} className={linkClass}>
+              {story.linkLabel} <Arrow />
+            </Link>
+            {story.resource && (
+              <Link to={story.resource.page} className={linkClass}>
+                {story.resource.label} <Arrow />
+              </Link>
+            )}
+          </div>
         </div>
 
         <div>

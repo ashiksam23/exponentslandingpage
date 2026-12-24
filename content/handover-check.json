@@ -1,0 +1,134 @@
+{
+  "page": "handover-check",
+  "eyebrow": "Free self-check",
+  "h1": "Handover risk check: what breaks when your app's admin leaves?",
+  "definition": "The handover risk check is ten questions about a Quickbase, Airtable or Smartsheet app that one person runs. It shows which parts of the handover are covered, what could break when that person leaves, and what to fix first. It takes a few minutes and needs no email. Your answers stay in your browser.",
+  "updated": "2026-12-24",
+  "timing": {
+    "question": "Is the person who runs the app still here?",
+    "options": [
+      { "id": "here", "label": "Yes, for now" },
+      { "id": "gone", "label": "No, already gone" }
+    ]
+  },
+  "questions": [
+    {
+      "id": "access",
+      "name": "Admin access",
+      "question": "Does someone who is staying have full admin access, and have they tested it?",
+      "risk": "If the only admin account is switched off, nobody can change the app or add a new admin.",
+      "fix": "Give one person who is staying full admin rights on the app and on the account. Have them sign in and check that they can open the admin settings.",
+      "priority": "first",
+      "gone": {
+        "fix": "Find out today who still has admin rights on the app and on the account. If nobody does, contact the platform's support about re-establishing account ownership."
+      }
+    },
+    {
+      "id": "connections",
+      "name": "Integrations and tokens",
+      "question": "Do you know which integrations, API tokens and scheduled jobs run under that person's own account?",
+      "risk": "Anything that runs under their account can stop without warning when the account is switched off.",
+      "fix": "List every integration, token and scheduled job with the account it runs under. Move each one to an account the company owns before the last day.",
+      "priority": "first",
+      "gone": {
+        "fix": "Ask IT not to delete their account until you have listed what runs under it. Then move each integration, token and scheduled job to an account the company owns."
+      }
+    },
+    {
+      "id": "backup",
+      "name": "A backup that opens",
+      "question": "Do you have a recent export or copy of the app and its data, and have you opened it?",
+      "risk": "Without a copy you have checked, a bad change to live data may be permanent.",
+      "fix": "Take a full export or copy of the app and its data. Open it, and compare a few records with live.",
+      "priority": "first"
+    },
+    {
+      "id": "method",
+      "name": "How they check a change",
+      "question": "Has the person shown someone how they check a change before they save it?",
+      "risk": "You can work out later what the app does. How to change it safely leaves with the person.",
+      "fix": "Sit with them for two or three real changes and ask them to think aloud. Turn what they say into a short checklist that runs on every change.",
+      "priority": "first",
+      "gone": {
+        "priority": "next",
+        "fix": "Look at the last few changes they made. Ask the people who requested each one how they knew it had worked, and turn the answers into a short checklist."
+      }
+    },
+    {
+      "id": "manual",
+      "name": "The app written down",
+      "question": "Is the app written down: its tables, formulas, reports, automations and permissions?",
+      "risk": "Every change becomes a guess, because nobody can see what else it touches.",
+      "fix": "Draft a plain-English App Manual and ask them to correct it. That is a better use of their time than typing it from scratch.",
+      "priority": "next",
+      "gone": {
+        "fix": "Start an App Manual from the app itself: its tables, formulas, reports and automations, its history and any notes left behind."
+      }
+    },
+    {
+      "id": "stakes",
+      "name": "High-stakes tables",
+      "question": "Do you have a list of the tables that feed billing, payroll, invoicing or client reports?",
+      "risk": "A change that looks harmless can alter an invoice or a client's figures before anyone notices.",
+      "fix": "List those tables, and make it a rule that a second person checks any change to them.",
+      "priority": "next"
+    },
+    {
+      "id": "replay",
+      "name": "A practice run",
+      "question": "Has someone else made a change on a copy of the app without that person's help?",
+      "risk": "The gaps in the handover will show up on live, when there is nobody to ask.",
+      "fix": "Pick a few recent changes and redo them on a copy while the person is still around to answer questions.",
+      "priority": "next",
+      "gone": {
+        "fix": "Pick a few recent changes and redo them on a copy before anyone changes live. Where you get stuck is what you still need to learn."
+      }
+    },
+    {
+      "id": "owner",
+      "name": "The vendor account",
+      "question": "Is the vendor account in the company's name, with billing and security emails going to someone who is staying?",
+      "risk": "Renewal notices and security alerts can go to an inbox nobody reads.",
+      "fix": "Change the account owner, and the billing and security contacts, to an address the company controls.",
+      "priority": "next"
+    },
+    {
+      "id": "undo",
+      "name": "An undo plan",
+      "question": "For the changes you make most often, is it written down how to undo them?",
+      "risk": "If a change goes wrong, you will be working out how to reverse it while the app is wrong.",
+      "fix": "For each usual change (a new field, a changed formula, a new report, an edited automation), write one line on how to reverse it.",
+      "priority": "next"
+    },
+    {
+      "id": "seat",
+      "name": "Who runs it next",
+      "question": "Is it decided who will run the app every week, and who approves changes?",
+      "risk": "Requests pile up, or several people change the app and nobody keeps track.",
+      "fix": "Name one person or service to run the app, and one person to approve the changes that matter.",
+      "priority": "next"
+    }
+  ],
+  "cta": {
+    "title": "Bring this list to a 20-minute call.",
+    "body": "We will go through it with you and tell you plainly whether we can take the seat: a straight yes or no. The call is free, and we do not need access to your app."
+  },
+  "ctaClear": {
+    "title": "You may not need us.",
+    "body": "This handover is in good shape. If you would still rather have someone else run the app every week, book a 20-minute call and we will tell you plainly whether we can."
+  },
+  "faq": [
+    {
+      "question": "What if the person has already left?",
+      "answer": "Choose “No, already gone” at the top. The advice changes, because you can no longer ask them. Start with admin access and with anything that still runs under their account."
+    },
+    {
+      "question": "Does it work for Airtable and Smartsheet?",
+      "answer": "Yes. The questions are about the handover, not about one product. They also fit most other business apps that one person built and runs."
+    },
+    {
+      "question": "Do you see my answers?",
+      "answer": "No. They stay in your browser and are gone when you close the page. We count page views and button clicks, as on the rest of this site, but not your answers."
+    }
+  ]
+}

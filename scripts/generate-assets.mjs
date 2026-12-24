@@ -5,7 +5,8 @@
  *
  * Outputs: favicon.svg, apple-touch-icon.png (180), icon-192.png, icon-512.png, logo.png (512),
  *          og-image.png (1200x630).
- * resvg cannot read woff2, so text uses system fonts (Helvetica Neue, Arial fallback).
+ * resvg cannot read woff2, so text uses system fonts: Inter (the site's font) if installed, else Helvetica Neue
+ * or Arial. The copy matches HERO in constants.ts; keep DEFAULT_IMAGE_ALT (postbuild.mjs, index.html) in step.
  */
 import { Resvg } from '@resvg/resvg-js';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -60,17 +61,18 @@ const H = 630;
 const grid = [];
 for (let x = 48; x < W; x += 48) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`);
 for (let y = 48; y < H; y += 48) grid.push(`<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`);
-const font = `font-family="Helvetica Neue, Helvetica, Arial, sans-serif"`;
+const font = `font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif"`;
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${BG}"/>
   <g stroke="#1A1A1A" stroke-width="1">${grid.join('')}</g>
   <g transform="translate(80 76) scale(0.45)">${mark(7)}</g>
   <text x="148" y="99" ${font} font-size="30" font-weight="600" fill="#EDEDED" letter-spacing="-0.5">ExponentOS</text>
-  <text ${font} font-size="62" font-weight="600" fill="#EDEDED" letter-spacing="-2">
-    <tspan x="80" y="300">Custom AI agents, installed and</tspan>
-    <tspan x="80" y="376">run inside your firm.</tspan>
+  <text ${font} font-size="74" font-weight="600" fill="#EDEDED" letter-spacing="-2.6">
+    <tspan x="80" y="250">The person who runs</tspan>
+    <tspan x="80" y="332">your system is leaving.</tspan>
+    <tspan x="80" y="414">We take the seat.</tspan>
   </text>
-  <text x="80" y="448" ${font} font-size="25" fill="#A1A1A1">For accounting, CA and CPA firms, professional-services firms and SMEs</text>
+  <text x="80" y="482" ${font} font-size="27" fill="#B4B4B4">Managed Quickbase, Airtable and Smartsheet administration</text>
   <text x="80" y="566" ${font} font-size="22" fill="#A1A1A1" letter-spacing="0.5">exponentos.com</text>
   <rect x="0" y="${H - 4}" width="${W}" height="4" fill="${RED}"/>
 </svg>`;

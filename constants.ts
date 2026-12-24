@@ -55,9 +55,11 @@ export const SOLUTION_LINKS: NavLink[] = [
 ];
 
 export const RESOURCE_LINKS: ResourceLink[] = [
+  { label: 'Handover risk check', page: 'handover-check', description: 'Ten questions, no email needed', isNew: true },
+  { label: 'Handover checklist', page: 'art-quickbase-handover-checklist', description: 'What to do before your admin leaves' },
   { label: 'Blog', page: 'blog', description: 'Guides on AI agents for firms' },
   { label: 'Blueprint', page: 'blueprint', description: 'Systemise a professional-services firm with AI' },
-  { label: 'Cockpit Rule', page: 'cockpit-rule', description: 'Decide what AI should run', isNew: true },
+  { label: 'Cockpit Rule', page: 'cockpit-rule', description: 'Decide what AI should run' },
 ];
 
 /** Header nav (desktop dropdowns + mobile accordions) and the footer columns. */
@@ -71,14 +73,16 @@ export const NAV_ITEMS: NavItem[] = [
 
 /* ------------------------------------------------------------------------------------------------
  * Home page V2 ("The Working Paper"): leads with the operations seat. Order:
- * #hero -> #proof -> #how-it-works -> #solutions -> #not-a-fit -> #founder -> #engagement -> #faq -> #final-cta.
+ * #hero -> #proof -> #how-it-works -> #handover-tools -> #solutions -> #not-a-fit -> #founder -> #engagement -> #faq
+ * -> #final-cta.
  * Figures come only from content/proof.json (by id); never type a number into this copy.
  * ---------------------------------------------------------------------------------------------- */
 
 export const HERO = {
-  eyebrow: 'Quickbase, Airtable and Smartsheet experts',
+  /** One line on a phone. A longer eyebrow or `sub` pushes the booking button off an iPhone's first screen. */
+  eyebrow: 'Quickbase, Airtable, Smartsheet experts',
   title: 'The person who runs your system is leaving. We take the seat.',
-  sub: 'Managed administration for the business app your company runs on. AI agents map it, make the changes you ask for and check their own work. A person on your side approves anything that matters, and every change has a log and an undo note.',
+  sub: 'Managed administration for the app your company runs on. AI agents make the changes and check their own work. Your team approves what matters, and every change has a log and an undo note.',
   primaryCta: 'Book a 20-minute call',
   secondaryCta: 'See the evidence',
   callNote: '20 minutes. A straight yes or no on whether we can take the seat.',
@@ -88,13 +92,24 @@ export const HERO = {
   sheetNote: 'One business-critical app. Client anonymised.',
 };
 
-/** Home #proof: a ruled ledger of labelled results, grouped. */
+/**
+ * Home #proof. The operations seat leads in its own panel; the other systems follow in smaller type. Figures the hero
+ * sheet already shows are not repeated here.
+ */
 export const EVIDENCE = {
   eyebrow: 'Proof',
   title: 'Counted, not claimed.',
   lede: 'Every figure on this site says how we know it. Measured figures are counted from logs, files or the system’s own checks; the other labels say plainly when they are not.',
+  lead: {
+    title: 'Operations seat',
+    headline: 'A US company’s core Quickbase app, taken over before its engineer left.',
+    body: 'One engineer knew the app that runs scheduling, revenue, costs and billing. We wrote it down, kept the way changes were reviewed, and run it today.',
+    proofIds: ['uc8-engineer-skill', 'uc4-features'],
+    story: { page: 'customers' as Page, hash: 'operations-seat', label: 'Read the full story' },
+    solution: { page: 'sol-ops-seat' as Page, label: 'How the seat works' },
+  },
+  groupsTitle: 'Other systems we run',
   groups: [
-    { title: 'Operations seat', page: 'sol-ops-seat' as Page, proofIds: ['uc4-features', 'uc8-engineer-skill'] },
     { title: 'Accounting, CA and CPA firms', page: 'sol-audit' as Page, proofIds: ['uc1-ledger-flags', 'uc1-bank-rec', 'uc6-annual-review'] },
     { title: 'Agents where the team works', page: 'sol-whatsapp' as Page, proofIds: ['uc2-replay', 'uc3-draft-share'] },
   ],
@@ -115,6 +130,25 @@ export const SEAT_WALKTHROUGH = {
   ],
   outcome: 'Your team keeps the decisions. The seat keeps the record.',
   linkLabel: 'How the operations seat works',
+};
+
+/** Home #handover-tools: two things a visitor can use before (or instead of) a call. */
+export const HANDOVER_TOOLS = {
+  eyebrow: 'Before you call',
+  title: 'Check the handover yourself first.',
+  lede: 'Both are free, and neither asks for your email.',
+  items: [
+    {
+      page: 'handover-check' as Page,
+      title: 'Handover risk check',
+      body: 'Ten questions about the app and the person leaving. You get a list of what could break and what to fix first.',
+    },
+    {
+      page: 'art-quickbase-handover-checklist' as Page,
+      title: 'The handover checklist',
+      body: 'What to do between the notice and the last day, step by step, written for the person who inherits the app.',
+    },
+  ],
 };
 
 /** Home #solutions: an index of what we install. The seat leads; no proof here (it lives in #proof). */

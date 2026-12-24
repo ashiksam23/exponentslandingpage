@@ -4,7 +4,7 @@
   "eyebrow": "Solutions · Managed Quickbase, Airtable & Smartsheet",
   "h1": "Managed Quickbase administration: we take the seat when your admin leaves",
   "definition": "Managed Quickbase administration is an ongoing takeover of the business app one person used to run. Unlike a Quickbase consultant who builds and hands back, our AI agents map the app, make each change with a log and an undo note, and check their own work. The same seat runs Airtable and Smartsheet apps.",
-  "updated": "2026-12-12",
+  "updated": "2026-12-24",
   "heroProofIds": [
     "uc4-tasks",
     "uc4-primary-contact"
@@ -102,6 +102,31 @@
       ]
     },
     {
+      "id": "check-yours",
+      "heading": "Is your own handover covered?",
+      "body": [
+        "You can find out before you talk to us. Both of these are free, and neither asks for your email."
+      ],
+      "bullets": [
+        {
+          "title": "Handover risk check",
+          "text": "Ten questions about the app and the person leaving. You get a list of what could break and what to fix first.",
+          "link": {
+            "page": "handover-check",
+            "label": "Start the risk check"
+          }
+        },
+        {
+          "title": "The handover checklist",
+          "text": "What to do between the notice and the last day, step by step, written for the person who inherits the app.",
+          "link": {
+            "page": "art-quickbase-handover-checklist",
+            "label": "Read the checklist"
+          }
+        }
+      ]
+    },
+    {
       "id": "which-apps",
       "heading": "Which apps can you take over: Quickbase, Airtable, Smartsheet?",
       "body": [
@@ -138,6 +163,8 @@
   ],
   "related": [
     "sol-knowledge",
+    "handover-check",
+    "art-quickbase-handover-checklist",
     "sol-review",
     "how-we-work",
     "ind-professional-services"
