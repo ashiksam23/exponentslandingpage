@@ -180,6 +180,16 @@ export interface HubContent {
   faq?: FaqItem[];
 }
 
+/** What a link card shows for a landing or hub page (built from its content JSON by scripts/vite-content.ts). */
+export interface PageCardSource {
+  /** Service name (landing) or eyebrow (hub). */
+  name: string;
+  h1: string;
+  definition: string;
+  /** First proof on the page. */
+  proofId?: string;
+}
+
 /** /customers: anonymised stories. Figures come only from proof.json (by id); story copy has no digits. */
 export interface CustomerStory {
   id: string;

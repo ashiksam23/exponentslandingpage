@@ -1,5 +1,8 @@
 /**
- * Content registry. Every industry / solution / hub / how-we-work page reads its copy from here.
+ * Content registry for the prerender (entry-server.tsx) and scripts/postbuild.mjs: every page's copy, validated.
+ *
+ * BUILD ONLY. It holds all page copy, so client code must not import it. The browser gets shared data from
+ * content/shared.ts, hubs from content/hubs.ts, and each landing page's copy from content/loaders.ts.
  *
  * - JSON files are checked against widened shapes with `satisfies` (structure, field names, types).
  * - validate*() then checks the literal values (pages, kinds, evidence labels, proof ids, ISO dates)
@@ -11,7 +14,6 @@
  */
 import type {
   CustomersContent,
-  EngagementContent,
   EvidenceLabel,
   HubContent,
   HubPageKey,
@@ -24,13 +26,12 @@ import type {
 import { EVIDENCE_LABELS } from '../types';
 import { PAGE_TO_PATH } from '../lib/router';
 
-import proofJson from './proof.json';
-import engagementJson from './engagement.json';
+import { ENGAGEMENT, EVIDENCE_DEFINITIONS, PROOF, PROOF_BY_ID } from './shared';
+import { HUBS } from './hubs';
 import customersJson from './customers.json';
 import accountingFirms from './industries/accounting-firms.json';
 import caFirmsIndia from './industries/ca-firms-india.json';
 import professionalServices from './industries/professional-services.json';
-import industriesHub from './industries/index.json';
 import operationsSeat from './solutions/operations-seat.json';
 import auditCompliance from './solutions/audit-compliance-automation.json';
 import whatsappDesk from './solutions/whatsapp-ai-desk.json';
@@ -38,12 +39,7 @@ import aiChiefOfStaff from './solutions/ai-chief-of-staff.json';
 import virtualCfo from './solutions/virtual-cfo-reporting.json';
 import independentReview from './solutions/independent-ai-review.json';
 import knowledgeCapture from './solutions/expert-knowledge-capture.json';
-import solutionsHub from './solutions/index.json';
 import howWeWork from './how-we-work.json';
-import evidenceLabelsJson from './evidence-labels.json';
-
-const PROOF_JSON = proofJson satisfies Widen<ProofPoint>[];
-const ENGAGEMENT_JSON = engagementJson satisfies Widen<EngagementContent>;
 
 const LANDING_JSON = {
   'ind-accounting': accountingFirms,
@@ -59,11 +55,6 @@ const LANDING_JSON = {
   'how-we-work': howWeWork,
 } satisfies Record<LandingPageKey, Widen<LandingContent>>;
 
-const HUB_JSON = {
-  industries: industriesHub,
-  solutions: solutionsHub,
-} satisfies Record<HubPageKey, Widen<HubContent>>;
-
 /* ---------------------------------------------------------------- validation */
 
 const fail = (where: string, msg: string): never => {
@@ -73,7 +64,7 @@ const isPage = (p: string): p is Page => Object.prototype.hasOwnProperty.call(PA
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const USE_CASES = [1, 2, 3, 4, 6, 7, 8];
 
-function validateProof(list: Widen<ProofPoint>[]): ProofPoint[] {
+function validateProof(list: Widen<ProofPoint>[]): void {
   const seen = new Set<string>();
   for (const p of list) {
     if (seen.has(p.id)) fail('proof.json', `duplicate id "${p.id}"`);
@@ -81,11 +72,8 @@ function validateProof(list: Widen<ProofPoint>[]): ProofPoint[] {
     if (!EVIDENCE_LABELS.includes(p.label as EvidenceLabel)) fail('proof.json', `"${p.id}" has unknown label "${p.label}"`);
     if (!USE_CASES.includes(p.useCase)) fail('proof.json', `"${p.id}" uses a use case that is not allowed (${p.useCase})`);
   }
-  return list as ProofPoint[];
 }
-
-export const PROOF: ProofPoint[] = validateProof(PROOF_JSON);
-export const PROOF_BY_ID: Record<string, ProofPoint> = Object.fromEntries(PROOF.map((p) => [p.id, p]));
+validateProof(PROOF);
 
 const checkProofIds = (where: string, ids: string[] | undefined) => {
   for (const id of ids ?? []) if (!PROOF_BY_ID[id]) fail(where, `unknown proof id "${id}"`);
@@ -132,7 +120,7 @@ function validateLanding(key: LandingPageKey, c: Widen<LandingContent>): Landing
   return c as LandingContent;
 }
 
-function validateHub(key: HubPageKey, c: Widen<HubContent>): HubContent {
+function validateHub(key: HubPageKey, c: Widen<HubContent>): void {
   const where = `${key}/index.json`;
   if (c.page !== key) fail(where, `page must be "${key}"`);
   if (!ISO_DATE.test(c.updated)) fail(where, `updated must be YYYY-MM-DD`);
@@ -140,52 +128,25 @@ function validateHub(key: HubPageKey, c: Widen<HubContent>): HubContent {
   if (c.extraCard) checkPage(where, c.extraCard.page);
   checkFaq(where, c.faq);
   checkCopy(where, c);
-  return c as HubContent;
 }
 
 export const CONTENT_BY_PAGE = Object.fromEntries(
   (Object.keys(LANDING_JSON) as LandingPageKey[]).map((k) => [k, validateLanding(k, LANDING_JSON[k])])
 ) as Record<LandingPageKey, LandingContent>;
 
-export const HUBS = Object.fromEntries(
-  (Object.keys(HUB_JSON) as HubPageKey[]).map((k) => [k, validateHub(k, HUB_JSON[k])])
-) as Record<HubPageKey, HubContent>;
+for (const k of Object.keys(HUBS) as HubPageKey[]) validateHub(k, HUBS[k]);
 
-export const ENGAGEMENT = ENGAGEMENT_JSON as EngagementContent;
 checkCopy('engagement.json', ENGAGEMENT);
 if (ENGAGEMENT.steps.map((s) => s.id).join(',') !== 'diagnostic,build,run') {
   fail('engagement.json', 'steps must be diagnostic, build, run (in order)');
 }
 
-/** Evidence label definitions (legend). Order = display order. */
-export const EVIDENCE_DEFINITIONS = (evidenceLabelsJson satisfies Widen<{ label: EvidenceLabel; definition: string }>[]) as {
-  label: EvidenceLabel;
-  definition: string;
-}[];
 for (const d of EVIDENCE_DEFINITIONS) {
   if (!EVIDENCE_LABELS.includes(d.label)) fail('evidence-labels.json', `unknown label "${d.label}"`);
 }
-/** The four labels named in public copy ("Measured, Self-reported, Shipped or Client-reported"). */
-export const PUBLIC_EVIDENCE_LABELS: EvidenceLabel[] = ['Measured', 'Self-reported', 'Shipped', 'Client-reported'];
-
-/** Type guards for templates. */
-export const isLandingPage = (p: Page): p is LandingPageKey => Object.prototype.hasOwnProperty.call(CONTENT_BY_PAGE, p);
-export const isHubPage = (p: Page): p is HubPageKey => Object.prototype.hasOwnProperty.call(HUBS, p);
-
-/** Every proof id used by a page (hero + sections + bullets), de-duplicated, in order. */
-export function proofIdsFor(c: LandingContent): string[] {
-  const out: string[] = [];
-  const add = (id?: string) => id && !out.includes(id) && out.push(id);
-  c.heroProofIds?.forEach(add);
-  for (const s of c.sections) {
-    s.proofIds?.forEach(add);
-    s.bullets?.forEach((b) => add(b.proofId));
-  }
-  return out;
-}
 
 /** /customers. Proof by id only: the story copy itself may not contain digits (no restated figures). */
-function validateCustomers(c: Widen<CustomersContent>): CustomersContent {
+function validateCustomers(c: Widen<CustomersContent>): void {
   const where = 'customers.json';
   if (c.page !== 'customers') fail(where, 'page must be "customers"');
   if (!ISO_DATE.test(c.updated)) fail(where, 'updated must be YYYY-MM-DD');
@@ -201,7 +162,7 @@ function validateCustomers(c: Widen<CustomersContent>): CustomersContent {
     if (/\d/.test(copy)) fail(w, 'story copy contains a digit: reference figures from proof.json by id');
   }
   checkCopy(where, c);
-  return c as CustomersContent;
 }
+validateCustomers(customersJson satisfies Widen<CustomersContent>);
 
-export const CUSTOMERS: CustomersContent = validateCustomers(customersJson satisfies Widen<CustomersContent>);
+export { ENGAGEMENT, HUBS, PROOF, PROOF_BY_ID };

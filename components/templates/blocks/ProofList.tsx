@@ -1,5 +1,5 @@
 import React from 'react';
-import { PROOF_BY_ID } from '../../../content';
+import { PROOF_BY_ID } from '../../../content/shared';
 import { ProofItem } from './ProofItem';
 import { EvidenceLegend } from './EvidenceLegend';
 

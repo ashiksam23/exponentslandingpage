@@ -8,14 +8,15 @@
  *
  * Adding a page: add it to the Page union (types.ts), ROUTES + PAGE_TO_PATH + PAGE_LOADERS here,
  * an entry in seo/routes.json, and a case in lib/renderPage.tsx (+ lazy/eager components in App.tsx and
- * entry-server.tsx). Industry / solution / hub pages need only a content JSON (content/index.ts):
- * they share the IndustryPage / SolutionPage / HubPage template chunks.
+ * entry-server.tsx). Industry / solution pages need only a content JSON (registered in
+ * content/index.ts and content/loaders.ts): they share the IndustryPage / SolutionPage template chunks.
  */
 import { useEffect, useState } from 'react';
-import type { ArticlePageKey, Page } from '../types';
-import { ARTICLE_SLUGS } from '../content/articles/slugs';
+import { ARTICLE_LOADERS, ROUTED_SLUGS } from 'virtual:articles';
+import type { ArticlePageKey, IndustryPageKey, Page, SolutionPageKey } from '../types';
+import { LANDING_LOADERS } from '../content/loaders';
 
-const ARTICLE_PATHS = Object.fromEntries(ARTICLE_SLUGS.map((s) => [`art-${s}`, `/blog/${s}`])) as Record<ArticlePageKey, string>;
+const ARTICLE_PATHS = Object.fromEntries(ROUTED_SLUGS.map((s) => [`art-${s}`, `/blog/${s}`])) as Record<ArticlePageKey, string>;
 export const isArticlePage = (p: string): p is ArticlePageKey => p.startsWith('art-');
 
 export const NAVIGATE_EVENT = 'exponent:navigate';
@@ -120,27 +121,31 @@ export function scrollToSection(id: string): void {
 
 type Loader = () => Promise<unknown>;
 
-const loadIndustry = () => import('../components/templates/IndustryPage');
-const loadSolution = () => import('../components/templates/SolutionPage');
+// Template + this page's own copy, fetched in parallel.
+export const loadIndustry = (page: IndustryPageKey) =>
+  Promise.all([import('../components/templates/IndustryPage'), LANDING_LOADERS[page]()]);
+export const loadSolution = (page: SolutionPageKey) =>
+  Promise.all([import('../components/templates/SolutionPage'), LANDING_LOADERS[page]()]);
+export const loadHowWeWork = () => Promise.all([import('../components/pages/HowWeWork'), LANDING_LOADERS['how-we-work']()]);
+export const loadArticle = (page: ArticlePageKey) => Promise.all([import('../components/pages/Article'), ARTICLE_LOADERS[page]!()]);
 const loadHub = () => import('../components/templates/HubPage');
-const loadArticle = () => import('../components/pages/Article');
 
 export const PAGE_LOADERS = {
   industries: loadHub,
   solutions: loadHub,
-  'ind-accounting': loadIndustry,
-  'ind-ca-india': loadIndustry,
-  'ind-professional-services': loadIndustry,
-  'sol-ops-seat': loadSolution,
-  'sol-audit': loadSolution,
-  'sol-whatsapp': loadSolution,
-  'sol-cos': loadSolution,
-  'sol-vcfo': loadSolution,
-  'sol-review': loadSolution,
-  'sol-knowledge': loadSolution,
-  'how-we-work': () => import('../components/pages/HowWeWork'),
+  'ind-accounting': () => loadIndustry('ind-accounting'),
+  'ind-ca-india': () => loadIndustry('ind-ca-india'),
+  'ind-professional-services': () => loadIndustry('ind-professional-services'),
+  'sol-ops-seat': () => loadSolution('sol-ops-seat'),
+  'sol-audit': () => loadSolution('sol-audit'),
+  'sol-whatsapp': () => loadSolution('sol-whatsapp'),
+  'sol-cos': () => loadSolution('sol-cos'),
+  'sol-vcfo': () => loadSolution('sol-vcfo'),
+  'sol-review': () => loadSolution('sol-review'),
+  'sol-knowledge': () => loadSolution('sol-knowledge'),
+  'how-we-work': loadHowWeWork,
   customers: () => import('../components/pages/Customers'),
-  ...(Object.fromEntries(ARTICLE_SLUGS.map((s) => [`art-${s}`, loadArticle])) as Record<ArticlePageKey, Loader>),
+  ...(Object.fromEntries(ROUTED_SLUGS.map((s) => [`art-${s}`, () => loadArticle(`art-${s}`)])) as Record<ArticlePageKey, Loader>),
   blueprint: () => import('../components/pages/BlogPost'),
   blog: () => import('../components/pages/Blog'),
   'post-sovereignty': () => import('../components/pages/PostSovereignty'),

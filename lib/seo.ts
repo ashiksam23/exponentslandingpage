@@ -5,7 +5,8 @@
 import routes from '../seo/routes.json';
 import type { Page } from '../types';
 import { getPageFromPath } from './router';
-import { ARTICLE_ROUTES } from '../content/articles';
+import { LIVE_ARTICLES } from 'virtual:articles';
+import { articleRoute } from '../content/articles/parse';
 
 export type SeoKind = 'home' | 'hub' | 'industry' | 'solution' | 'service' | 'article' | 'blogpost' | 'page';
 
@@ -30,13 +31,13 @@ export interface SeoRoute {
   /** Required on every indexable route (postbuild fails without it). Sitemap lastmod. */
   dateModified?: string;
   breadcrumb?: SeoBreadcrumb[];
-  /** Markdown article dated after this build: no HTML is written and it is not indexed. */
+  /** Postbuild only: Markdown article dated after this build. No HTML is written and it is not indexed. */
   scheduled?: boolean;
 }
 
 export const SITE_URL = 'https://www.exponentos.com';
 export const DEFAULT_OG_IMAGE = '/og-image.png';
-export const SEO_ROUTES = [...(routes as SeoRoute[]), ...(ARTICLE_ROUTES as SeoRoute[])];
+export const SEO_ROUTES = [...(routes as SeoRoute[]), ...LIVE_ARTICLES.map(articleRoute)];
 
 const absolute = (p: string) => (p.startsWith('http') ? p : SITE_URL + (p === '/' ? '/' : p));
 

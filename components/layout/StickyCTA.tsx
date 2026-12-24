@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { SITE_CONFIG } from '../../constants';
 import { useCurrentPage } from '../../lib/router';
+import { usePresence } from '../../lib/usePresence';
 import { CtaLink } from '../ui/CtaLink';
 
 const STORAGE_KEY = 'stickyCtaDismissed';
-const EASE = [0.16, 1, 0.3, 1] as const;
 /** Home: hide while any of these is on screen. */
 const HOME_BLOCKERS = ['hero', 'engagement', 'final-cta'];
 /** Other pages: hide while the footer CTA band is on screen. */
@@ -119,41 +118,36 @@ export const StickyCTA: React.FC = () => {
     setDismissed(true);
   };
 
-  const show = visible && !dismissed;
+  const { present, props: presence } = usePresence(visible && !dismissed, { durationMs: 250, offsetY: 12 });
 
   return (
     <div
       className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 md:justify-end md:px-6"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <AnimatePresence>
-        {show && (
-          <motion.aside
-            aria-label="Book a call"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.25, ease: EASE }}
-            className="pointer-events-auto flex items-center gap-3 rounded-full border border-line bg-surface/90 py-1.5 pl-4 pr-1.5 shadow-xl shadow-black/10 backdrop-blur-md dark:shadow-black/40"
+      {present && (
+        <aside
+          {...presence}
+          aria-label="Book a call"
+          className="pointer-events-auto flex items-center gap-3 rounded-full border border-line bg-surface/90 py-1.5 pl-4 pr-1.5 shadow-xl shadow-black/10 backdrop-blur-md dark:shadow-black/40"
+        >
+          <p className="whitespace-nowrap text-small text-fg">
+            Is your admin leaving?
+            <span className="hidden text-muted sm:inline"> · Free handover check</span>
+          </p>
+          <CtaLink source="sticky" size="sm" className="rounded-full">
+            {SITE_CONFIG.ctaShort}
+          </CtaLink>
+          <button
+            type="button"
+            onClick={dismiss}
+            aria-label="Dismiss"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-fast ease-premium hover:bg-surface-2 hover:text-fg"
           >
-            <p className="whitespace-nowrap text-small text-fg">
-              Is your admin leaving?
-              <span className="hidden text-muted sm:inline"> · Free handover check</span>
-            </p>
-            <CtaLink source="sticky" size="sm" className="rounded-full">
-              {SITE_CONFIG.ctaShort}
-            </CtaLink>
-            <button
-              type="button"
-              onClick={dismiss}
-              aria-label="Dismiss"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-fast ease-premium hover:bg-surface-2 hover:text-fg"
-            >
-              <X aria-hidden="true" className="h-3.5 w-3.5" />
-            </button>
-          </motion.aside>
-        )}
-      </AnimatePresence>
+            <X aria-hidden="true" className="h-3.5 w-3.5" />
+          </button>
+        </aside>
+      )}
     </div>
   );
 };

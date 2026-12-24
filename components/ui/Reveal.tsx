@@ -1,5 +1,4 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
 
 /** Stagger helper: <Reveal delay={revealDelay(i)}>. */
 export const revealDelay = (i: number): number => i * 0.06;
@@ -13,21 +12,45 @@ export interface RevealProps {
 }
 
 /**
- * Subtle rise-in on first scroll into view. Respects reduced motion via <MotionConfig reducedMotion="user">.
- * The prerendered HTML carries `opacity:0`; `data-reveal` lets the <noscript> rule in index.html show the
- * content when JS is off (and crawlers read the text regardless).
+ * Subtle rise-in on first scroll into view (styles: [data-reveal] in index.css; off under reduced motion).
+ *
+ * The prerendered HTML is fully visible: nothing on screen waits for JavaScript. Once the page is running, only
+ * blocks still below the viewport are hidden, then shown as they scroll in. The attribute is set on the DOM node
+ * (React always renders it empty), so there is no re-render and nothing to mismatch on hydration.
  */
 export const Reveal: React.FC<RevealProps> = ({ delay = 0, as = 'div', className, id, children }) => {
-  const Tag = motion[as] as typeof motion.div;
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const hidden = el.dataset.reveal === 'hidden';
+        if (!hidden && entry.boundingClientRect.top >= window.innerHeight) {
+          el.dataset.reveal = 'hidden';
+        } else if (!hidden || entry.isIntersecting) {
+          if (hidden) el.dataset.reveal = 'shown';
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' }
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (el.dataset.reveal === 'hidden') el.dataset.reveal = '';
+    };
+  }, []);
+
+  const Tag = as as 'div';
   return (
     <Tag
+      ref={ref as React.RefObject<HTMLDivElement>}
       id={id}
       data-reveal=""
       className={className}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay }}
+      style={delay ? ({ '--reveal-delay': `${delay}s` } as React.CSSProperties) : undefined}
     >
       {children}
     </Tag>

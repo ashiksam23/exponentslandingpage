@@ -1,6 +1,7 @@
 /**
  * The page switch, shared by the client (App.tsx: lazy components) and the prerender
- * (entry-server.tsx: eager components, because renderToString cannot resolve React.lazy).
+ * (entry-server.tsx: eager components, because renderToString cannot resolve React.lazy). Each side also decides
+ * where a page's copy comes from: its own chunk on the client, the validated registry in the prerender.
  */
 import React from 'react';
 import type { ArticlePageKey, HubPageKey, IndustryPageKey, Page, SolutionPageKey } from '../types';

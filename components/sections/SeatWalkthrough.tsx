@@ -1,13 +1,11 @@
 import React from 'react';
-import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, Clock } from 'lucide-react';
 import { SEAT_WALKTHROUGH, SITE_CONFIG } from '../../constants';
 import { Badge } from '../ui/Badge';
 import { Link } from '../ui/Link';
+import { Reveal } from '../ui/Reveal';
 import { Section } from '../ui/Section';
 import { SectionHeader } from '../ui/SectionHeader';
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 type Status = 'done' | 'flag' | 'pending';
 
@@ -24,12 +22,6 @@ const ROWS: { time: string; text: string; status: Status }[] = [
   { time: '09:17', text: 'Before-state saved, undo file written', status: 'done' },
   { time: '09:18', text: 'Waiting at Save for your approver', status: 'pending' },
 ];
-
-const list: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
-const item: Variants = {
-  hidden: { opacity: 0, y: 4 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.25, ease: EASE } },
-};
 
 const StatusIcon: React.FC<{ status: Status }> = ({ status }) => {
   const cls = 'mt-0.5 h-4 w-4 shrink-0';
@@ -51,23 +43,17 @@ const SeatLog: React.FC = () => (
           Approval pending
         </Badge>
       </div>
-      <motion.ul
-        variants={list}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-        className="px-4 py-2 sm:px-5"
-      >
+      <ul className="px-4 py-2 sm:px-5">
         {ROWS.map((row, i) => (
-          <motion.li key={i} data-reveal="" variants={item} className="flex items-start gap-3 border-b border-line/60 py-2.5 last:border-b-0">
+          <Reveal as="li" key={i} delay={i * 0.05} className="flex items-start gap-3 border-b border-line/60 py-2.5 last:border-b-0">
             <span className="mt-0.5 shrink-0 font-mono text-xs text-subtle">{row.time}</span>
             <StatusIcon status={row.status} />
             <span className={`min-w-0 flex-1 text-small ${row.status === 'done' ? 'text-muted' : 'font-medium text-fg'}`}>
               {row.text}
             </span>
-          </motion.li>
+          </Reveal>
         ))}
-      </motion.ul>
+      </ul>
       <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-3 sm:px-5">
         <span className="text-xs text-subtle">Illustrative example</span>
         <span className="flex items-center gap-2">

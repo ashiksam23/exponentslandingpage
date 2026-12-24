@@ -197,10 +197,16 @@ export const TESTIMONIALS: Testimonial[] = [];
 export const LOGOS: LogoItem[] = [];
 
 /**
- * Blog cover images (converted from the PNG originals with sips, JPEG quality 78).
- * Source PNGs are 1024x1024, so no resampling was applied: both JPEGs are 1024x1024.
+ * Blog cover images shown on the site: WebP at 720 and 1024 px (sharp, quality 76), made from the 1024x1024 JPEGs
+ * next to them. The JPEGs stay for link previews (`image` in seo/routes.json); not every app reads WebP there.
  */
+const blogImage = (name: string) => ({
+  src: `/assets/blog/${name}-1024.webp`,
+  srcSet: `/assets/blog/${name}-720.webp 720w, /assets/blog/${name}-1024.webp 1024w`,
+  width: 1024,
+  height: 1024,
+});
 export const BLOG_IMAGES = {
-  'operational-sovereignty': { src: '/assets/blog/operational-sovereignty.jpg', width: 1024, height: 1024 },
-  'ai-chief-of-staff': { src: '/assets/blog/ai-chief-of-staff.jpg', width: 1024, height: 1024 },
-} as const;
+  'operational-sovereignty': blogImage('operational-sovereignty'),
+  'ai-chief-of-staff': blogImage('ai-chief-of-staff'),
+};

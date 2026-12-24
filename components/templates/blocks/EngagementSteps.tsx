@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { ENGAGEMENT } from '../../../content';
+import { ENGAGEMENT } from '../../../content/shared';
 import { CtaLink } from '../../ui/CtaLink';
 import { Link } from '../../ui/Link';
 

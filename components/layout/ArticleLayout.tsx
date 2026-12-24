@@ -34,7 +34,7 @@ export interface ArticleLayoutProps {
   updatedDateTime?: string;
   readTime?: string;
   /** `position` is a CSS object-position for the crop (the sources are square). */
-  image?: { src: string; width: number; height: number; alt: string; position?: string };
+  image?: { src: string; srcSet?: string; width: number; height: number; alt: string; position?: string };
   toc?: TocItem[];
   /** End-of-article booking card. Default true. */
   cta?: boolean;
@@ -231,6 +231,8 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
             <figure className="overflow-hidden rounded border border-line bg-surface-2">
               <img
                 src={image.src}
+                srcSet={image.srcSet}
+                sizes="(min-width: 1200px) 1152px, calc(100vw - 3rem)"
                 width={image.width}
                 height={image.height}
                 alt={image.alt}

@@ -4,7 +4,8 @@
  * injects render(path) into each route's HTML so crawlers that don't run JS (GPTBot, ClaudeBot,
  * PerplexityBot) see the full body.
  *
- * Every page is imported EAGERLY here: renderToString cannot resolve React.lazy.
+ * Every page is imported EAGERLY here: renderToString cannot resolve React.lazy. Page copy comes from the
+ * validated registries (the client loads the same files as one chunk per page).
  * Also re-exports the validated content registries so postbuild builds JSON-LD / llms.txt from the same
  * data the pages render.
  */
@@ -23,7 +24,8 @@ import { NotFound } from './components/pages/NotFound';
 import { HowWeWork } from './components/pages/HowWeWork';
 import { Customers } from './components/pages/Customers';
 import { Article } from './components/pages/Article';
-import { ARTICLE_FAQ_TEXT } from './content/articles';
+import { ARTICLE_FAQ_TEXT, LIVE_ARTICLE_BY_PAGE } from './content/articles';
+import { CONTENT_BY_PAGE } from './content';
 import { Legal } from './components/pages/Legal';
 import { IndustryPage } from './components/templates/IndustryPage';
 import { SolutionPage } from './components/templates/SolutionPage';
@@ -38,11 +40,14 @@ const eagerRenderPage = makeRenderPage({
   CockpitRule,
   NotFound,
   Legal,
-  HowWeWork,
+  HowWeWork: () => <HowWeWork content={CONTENT_BY_PAGE['how-we-work']} />,
   Customers,
-  Article,
-  IndustryPage,
-  SolutionPage,
+  Article: ({ page }) => {
+    const article = LIVE_ARTICLE_BY_PAGE[page];
+    return article ? <Article article={article} /> : <NotFound />;
+  },
+  IndustryPage: ({ page }) => <IndustryPage page={page} content={CONTENT_BY_PAGE[page]} />,
+  SolutionPage: ({ page }) => <SolutionPage page={page} content={CONTENT_BY_PAGE[page]} />,
   HubPage,
 });
 

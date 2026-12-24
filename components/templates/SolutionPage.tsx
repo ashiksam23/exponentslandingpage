@@ -1,6 +1,6 @@
 import React from 'react';
-import type { SolutionPageKey } from '../../types';
-import { CONTENT_BY_PAGE, proofIdsFor } from '../../content';
+import type { SolutionPageKey, LandingContent } from '../../types';
+import { proofIdsFor } from '../../content/proofIds';
 import { LandingBody, LandingHeader } from './LandingLayout';
 import { AtAGlance } from './blocks/AtAGlance';
 import { ContentSectionBlock } from './blocks/ContentSectionBlock';
@@ -12,12 +12,11 @@ import { RelatedLinks } from './blocks/RelatedLinks';
 import { WorksWith } from './blocks/WorksWith';
 
 /**
- * Solution page (/solutions/*). All copy comes from content/solutions/<slug>.json via CONTENT_BY_PAGE.
+ * Solution page (/solutions/*). All copy comes from content/solutions/<slug>.json (`content`).
  * Order: header -> at a glance -> works-with -> sections -> proof -> FAQ -> engagement (compact) ->
  * related -> optional CTA band.
  */
-export const SolutionPage: React.FC<{ page: SolutionPageKey }> = ({ page }) => {
-  const c = CONTENT_BY_PAGE[page];
+export const SolutionPage: React.FC<{ page: SolutionPageKey; content: LandingContent }> = ({ page, content: c }) => {
   return (
     <>
       <LandingHeader page={page} content={c} />
