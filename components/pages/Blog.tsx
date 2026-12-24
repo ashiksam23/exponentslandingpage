@@ -1,4 +1,4 @@
-import { LIVE_ARTICLES } from '../../content/articles';
+import { LIVE_ARTICLES } from 'virtual:articles';
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { Page } from '../../types';
@@ -23,7 +23,7 @@ interface PostCard {
   dateTime: string;
   readTime: string;
   category: string;
-  image: { src: string; width: number; height: number; alt: string; position?: string };
+  image: { src: string; srcSet: string; width: number; height: number; alt: string; position?: string };
 }
 
 const POSTS: PostCard[] = [
@@ -151,6 +151,8 @@ export const Blog: React.FC<BlogProps> = () => {
             <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-surface-2 lg:aspect-auto lg:min-h-[440px] lg:border-b-0 lg:border-r">
               <img
                 src={featured.image.src}
+                srcSet={featured.image.srcSet}
+                sizes="(min-width: 1200px) 576px, (min-width: 1024px) 50vw, calc(100vw - 3rem)"
                 width={featured.image.width}
                 height={featured.image.height}
                 alt={featured.image.alt}
@@ -190,6 +192,8 @@ export const Blog: React.FC<BlogProps> = () => {
                     >
                       <img
                         src={post.image.src}
+                        srcSet={post.image.srcSet}
+                        sizes="(min-width: 1200px) 576px, (min-width: 768px) 50vw, calc(100vw - 3rem)"
                         width={post.image.width}
                         height={post.image.height}
                         alt={post.image.alt}

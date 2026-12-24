@@ -1,17 +1,38 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef } from 'react';
-import { MotionConfig } from 'framer-motion';
 import { Header } from './components/layout/Header';
 import { StickyCTA } from './components/layout/StickyCTA';
 import { Footer } from './components/sections/Footer';
 import { Home } from './components/pages/Home';
 import type { Page } from './types';
-import { PAGE_LOADERS, navigate, prefersReducedMotion, useCurrentPage } from './lib/router';
+import {
+  PAGE_LOADERS,
+  loadArticle,
+  loadHowWeWork,
+  loadIndustry,
+  loadSolution,
+  navigate,
+  prefersReducedMotion,
+  useCurrentPage,
+} from './lib/router';
 import { makeRenderPage, type RenderPage } from './lib/renderPage';
 import { applySeo } from './lib/seo';
 import { Analytics } from './utils/analytics';
 
+/** One lazy component per page key, for templates whose copy is a separate chunk per page. */
+function lazyPerPage<K extends Page>(load: (page: K) => Promise<React.ReactElement>): React.FC<{ page: K }> {
+  const cache = new Map<K, React.LazyExoticComponent<React.FC>>();
+  return ({ page }) => {
+    let LazyPage = cache.get(page);
+    if (!LazyPage) {
+      LazyPage = lazy(() => load(page).then((element) => ({ default: () => element })));
+      cache.set(page, LazyPage);
+    }
+    return <LazyPage />;
+  };
+}
+
 // Route-level code splitting: every non-home page is its own chunk (loaders shared with prefetch()).
-// Industry, solution and hub pages share one template chunk each.
+// Industry, solution and article pages share a template chunk each; their copy is one chunk per page.
 const lazyRenderPage = makeRenderPage({
   Home,
   BlogPost: lazy(() => PAGE_LOADERS.blueprint().then((m) => ({ default: m.BlogPost }))),
@@ -21,11 +42,11 @@ const lazyRenderPage = makeRenderPage({
   CockpitRule: lazy(() => PAGE_LOADERS['cockpit-rule']().then((m) => ({ default: m.CockpitRule }))),
   NotFound: lazy(() => PAGE_LOADERS.notfound().then((m) => ({ default: m.NotFound }))),
   Legal: lazy(() => PAGE_LOADERS.privacy().then((m) => ({ default: m.Legal }))),
-  HowWeWork: lazy(() => PAGE_LOADERS['how-we-work']().then((m) => ({ default: m.HowWeWork }))),
+  HowWeWork: lazy(() => loadHowWeWork().then(([m, content]) => ({ default: () => <m.HowWeWork content={content} /> }))),
   Customers: lazy(() => PAGE_LOADERS.customers().then((m) => ({ default: m.Customers }))),
-  Article: lazy(() => import('./components/pages/Article').then((m) => ({ default: m.Article }))),
-  IndustryPage: lazy(() => PAGE_LOADERS['ind-accounting']().then((m) => ({ default: m.IndustryPage }))),
-  SolutionPage: lazy(() => PAGE_LOADERS['sol-audit']().then((m) => ({ default: m.SolutionPage }))),
+  Article: lazyPerPage((page) => loadArticle(page).then(([m, article]) => <m.Article article={article.default} />)),
+  IndustryPage: lazyPerPage((page) => loadIndustry(page).then(([m, content]) => <m.IndustryPage page={page} content={content} />)),
+  SolutionPage: lazyPerPage((page) => loadSolution(page).then(([m, content]) => <m.SolutionPage page={page} content={content} />)),
   HubPage: lazy(() => PAGE_LOADERS.industries().then((m) => ({ default: m.HubPage }))),
 });
 
@@ -84,7 +105,7 @@ function App({ initialPage, renderPage = lazyRenderPage }: AppProps) {
   }, [currentPage]);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -94,7 +115,7 @@ function App({ initialPage, renderPage = lazyRenderPage }: AppProps) {
       </main>
       <Footer currentPage={currentPage} />
       <StickyCTA />
-    </MotionConfig>
+    </>
   );
 }
 

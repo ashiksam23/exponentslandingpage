@@ -95,6 +95,41 @@
     }
   }
 
+  /* <Reveal>: visible by default; hidden only by script, and only below the viewport. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal='hidden'] {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    [data-reveal='shown'] {
+      transition:
+        opacity 400ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
+        transform 400ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s);
+    }
+  }
+
+  /* usePresence(): menus and the sticky CTA. `translate` leaves the element's own transform alone. */
+  @keyframes presence {
+    from {
+      opacity: 0;
+      translate: 0 var(--presence-y);
+    }
+  }
+
+  [data-presence='open'] {
+    animation: presence var(--presence-ms) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-presence='closed'] {
+    opacity: 0;
+    translate: 0 var(--presence-y);
+    pointer-events: none;
+    transition:
+      opacity var(--presence-ms) cubic-bezier(0.16, 1, 0.3, 1),
+      translate var(--presence-ms) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   .vertical-text {
     writing-mode: vertical-rl;
     text-orientation: mixed;

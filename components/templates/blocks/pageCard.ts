@@ -1,5 +1,6 @@
-import type { Page } from '../../../types';
-import { CONTENT_BY_PAGE, HUBS, PROOF_BY_ID, isHubPage, isLandingPage, proofIdsFor } from '../../../content';
+import { PAGE_CARDS } from 'virtual:page-cards';
+import type { Page, PageCardSource } from '../../../types';
+import { PROOF_BY_ID } from '../../../content/shared';
 import { INDUSTRY_LINKS, RESOURCE_LINKS, SOLUTION_LINKS } from '../../../constants';
 import type { ProofPoint } from '../../../types';
 
@@ -22,20 +23,15 @@ for (const l of [...RESOURCE_LINKS, ...INDUSTRY_LINKS, ...SOLUTION_LINKS]) NAV_L
 /** Card data for any page that has content (landing, hub) or a nav entry (resources). */
 export function pageCard(page: Page): PageCardData | null {
   const nav = NAV_LABEL[page];
-  if (isLandingPage(page)) {
-    const c = CONTENT_BY_PAGE[page];
-    const firstProof = proofIdsFor(c)[0];
+  const c = (PAGE_CARDS as Partial<Record<Page, PageCardSource>>)[page];
+  if (c) {
     return {
       page,
-      label: nav?.label ?? c.service.name,
+      label: nav?.label ?? c.name,
       h1: c.h1,
       description: c.definition,
-      proof: firstProof ? PROOF_BY_ID[firstProof] : undefined,
+      proof: c.proofId ? PROOF_BY_ID[c.proofId] : undefined,
     };
-  }
-  if (isHubPage(page)) {
-    const h = HUBS[page];
-    return { page, label: nav?.label ?? h.eyebrow, h1: h.h1, description: h.definition };
   }
   if (nav) return { page, label: nav.label, h1: nav.label, description: nav.description ?? '' };
   return null;

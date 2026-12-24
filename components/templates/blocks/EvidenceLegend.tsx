@@ -1,6 +1,6 @@
 import React from 'react';
 import type { EvidenceLabel } from '../../../types';
-import { EVIDENCE_DEFINITIONS, PUBLIC_EVIDENCE_LABELS } from '../../../content';
+import { EVIDENCE_DEFINITIONS, PUBLIC_EVIDENCE_LABELS } from '../../../content/shared';
 import { EvidenceBadge } from './EvidenceBadge';
 
 export interface EvidenceLegendProps {

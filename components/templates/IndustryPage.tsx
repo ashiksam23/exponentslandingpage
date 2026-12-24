@@ -1,6 +1,6 @@
 import React from 'react';
-import type { IndustryPageKey } from '../../types';
-import { CONTENT_BY_PAGE, proofIdsFor } from '../../content';
+import type { IndustryPageKey, LandingContent } from '../../types';
+import { proofIdsFor } from '../../content/proofIds';
 import { LandingBody, LandingHeader } from './LandingLayout';
 import { ContentSectionBlock } from './blocks/ContentSectionBlock';
 import { CtaBand } from './blocks/CtaBand';
@@ -11,12 +11,11 @@ import { RelatedLinks } from './blocks/RelatedLinks';
 import { WorksWith } from './blocks/WorksWith';
 
 /**
- * Industry landing page (/industries/*). All copy comes from content/industries/<slug>.json via
- * CONTENT_BY_PAGE. Order: header -> hero proof strip -> works-with -> sections -> proof ledger ->
+ * Industry landing page (/industries/*). All copy comes from content/industries/<slug>.json (`content`).
+ * Order: header -> hero proof strip -> works-with -> sections -> proof ledger ->
  * engagement (compact) -> FAQ -> related -> optional CTA band (the global footer CTA follows).
  */
-export const IndustryPage: React.FC<{ page: IndustryPageKey }> = ({ page }) => {
-  const c = CONTENT_BY_PAGE[page];
+export const IndustryPage: React.FC<{ page: IndustryPageKey; content: LandingContent }> = ({ page, content: c }) => {
   return (
     <>
       <LandingHeader page={page} content={c} />

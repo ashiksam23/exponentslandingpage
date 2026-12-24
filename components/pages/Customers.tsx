@@ -1,7 +1,8 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { CUSTOMERS, PROOF_BY_ID } from '../../content';
-import type { CustomerStory } from '../../types';
+import customersJson from '../../content/customers.json';
+import { PROOF_BY_ID } from '../../content/shared';
+import type { CustomerStory, CustomersContent } from '../../types';
 import { LandingBody, LandingHeader } from '../templates/LandingLayout';
 import { CtaBand } from '../templates/blocks/CtaBand';
 import { EvidenceBadge } from '../templates/blocks/EvidenceBadge';
@@ -13,6 +14,9 @@ import { Link } from '../ui/Link';
  * /customers. Copy from content/customers.json; every figure is a proof.json entry referenced by id.
  * Order: header -> story index (one line, one figure each) -> full stories -> label legend -> CTA.
  */
+
+/** Validated in content/index.ts during the build. */
+const CUSTOMERS = customersJson as CustomersContent;
 
 const REGION = { IN: 'India', US: 'United States' } as const;
 

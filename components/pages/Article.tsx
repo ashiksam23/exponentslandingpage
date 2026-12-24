@@ -1,17 +1,16 @@
 import React from 'react';
-import type { ArticlePageKey, Page } from '../../types';
-import { ARTICLE_BY_PAGE, type Block, plain } from '../../content/articles';
-import { PROOF_BY_ID } from '../../content';
+import type { Page } from '../../types';
+import { type Article as ArticleData, type Block, plain } from '../../content/articles/parse';
+import { PROOF_BY_ID } from '../../content/shared';
 import { SEO_ROUTES } from '../../lib/seo';
 import { getPageFromPath } from '../../lib/router';
 import { ArticleLayout, Callout, CalloutList, FaqList } from '../layout/ArticleLayout';
 import { ProofItem } from '../templates/blocks/ProofItem';
 import { Link } from '../ui/Link';
-import { NotFound } from './NotFound';
 
 /**
- * /blog/<slug>: one Markdown article from content/articles, rendered into ArticleLayout.
- * Scheduled articles (date after the build date) render the 404 page; postbuild writes no HTML for them.
+ * /blog/<slug>: one published Markdown article from content/articles, rendered into ArticleLayout.
+ * Scheduled articles (date after the build date) have no route in the browser: their URL is a 404.
  */
 
 /** **bold** and [text](/path) to React. Internal links use <Link>; anything else is a plain <a>. */
@@ -124,9 +123,7 @@ const relatedItem = (p: Page) => {
   return { to: p, title: (r?.title ?? '').replace(/ \| ExponentOS$/, ''), description: r?.description ?? '' };
 };
 
-export const Article: React.FC<{ page: ArticlePageKey }> = ({ page }) => {
-  const a = ARTICLE_BY_PAGE[page];
-  if (!a || !a.live) return <NotFound />;
+export const Article: React.FC<{ article: ArticleData }> = ({ article: a }) => {
   const toc = a.blocks
     .filter((b): b is Extract<Block, { t: 'h2' }> => b.t === 'h2')
     .map((b) => ({ id: b.id, label: plain(b.text) }));

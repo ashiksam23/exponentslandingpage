@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { HubPageKey } from '../../types';
-import { HUBS } from '../../content';
+import { HUBS } from '../../content/hubs';
 import { breadcrumbsFor } from '../../lib/seo';
 import { PageHeader } from '../layout/PageHeader';
 import { CtaLink } from '../ui/CtaLink';

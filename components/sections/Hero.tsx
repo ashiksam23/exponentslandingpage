@@ -1,8 +1,7 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import { HERO, SITE_CONFIG } from '../../constants';
-import { PROOF_BY_ID } from '../../content';
+import { PROOF_BY_ID } from '../../content/shared';
 import { EvidenceBadge } from '../templates/blocks/EvidenceBadge';
 import { Eyebrow } from '../ui/Eyebrow';
 import { CtaLink } from '../ui/CtaLink';
@@ -13,24 +12,15 @@ for (const id of HERO.sheetProofIds) {
   if (!PROOF_BY_ID[id]) throw new Error(`[home] hero references unknown proof id "${id}"`);
 }
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
 /**
  * The evidence sheet beside the H1: real, labelled results from content/proof.json, set like a working
- * paper. The first id is the headline figure (text-stat); the rest are ruled rows. Fades in once; no
- * count-up (animated numbers on an evidence page read as theatre).
+ * paper. The first id is the headline figure (text-stat); the rest are ruled rows. No entrance animation (it
+ * must paint with the HTML, before any script) and no count-up (animated numbers read as theatre).
  */
 const HeroSheet: React.FC = () => {
   const [lead, ...rest] = HERO.sheetProofIds.map((id) => PROOF_BY_ID[id]);
   return (
-    <motion.figure
-      data-reveal=""
-      initial={{ opacity: 0.0001, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: EASE, delay: 0.15 }}
-      aria-labelledby="hero-sheet-title"
-      className="rounded border border-line-strong bg-surface"
-    >
+    <figure aria-labelledby="hero-sheet-title" className="rounded border border-line-strong bg-surface">
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3 sm:px-6">
         <p id="hero-sheet-title" className="eyebrow">
           {HERO.sheetTitle}
@@ -61,7 +51,7 @@ const HeroSheet: React.FC = () => {
       </ul>
 
       <figcaption className="border-t border-line px-5 py-3 text-xs text-subtle sm:px-6">{HERO.sheetNote}</figcaption>
-    </motion.figure>
+    </figure>
   );
 };
 

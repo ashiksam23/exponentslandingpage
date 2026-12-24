@@ -1,5 +1,5 @@
 import React from 'react';
-import { CONTENT_BY_PAGE } from '../../content';
+import type { LandingContent } from '../../types';
 import { LandingBody, LandingHeader } from '../templates/LandingLayout';
 import { ContentSectionBlock } from '../templates/blocks/ContentSectionBlock';
 import { CtaBand } from '../templates/blocks/CtaBand';
@@ -11,8 +11,7 @@ import { RelatedLinks } from '../templates/blocks/RelatedLinks';
  * /how-we-work. Copy from content/how-we-work.json (LandingContent shape) plus the full engagement model
  * from content/engagement.json. Order: header -> stages (full) -> sections -> FAQ -> related -> CTA.
  */
-export const HowWeWork: React.FC = () => {
-  const c = CONTENT_BY_PAGE['how-we-work'];
+export const HowWeWork: React.FC<{ content: LandingContent }> = ({ content: c }) => {
   return (
     <>
       <LandingHeader page="how-we-work" content={c} />

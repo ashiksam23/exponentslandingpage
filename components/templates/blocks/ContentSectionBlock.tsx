@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { ContentSection } from '../../../types';
-import { PROOF_BY_ID } from '../../../content';
+import { PROOF_BY_ID } from '../../../content/shared';
 import { Link } from '../../ui/Link';
 import { ProofItem } from './ProofItem';
 import { ContentTableBlock } from './ContentTableBlock';

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { EvidenceLabel } from '../../../types';
-import { EVIDENCE_DEFINITIONS } from '../../../content';
+import { EVIDENCE_DEFINITIONS } from '../../../content/shared';
 
 const DEF: Record<string, string> = Object.fromEntries(EVIDENCE_DEFINITIONS.map((d) => [d.label, d.definition]));
 

@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import type { NavItem, NavLink, Page } from '../../types';
 import { NAV_ITEMS, SITE_CONFIG } from '../../constants';
@@ -9,6 +8,7 @@ import { ThemeToggle } from '../ui/ThemeToggle';
 import { CtaLink } from '../ui/CtaLink';
 import { Badge } from '../ui/Badge';
 import { triggerHaptic } from '../../utils/haptics';
+import { usePresence } from '../../lib/usePresence';
 
 interface HeaderProps {
   /** @deprecated ignored: the theme icon follows the `.dark` class (hydration-safe). */
@@ -21,7 +21,6 @@ interface HeaderProps {
 
 type MenuItem = Extract<NavItem, { type: 'menu' }>;
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 const BLOG_PAGES: Page[] = ['blog', 'post-sovereignty', 'post-cos'];
 
 /** Is this nav link the active page? Blog and its posts count as Blog. */
@@ -55,6 +54,7 @@ const DesktopMenu: React.FC<DesktopMenuProps> = ({ menu, open, setOpen, currentP
   // Set when the panel was opened by mouse hover, so the follow-up click doesn't immediately close it.
   const openedByHover = useRef(false);
   const active = menuHasActive(menu, currentPage);
+  const { present, props: presence } = usePresence(open, { durationMs: 150, offsetY: -4 });
 
   const clearCloseTimer = () => {
     if (closeTimer.current !== null) {
@@ -117,24 +117,19 @@ const DesktopMenu: React.FC<DesktopMenuProps> = ({ menu, open, setOpen, currentP
         />
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id={panelId}
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.15, ease: EASE }}
-            className="absolute left-1/2 top-full -translate-x-1/2 pt-2"
-          >
-            <ul className="w-[320px] rounded border border-line bg-surface p-2 shadow-xl shadow-black/20">
-              {menu.items.map((r) => (
-                <DesktopMenuLink key={`${menu.id}-${r.page}-${r.label}`} link={r} currentPage={currentPage} onPick={() => setOpen(null)} />
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {present && (
+        <div
+          {...presence}
+          id={panelId}
+          className="absolute left-1/2 top-full -translate-x-1/2 pt-2"
+        >
+          <ul className="w-[320px] rounded border border-line bg-surface p-2 shadow-xl shadow-black/20">
+            {menu.items.map((r) => (
+              <DesktopMenuLink key={`${menu.id}-${r.page}-${r.label}`} link={r} currentPage={currentPage} onPick={() => setOpen(null)} />
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };
@@ -176,6 +171,7 @@ export const Header: React.FC<HeaderProps> = ({ toggleTheme, currentPage }) => {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const mobileIdPrefix = useId();
+  const { present: sheetPresent, props: sheetPresence } = usePresence(mobileOpen, { durationMs: 200, offsetY: -8 });
 
   /* ---------------- Scroll state (passive + rAF) ---------------- */
   useEffect(() => {
@@ -358,86 +354,81 @@ export const Header: React.FC<HeaderProps> = ({ toggleTheme, currentPage }) => {
       </header>
 
       {/* Mobile sheet. Rendered outside <header> so backdrop-filter doesn't become its containing block. */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            ref={sheetRef}
-            id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site menu"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: EASE }}
-            className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-bg px-6 py-6 lg:hidden"
-          >
-            <nav aria-label="Mobile" className="flex min-h-full flex-col">
-              <ul className="border-t border-line">
-                {NAV_ITEMS.map((item) => {
-                  if (item.type === 'page') {
-                    const active = currentPage === item.page;
-                    return (
-                      <li key={item.page}>
-                        <Link
-                          to={item.page}
-                          aria-current={active ? 'page' : undefined}
-                          onClick={onMobileLinkClick}
-                          className={mobileRowClass}
-                        >
-                          <span className={active ? 'font-medium' : ''}>{item.label}</span>
-                        </Link>
-                      </li>
-                    );
-                  }
-                  const expanded = mobileExpanded.has(item.id);
-                  const panelId = `${mobileIdPrefix}-${item.id}`;
+      {sheetPresent && (
+        <div
+          {...sheetPresence}
+          ref={sheetRef}
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-bg px-6 py-6 lg:hidden"
+        >
+          <nav aria-label="Mobile" className="flex min-h-full flex-col">
+            <ul className="border-t border-line">
+              {NAV_ITEMS.map((item) => {
+                if (item.type === 'page') {
+                  const active = currentPage === item.page;
                   return (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        aria-expanded={expanded}
-                        aria-controls={panelId}
-                        onClick={() => toggleMobileSection(item.id)}
+                    <li key={item.page}>
+                      <Link
+                        to={item.page}
+                        aria-current={active ? 'page' : undefined}
+                        onClick={onMobileLinkClick}
                         className={mobileRowClass}
                       >
-                        <span>{item.label}</span>
-                        <ChevronDown
-                          aria-hidden="true"
-                          className={`h-4 w-4 text-muted transition-transform duration-fast ease-premium ${expanded ? 'rotate-180' : ''}`}
-                        />
-                      </button>
-                      <ul id={panelId} hidden={!expanded} className="border-b border-line py-2 pl-4">
-                        {item.items.map((r) => {
-                          const active = isLinkActive(r.page, currentPage);
-                          return (
-                            <li key={`${item.id}-${r.page}-${r.label}`}>
-                              <Link
-                                to={r.page}
-                                aria-current={active ? 'page' : undefined}
-                                onClick={onMobileLinkClick}
-                                className="flex min-h-[44px] items-center justify-between gap-4 text-body text-muted transition-colors duration-fast ease-premium hover:text-fg"
-                              >
-                                <span className={active ? 'font-medium text-fg' : ''}>{r.label}</span>
-                                {r.isNew && <Badge tone="accent">New</Badge>}
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
+                        <span className={active ? 'font-medium' : ''}>{item.label}</span>
+                      </Link>
                     </li>
                   );
-                })}
-              </ul>
+                }
+                const expanded = mobileExpanded.has(item.id);
+                const panelId = `${mobileIdPrefix}-${item.id}`;
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      aria-expanded={expanded}
+                      aria-controls={panelId}
+                      onClick={() => toggleMobileSection(item.id)}
+                      className={mobileRowClass}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`h-4 w-4 text-muted transition-transform duration-fast ease-premium ${expanded ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                    <ul id={panelId} hidden={!expanded} className="border-b border-line py-2 pl-4">
+                      {item.items.map((r) => {
+                        const active = isLinkActive(r.page, currentPage);
+                        return (
+                          <li key={`${item.id}-${r.page}-${r.label}`}>
+                            <Link
+                              to={r.page}
+                              aria-current={active ? 'page' : undefined}
+                              onClick={onMobileLinkClick}
+                              className="flex min-h-[44px] items-center justify-between gap-4 text-body text-muted transition-colors duration-fast ease-premium hover:text-fg"
+                            >
+                              <span className={active ? 'font-medium text-fg' : ''}>{r.label}</span>
+                              {r.isNew && <Badge tone="accent">New</Badge>}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
 
-              <div className="mt-auto pt-10">
-                <CtaLink source="mobile-menu" size="lg" fullWidth />
-                <p className="mt-4 text-center text-small text-muted">{SITE_CONFIG.reassurance.join(' · ')}</p>
-              </div>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div className="mt-auto pt-10">
+              <CtaLink source="mobile-menu" size="lg" fullWidth />
+              <p className="mt-4 text-center text-small text-muted">{SITE_CONFIG.reassurance.join(' · ')}</p>
+            </div>
+          </nav>
+        </div>
+      )}
     </>
   );
 };

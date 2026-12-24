@@ -17,14 +17,18 @@
  *         notfound -> dist/404.html (noindex). Vercel `cleanUrls` serves these at extensionless
  *         paths, and dist/404.html is served with a real 404 status (no catch-all rewrite).
  *
+ * Each page also gets <link rel="modulepreload"> for its own chunks (template + copy), found through Vite's
+ * manifest, so they download next to the main bundle instead of after it.
+ *
  * The build FAILS if: the seo markers or #root are missing; a Page has no route; an indexable route has
- * no dateModified; a route's content file is missing; a price string appears in any output.
+ * no dateModified; a route's content file is missing; a route's chunk is not in the manifest; a price string
+ * appears in any output; a scheduled article appears anywhere in dist/.
  *
  * Caching note (vercel.json): /assets/(.*) is cached immutable for a year. That covers Vite's hashed
- * bundles AND the blog cover images in public/assets/blog, which are NOT hashed. They rarely change;
+ * bundles AND the blog cover images in public/assets/blog, which are NOT hashed (name-width.webp, name.jpg). They rarely change;
  * if one does, give it a new filename rather than overwriting it.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -308,6 +312,56 @@ const guardPrices = (where, text) => {
   for (const re of PRICE) if (re.test(text)) fail(`${where}: price-like text matched ${re}`);
 };
 
+/* ------------------------------------------------------------------ route chunks */
+
+const manifestPath = resolve(dist, '.vite/manifest.json');
+if (!existsSync(manifestPath)) fail('dist/.vite/manifest.json not found (build.manifest in vite.config.ts).');
+const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+rmSync(dirname(manifestPath), { recursive: true });
+
+/** Component module per page, for pages that do not share a template (PAGE_LOADERS in lib/router.ts). */
+const PAGE_MODULE = {
+  customers: 'components/pages/Customers.tsx',
+  'how-we-work': 'components/pages/HowWeWork.tsx',
+  blog: 'components/pages/Blog.tsx',
+  blueprint: 'components/pages/BlogPost.tsx',
+  'post-sovereignty': 'components/pages/PostSovereignty.tsx',
+  'post-cos': 'components/pages/PostCoS.tsx',
+  'cockpit-rule': 'components/pages/CockpitRule.tsx',
+  privacy: 'components/pages/Legal.tsx',
+  terms: 'components/pages/Legal.tsx',
+  notfound: 'components/pages/NotFound.tsx',
+};
+const KIND_MODULE = {
+  hub: 'components/templates/HubPage.tsx',
+  industry: 'components/templates/IndustryPage.tsx',
+  solution: 'components/templates/SolutionPage.tsx',
+};
+
+/** Manifest keys of the modules this route loads after the main bundle. */
+function routeModules(route) {
+  if (route.page === 'home') return []; // in the main bundle
+  if (route.page.startsWith('art-')) return ['components/pages/Article.tsx', `virtual:article/${route.page.slice(4)}`];
+  const component = PAGE_MODULE[route.page] ?? KIND_MODULE[route.kind];
+  if (!component) fail(`no component module known for route ${route.path}: add it to PAGE_MODULE in scripts/postbuild.mjs`);
+  // Landing pages load their copy as a separate chunk; hubs and customer stories bundle it with the component.
+  const hasCopyChunk = route.kind === 'industry' || route.kind === 'solution' || route.page === 'how-we-work';
+  return hasCopyChunk ? [component, route.content] : [component];
+}
+
+function preloadTags(route) {
+  const files = new Set();
+  const add = (key) => {
+    const chunk = manifest[key];
+    if (!chunk) fail(`route ${route.path}: "${key}" is not a chunk in the Vite manifest`);
+    if (chunk.isEntry || files.has(chunk.file)) return; // the entry is already a <script> on the page
+    files.add(chunk.file);
+    (chunk.imports ?? []).forEach(add);
+  };
+  routeModules(route).forEach(add);
+  return [...files].map((f) => `  <link rel="modulepreload" crossorigin href="/${f}">\n`).join('');
+}
+
 /* ------------------------------------------------------------------ pages */
 
 const written = [];
@@ -322,6 +376,7 @@ for (const route of routes) {
   let html = template.slice(0, startIdx) + START + '\n' + headTags(route) + '\n  ' + template.slice(endIdx);
   // data-page: index.tsx hydrates only when it matches the URL's page (else it renders fresh).
   html = html.replace(ROOT_EMPTY, `<div id="root" data-page="${esc(route.page)}">${body}</div>`);
+  html = html.replace('</head>', () => `${preloadTags(route)}</head>`);
   guardPrices(outFile(route), html);
   const file = resolve(dist, outFile(route));
   mkdirSync(dirname(file), { recursive: true });
@@ -488,6 +543,19 @@ guardPrices('llms-full.txt', llmsFull);
 writeFileSync(resolve(dist, 'llms.txt'), llms);
 writeFileSync(resolve(dist, 'llms-full.txt'), llmsFull);
 written.push('dist/llms.txt', 'dist/llms-full.txt');
+
+/* ------------------------------------------------------------------ scheduled articles stay private */
+
+const textFiles = readdirSync(dist, { recursive: true, withFileTypes: true })
+  .filter((f) => f.isFile() && /\.(js|json|css|html|txt|xml|map)$/.test(f.name))
+  .map((f) => resolve(f.parentPath ?? f.path, f.name));
+for (const file of textFiles) {
+  const text = readFileSync(file, 'utf8');
+  for (const r of scheduledRoutes) {
+    const leaked = [r.path.split('/').pop(), r.title, r.description].find((s) => text.includes(s));
+    if (leaked) fail(`${file} contains the scheduled article ${r.path} (due ${r.datePublished}): "${leaked}"`);
+  }
+}
 
 if (scheduledRoutes.length) written.push(...scheduledRoutes.map((r) => `(scheduled, not written) ${r.path}  ${r.datePublished}`));
 console.log('[postbuild] wrote:\n  ' + written.join('\n  '));

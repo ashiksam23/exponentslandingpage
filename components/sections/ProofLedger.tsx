@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { EVIDENCE, LOGOS, TESTIMONIALS } from '../../constants';
-import { PROOF_BY_ID } from '../../content';
+import { PROOF_BY_ID } from '../../content/shared';
 import { EvidenceBadge } from '../templates/blocks/EvidenceBadge';
 import { EvidenceLegend } from '../templates/blocks/EvidenceLegend';
 import { Card } from '../ui/Card';
