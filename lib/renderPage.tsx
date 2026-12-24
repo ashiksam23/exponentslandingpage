@@ -17,6 +17,7 @@ export interface PageComponents {
   PostSovereignty: C<Nav>;
   PostCoS: C<Nav>;
   CockpitRule: C<Nav>;
+  HandoverCheck: C;
   NotFound: C;
   Legal: C<{ page: 'privacy' | 'terms' }>;
   HowWeWork: C;
@@ -63,6 +64,8 @@ export function makeRenderPage(c: PageComponents): RenderPage {
         return <c.PostCoS onNavigate={navigate} />;
       case 'cockpit-rule':
         return <c.CockpitRule onNavigate={navigate} />;
+      case 'handover-check':
+        return <c.HandoverCheck />;
       case 'privacy':
       case 'terms':
         return <c.Legal key={page} page={page} />;

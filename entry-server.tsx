@@ -20,6 +20,7 @@ import { Blog } from './components/pages/Blog';
 import { PostSovereignty, FAQ as SOVEREIGNTY_FAQ } from './components/pages/PostSovereignty';
 import { PostCoS, FAQ as COS_FAQ } from './components/pages/PostCoS';
 import { CockpitRule } from './components/pages/CockpitRule';
+import { HandoverCheck } from './components/pages/HandoverCheck';
 import { NotFound } from './components/pages/NotFound';
 import { HowWeWork } from './components/pages/HowWeWork';
 import { Customers } from './components/pages/Customers';
@@ -38,6 +39,7 @@ const eagerRenderPage = makeRenderPage({
   PostSovereignty,
   PostCoS,
   CockpitRule,
+  HandoverCheck,
   NotFound,
   Legal,
   HowWeWork: () => <HowWeWork content={CONTENT_BY_PAGE['how-we-work']} />,

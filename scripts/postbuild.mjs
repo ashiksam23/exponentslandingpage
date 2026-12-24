@@ -40,7 +40,7 @@ const START = '<!--seo:start-->';
 const END = '<!--seo:end-->';
 const ROOT_EMPTY = '<div id="root"></div>';
 const DEFAULT_IMAGE = '/og-image.png';
-const DEFAULT_IMAGE_ALT = 'ExponentOS: Custom AI agents, installed and run inside your firm.';
+const DEFAULT_IMAGE_ALT = 'ExponentOS: The person who runs your system is leaving. We take the seat.';
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const fail = (msg) => {
@@ -77,7 +77,7 @@ for (const page of Object.keys(PAGE_TO_PATH)) {
   if (!r) fail(`page "${page}" has no entry in seo/routes.json`);
   if (r.path !== PAGE_TO_PATH[page]) fail(`seo/routes.json path for "${page}" (${r.path}) != PAGE_TO_PATH (${PAGE_TO_PATH[page]})`);
 }
-const NEEDS_CONTENT = new Set(['home', 'industry', 'solution', 'service']);
+const NEEDS_CONTENT = new Set(['home', 'industry', 'solution', 'service', 'tool']);
 const content = {};
 for (const r of routes) {
   if (!r.title || !r.description) fail(`route ${r.path} needs a title and description`);
@@ -241,6 +241,25 @@ function structuredData(route) {
       graph.push(bc);
       break;
     }
+    case 'tool':
+      graph.push(
+        organization,
+        {
+          '@type': 'WebApplication',
+          '@id': `${urlFor(route)}#app`,
+          name: route.breadcrumb.at(-1).name,
+          description: c.definition,
+          url: urlFor(route),
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Any (runs in the browser)',
+          isAccessibleForFree: true,
+          dateModified: route.dateModified,
+          provider: { '@id': ORG_ID },
+        },
+        faqPage(c.faq),
+        bc
+      );
+      break;
     case 'blogpost':
     case 'article':
       graph.push({
@@ -328,6 +347,7 @@ const PAGE_MODULE = {
   'post-sovereignty': 'components/pages/PostSovereignty.tsx',
   'post-cos': 'components/pages/PostCoS.tsx',
   'cockpit-rule': 'components/pages/CockpitRule.tsx',
+  'handover-check': 'components/pages/HandoverCheck.tsx',
   privacy: 'components/pages/Legal.tsx',
   terms: 'components/pages/Legal.tsx',
   notfound: 'components/pages/NotFound.tsx',
@@ -406,7 +426,8 @@ const linkLine = (label, page) => `- [${label}](${urlForPage(page)}): ${describe
 const EVIDENCE_LINE = 'Every metric on this site carries a label: Measured, Self-reported, Shipped or Client-reported.';
 const PRICING_LINE = 'The first check is free; pricing is in a written proposal after it. No public price list.';
 
-const blogPosts = routes.filter((r) => r.kind === 'blogpost');
+// Articles that are also Resources links are listed once.
+const blogPosts = routes.filter((r) => r.kind === 'blogpost' && !RESOURCE_LINKS.some((l) => l.page === r.page));
 const llms = [
   '# ExponentOS',
   '',
@@ -513,6 +534,18 @@ function hubMarkdown(route, h) {
   return out.join('\n');
 }
 
+function toolMarkdown(route, c) {
+  const out = [`# ${c.h1}`, '', `URL: ${urlFor(route)}`, `Updated: ${c.updated}`, '', c.definition, '', '## The questions', ''];
+  c.questions.forEach((q, i) => {
+    out.push(`${i + 1}. ${q.question}`, `   - Risk if not: ${q.risk}`, `   - What to do: ${q.fix}`);
+    if (q.gone?.fix) out.push(`   - If the person has already gone: ${q.gone.fix}`);
+  });
+  out.push('', faqBlock(c.faq));
+  return out.join('\n');
+}
+
+const MARKDOWN = { hub: hubMarkdown, tool: toolMarkdown };
+
 const homeRoute = routeByPage.home;
 const fullParts = [
   [
@@ -534,7 +567,7 @@ const fullParts = [
 for (const r of indexable) {
   const c = content[r.page];
   if (!c || r.kind === 'home') continue;
-  fullParts.push(r.kind === 'hub' ? hubMarkdown(r, c) : landingMarkdown(r, c));
+  fullParts.push((MARKDOWN[r.kind] ?? landingMarkdown)(r, c));
 }
 const llmsFull = fullParts.join('\n\n---\n\n') + '\n';
 

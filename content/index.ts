@@ -15,6 +15,7 @@
 import type {
   CustomersContent,
   EvidenceLabel,
+  HandoverCheckContent,
   HubContent,
   HubPageKey,
   LandingContent,
@@ -29,6 +30,7 @@ import { PAGE_TO_PATH } from '../lib/router';
 import { ENGAGEMENT, EVIDENCE_DEFINITIONS, PROOF, PROOF_BY_ID } from './shared';
 import { HUBS } from './hubs';
 import customersJson from './customers.json';
+import handoverCheckJson from './handover-check.json';
 import accountingFirms from './industries/accounting-firms.json';
 import caFirmsIndia from './industries/ca-firms-india.json';
 import professionalServices from './industries/professional-services.json';
@@ -158,11 +160,32 @@ function validateCustomers(c: Widen<CustomersContent>): void {
     if (s.region !== 'IN' && s.region !== 'US') fail(w, 'region must be IN|US');
     checkProofIds(w, [s.headlineProofId, ...s.proofIds]);
     checkPage(w, s.solution);
+    if (s.resource) checkPage(w, s.resource.page);
     const copy = [s.title, s.client, s.system, ...s.situation, ...s.whatWeDid].join(' ');
     if (/\d/.test(copy)) fail(w, 'story copy contains a digit: reference figures from proof.json by id');
   }
   checkCopy(where, c);
 }
 validateCustomers(customersJson satisfies Widen<CustomersContent>);
+
+/** /handover-risk-check. Question ids are radio names, and the page says "ten questions". */
+function validateHandoverCheck(c: Widen<HandoverCheckContent>): void {
+  const where = 'handover-check.json';
+  if (c.page !== 'handover-check') fail(where, 'page must be "handover-check"');
+  if (!ISO_DATE.test(c.updated)) fail(where, 'updated must be YYYY-MM-DD');
+  if (c.timing.options.map((o) => o.id).join(',') !== 'here,gone') fail(where, 'timing options must be here, gone');
+  if (c.questions.length !== 10) fail(where, `the copy says ten questions, found ${c.questions.length}`);
+  const ids = new Set(['timing']);
+  for (const q of c.questions) {
+    if (ids.has(q.id)) fail(where, `duplicate question id "${q.id}"`);
+    ids.add(q.id);
+    for (const p of [q.priority, q.gone?.priority ?? q.priority])
+      if (p !== 'first' && p !== 'next') fail(where, `"${q.id}" priority must be first|next, got "${p}"`);
+    for (const t of [q.name, q.question, q.risk, q.fix]) if (!t.trim()) fail(where, `"${q.id}" has an empty field`);
+  }
+  checkFaq(where, c.faq);
+  checkCopy(where, c);
+}
+validateHandoverCheck(handoverCheckJson satisfies Widen<HandoverCheckContent>);
 
 export { ENGAGEMENT, HUBS, PROOF, PROOF_BY_ID };

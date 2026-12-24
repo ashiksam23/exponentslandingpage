@@ -10,6 +10,8 @@ const STORAGE_KEY = 'stickyCtaDismissed';
 const HOME_BLOCKERS = ['hero', 'engagement', 'final-cta'];
 /** Other pages: hide while the footer CTA band is on screen. */
 const PAGE_BLOCKERS = ['final-cta'];
+/** Risk check: also hide while someone is answering it or reading their result (the result has its own CTA). */
+const RISK_CHECK_BLOCKERS = ['risk-check', 'final-cta'];
 const SCROLL_THRESHOLD = 600;
 const LOOKUP_TIMEOUT_MS = 1000;
 
@@ -31,7 +33,7 @@ export const StickyCTA: React.FC = () => {
     if (dismissed || currentPage === 'notfound') return;
 
     const isHome = currentPage === 'home';
-    const ids = isHome ? HOME_BLOCKERS : PAGE_BLOCKERS;
+    const ids = isHome ? HOME_BLOCKERS : currentPage === 'handover-check' ? RISK_CHECK_BLOCKERS : PAGE_BLOCKERS;
     const intersecting = new Map<string, boolean>();
     let pastThreshold = isHome; // home uses #hero instead of a scroll threshold
     let heroFound = !isHome;
@@ -122,7 +124,7 @@ export const StickyCTA: React.FC = () => {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 md:justify-end md:px-6"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 md:justify-end md:px-6 print:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       {present && (
@@ -133,7 +135,7 @@ export const StickyCTA: React.FC = () => {
         >
           <p className="whitespace-nowrap text-small text-fg">
             Is your admin leaving?
-            <span className="hidden text-muted sm:inline"> · Free handover check</span>
+            <span className="hidden text-muted sm:inline"> · Free 20-minute check</span>
           </p>
           <CtaLink source="sticky" size="sm" className="rounded-full">
             {SITE_CONFIG.ctaShort}

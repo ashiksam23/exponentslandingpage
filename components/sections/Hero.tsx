@@ -61,19 +61,20 @@ const HeroSheet: React.FC = () => {
  */
 export const Hero: React.FC = () => (
   <section id="hero" aria-labelledby="hero-title" className="relative bg-bg">
-    <div className="mx-auto w-full max-w-content px-6 pb-16 pt-28 md:pb-24 md:pt-36">
+    <div className="mx-auto w-full max-w-content px-6 pb-16 pt-24 md:pb-24 md:pt-36">
       <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="min-w-0 lg:col-span-7">
           <Eyebrow>{HERO.eyebrow}</Eyebrow>
 
           {/* Not animated: this is the LCP element. */}
-          <h1 id="hero-title" className="mt-5 max-w-[18ch] text-balance text-display text-fg">
+          <h1 id="hero-title" className="mt-4 max-w-[18ch] text-balance text-display text-fg md:mt-5">
             {HERO.title}
           </h1>
 
-          <p className="mt-6 max-w-[56ch] text-body-lg text-muted">{HERO.sub}</p>
+          <p className="mt-5 max-w-[56ch] text-body-lg text-muted md:mt-6">{HERO.sub}</p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          {/* The booking button must be on the first screen of an iPhone (390x664 and 375x667 in Safari). */}
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-8">
             <CtaLink source="hero" size="lg">
               {HERO.primaryCta}
             </CtaLink>

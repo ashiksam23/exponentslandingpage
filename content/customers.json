@@ -3,7 +3,7 @@
   "eyebrow": "Customer stories",
   "h1": "Customer stories: systems we took over and still run",
   "definition": "Each story is a system ExponentOS took over or built and runs today: a US company's business app after its engineer left, a CA firm's audit and GST work, a team's WhatsApp requests, an executive's inbox and monthly management reports. Every figure says how we know it. Clients are anonymised and gave their consent.",
-  "updated": "2026-12-19",
+  "updated": "2026-12-24",
   "stories": [
     {
       "id": "operations-seat",
@@ -24,7 +24,8 @@
       "headlineProofId": "uc4-tasks",
       "proofIds": ["uc4-features", "uc4-self-catch", "uc4-primary-contact", "uc8-engineer-skill"],
       "solution": "sol-ops-seat",
-      "linkLabel": "How the operations seat works"
+      "linkLabel": "How the operations seat works",
+      "resource": { "page": "art-quickbase-handover-checklist", "label": "The handover checklist" }
     },
     {
       "id": "audit-engines",
