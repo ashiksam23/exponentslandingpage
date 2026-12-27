@@ -285,7 +285,7 @@ export const Header: React.FC<HeaderProps> = ({ toggleTheme, currentPage }) => {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 h-16 border-b bg-bg/80 backdrop-blur-md transition-colors duration-base ease-premium ${
+        className={`fixed inset-x-0 top-0 z-50 h-16 border-b print:absolute bg-bg/80 backdrop-blur-md transition-colors duration-base ease-premium ${
           scrolled || mobileOpen ? 'border-line' : 'border-line/50'
         }`}
       >

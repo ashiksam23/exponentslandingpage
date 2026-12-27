@@ -30,6 +30,7 @@ export type Page =
   | 'post-sovereignty'
   | 'post-cos'
   | 'cockpit-rule'
+  | 'handover-check'
   | 'privacy'
   | 'terms'
   | 'notfound';
@@ -203,6 +204,8 @@ export interface CustomerStory {
   proofIds: string[];
   solution: Page;
   linkLabel: string;
+  /** Optional second link, e.g. a guide to the same job. */
+  resource?: { page: Page; label: string };
 }
 
 export interface CustomersContent {
@@ -213,6 +216,37 @@ export interface CustomersContent {
   updated: string;
   stories: CustomerStory[];
   cta: { title: string; body: string };
+}
+
+/**
+ * /handover-risk-check. 'yes' means covered; 'no' and 'unsure' are gaps. 'first' gaps are listed as urgent.
+ * `gone` replaces priority / fix when the person has already left (their help is no longer available).
+ */
+export type RiskPriority = 'first' | 'next';
+
+export interface RiskQuestion {
+  id: string;
+  /** Short name, used in the result. */
+  name: string;
+  question: string;
+  /** What goes wrong if this is not covered. */
+  risk: string;
+  fix: string;
+  priority: RiskPriority;
+  gone?: { priority?: RiskPriority; fix?: string };
+}
+
+export interface HandoverCheckContent {
+  page: 'handover-check';
+  eyebrow: string;
+  h1: string;
+  definition: string;
+  updated: string;
+  timing: { question: string; options: { id: 'here' | 'gone'; label: string }[] };
+  questions: RiskQuestion[];
+  cta: { title: string; body: string };
+  ctaClear: { title: string; body: string };
+  faq: FaqItem[];
 }
 
 export interface EngagementStep {

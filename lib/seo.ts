@@ -8,7 +8,7 @@ import { getPageFromPath } from './router';
 import { LIVE_ARTICLES } from 'virtual:articles';
 import { articleRoute } from '../content/articles/parse';
 
-export type SeoKind = 'home' | 'hub' | 'industry' | 'solution' | 'service' | 'article' | 'blogpost' | 'page';
+export type SeoKind = 'home' | 'hub' | 'industry' | 'solution' | 'service' | 'article' | 'blogpost' | 'tool' | 'page';
 
 export interface SeoBreadcrumb {
   name: string;

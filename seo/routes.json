@@ -7,7 +7,7 @@
     "ogType": "website",
     "kind": "home",
     "content": "content/faq.json",
-    "dateModified": "2026-12-19"
+    "dateModified": "2026-12-24"
   },
   {
     "page": "industries",
@@ -124,7 +124,7 @@
     "ogType": "website",
     "kind": "solution",
     "content": "content/solutions/operations-seat.json",
-    "dateModified": "2026-12-19",
+    "dateModified": "2026-12-24",
     "breadcrumb": [
       {
         "name": "Home",
@@ -262,7 +262,7 @@
     "ogType": "website",
     "kind": "solution",
     "content": "content/solutions/expert-knowledge-capture.json",
-    "dateModified": "2026-12-19",
+    "dateModified": "2026-12-24",
     "breadcrumb": [
       {
         "name": "Home",
@@ -284,7 +284,7 @@
     "description": "Anonymised stories of systems ExponentOS took over and runs: a Quickbase app after its engineer left, CA firm audit engines, a WhatsApp desk and more.",
     "ogType": "website",
     "kind": "page",
-    "dateModified": "2026-12-19",
+    "dateModified": "2026-12-24",
     "breadcrumb": [
       {
         "name": "Home",
@@ -399,6 +399,28 @@
       },
       {
         "name": "The blueprint"
+      }
+    ]
+  },
+  {
+    "page": "handover-check",
+    "path": "/handover-risk-check",
+    "title": "Quickbase Handover Risk Check: 10 Questions | ExponentOS",
+    "description": "Is your Quickbase, Airtable or Smartsheet admin leaving? Ten questions show what could break and what to fix first. Free, with no email needed.",
+    "ogType": "website",
+    "kind": "tool",
+    "content": "content/handover-check.json",
+    "dateModified": "2026-12-24",
+    "breadcrumb": [
+      {
+        "name": "Home",
+        "path": "/"
+      },
+      {
+        "name": "Resources"
+      },
+      {
+        "name": "Handover risk check"
       }
     ]
   },

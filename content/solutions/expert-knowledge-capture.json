@@ -4,7 +4,7 @@
   "eyebrow": "Solutions · Expert knowledge capture",
   "h1": "Turn your best reviewer's judgement into a skill that runs on every job",
   "definition": "Expert knowledge capture is how ExponentOS turns tribal knowledge into a written AI skill. Interviews, handwritten notes and an expert's real review replies become checklists, red flags and a fixed output format, which then run as a fresh reviewer agent or an encoded step on every engagement, so the standard no longer depends on one person.",
-  "updated": "2026-12-12",
+  "updated": "2026-12-24",
   "heroProofIds": [
     "uc8-ledger-step"
   ],
@@ -26,6 +26,11 @@
           "title": "When the person leaving runs a business app",
           "text": "If the knowledge at risk is how your Quickbase, Airtable or Smartsheet app works, capturing it is not enough: someone has to keep running the app. That is the operations seat.",
           "link": { "page": "sol-ops-seat", "label": "Managed Quickbase administration" }
+        },
+        {
+          "title": "Before their last day",
+          "text": "Sit with them for a few real changes and ask what they check before they save. Our handover checklist covers this step and the ones around it.",
+          "link": { "page": "art-quickbase-handover-checklist", "label": "Read the handover checklist" }
         }
       ]
     },
@@ -83,6 +88,7 @@
   ],
   "related": [
     "sol-ops-seat",
+    "handover-check",
     "ind-professional-services",
     "ind-accounting",
     "sol-review",

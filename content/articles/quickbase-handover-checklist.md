@@ -6,7 +6,8 @@ description: Your Quickbase builder is leaving. A handover checklist: secure acc
 eyebrow: Handover
 lede: What to do between the notice and the last day, written for the person who inherits the app.
 datePublished: 2026-12-22
-related: [sol-ops-seat, sol-knowledge]
+dateModified: 2026-12-24
+related: [handover-check, sol-ops-seat]
 ---
 
 The person who built your Quickbase app, the one who knows which automation feeds the billing table, has handed in their notice. Or they have moved to another business unit, and the app has moved to you. You are now the accidental admin of a system the business runs on.
@@ -101,6 +102,8 @@ The third option is what our [operations seat](/solutions/operations-seat) does.
 ## If the builder has already gone
 
 You can still do most of this list. Start with access (step 1), then write the app down from what it shows you: its structure, its history and whatever notes exist. Steps 3 and 5 matter even more, because you have no one to ask. It takes longer than a handover with the person still around, so build in the time.
+
+Want to see where you stand first? The [handover risk check](/handover-risk-check) turns this list into ten questions and shows what to fix first.
 
 Not sure who should run your app after the handover? Book a free handover check: in 20 minutes we will give you a written list of the risks and tell you whether we can take the seat.
 
